@@ -125,7 +125,7 @@ h2 small{display:block;font-size:15px;font-weight:500;color:var(--sub);letter-sp
 .chart .rank small{display:block;font-size:11px;color:var(--mint);font-weight:700}
 .thumb{width:64px;height:64px;border-radius:8px}
 .t1{background:linear-gradient(140deg,#3F3FFF,#8B5CFF)}.t2{background:linear-gradient(140deg,#0EA5A4,#3DDBD9)}
-.t3{background:linear-gradient(140deg,#262A3B,#5868FF)}.t4{background:linear-gradient(140deg,#FF6A3D,#FFB547)}
+.t3{background:linear-gradient(140deg,#262A3B,#5868FF)}.t5{background:#111}.t4{background:linear-gradient(140deg,#FF6A3D,#FFB547)}
 .chart h3{font-size:16px}.chart p{font-size:13px;color:var(--sub);margin-top:3px}
 .chart .go{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
 .chart .go:before{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
@@ -391,9 +391,9 @@ blockquote{font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.35;let
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 body:not(.editing) #s3 .cover:not(.hasimg){display:none}
 #np.has-hero .big{display:none}#np.has-hero .inner{padding-top:84px}
-#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
 section{align-items:flex-start!important}section>.wrap{margin-top:auto;margin-bottom:auto}
 #s5{padding-bottom:170px}
+#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
 </style>
 </head>
 <body>
@@ -634,6 +634,21 @@ cohen_kappa_score(rev["label"], pred)   <span># 0.70</span></pre></li>
 <li><b>제안</b><span>재무 영향 × 실행 용이성으로 우선순위를 매겨, 고객 획득(25점)과 고객 유지(20점)를 즉시 실행 과제로 제안했습니다. 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
 <div class="gal"><img src="pj-c101dash.jpg" data-cap="Looker Studio 대시보드"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_9.jpg" data-cap="API 한계를 넘은 수집"><img src="pj-c101_8.jpg" data-cap="데이터를 보며 기획을 고친 과정"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_3.jpg" data-cap="재무 진단"></div>
 <div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
+<li class="rv" data-c="t4" data-v15="1" data-v16="1"><div class="rank">4<small>SOLO</small></div><div class="thumb" style="background:#1a1208 url(pj-mv1.jpg) top/cover"></div><div><h3>무엇을 수입해야 성공하는가</h3><p>웹 스크래핑 3개 출처 결합 → 수입 영화 382편 → 흥행 점수표 → 2026년 예측 검증 AUC 0.81</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">코드잇 스프린트 미션16 · 개인 프로젝트(수집부터 보고서까지 혼자 수행) · Python(pandas, BeautifulSoup, scikit-learn) · Google Colab</p>
+<div class="hero-dash"><img src="pj-mv1.jpg" data-cap="흥행은 고를 수 있다 — 보고서 표지"><span>3년의 박스오피스가 밝혀낸 수입 흥행 공식 — AUC 0.81 · 382편 · 59% : 4%</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>3개 출처 · 밤사이 자동 수집</em><p>미리 짜 둔 수집 코드를 Jupyter와 AI로 밤사이 돌리고, 낮에는 전처리와 가설 검증을 이어 가는 방식으로 진행했습니다. KOBIS(영화진흥위원회) 일별 박스오피스 1,013일치(10,130행)를 모으고, 씨네21의 전문가 별점과 20자평 1,164개를 웹 스크래핑으로, TMDB의 해외 평점·투표 수·시리즈 정보를 API로 수집했습니다.</p></li>
+<li><b>정제 · 결합</b><em>382편</em><p>2024년 1월~2026년 8월 개봉한 수입 영화 382편을 추리고, KOBIS 영화 정보(국가·장르·등급·배급사)와 씨네21(366편), TMDB(369편)를 영화 단위로 결합했습니다. 수입 영화 여부는 수입사 기록과 교차 검증했습니다.</p></li>
+<li><b>분석</b><em>ρ 0.17</em><p>국가·장르·등급·시리즈·원작별 흥행률을 비교했습니다. 평론가 별점과 관객 수의 순위 상관은 0.17, 해외 평점은 0.22로 약했고, 시리즈(49%)와 게임·코믹스 원작처럼 관객이 이미 아는 이야기가 흥행을 이끌었습니다.</p></li>
+<li><b>예측 검증</b><em>AUC 0.81</em><p>구매 전에 알 수 있는 5가지(시리즈·원작·미국·장르·등급)로 0~5점 점수표를 만들고, 2024–25년으로 기준을 정한 뒤 학습에 쓰지 않은 2026년 영화 102편에 적용했습니다. 학습 AUC 0.80, 검증 AUC 0.81로 처음 보는 해에도 성능이 유지됐습니다.</p></li>
+<li><b>방향 전환</b><em>패턴 → 예측</em><p>처음 계획(100만 명 기준, 평점으로 흥행 요인 찾기, 해외 성적으로 예측)이 데이터에서 막힐 때마다 한계를 확인하고 기준을 바꿨습니다. 구매 시점에 알 수 없는 사후 지표는 판단 기준에서 뺐습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>같은 3점 영화도 개봉 첫날 스크린이 많으면 흥행률 59%, 적으면 4%. 좋은 영화를 사는 것만으로는 부족하고 배급력이 함께 필요합니다.</span></li>
+<li><b>제안</b><span>수입 체크리스트로 4점 이상을 우선 검토하고, 구매와 동시에 대형 배급사 계약을 확정하며, 마케팅 예산을 개봉 전 예매율 확보에 집중하는 의사결정 가이드를 제시했습니다.</span></li></ul>
+<div class="gal"><img src="pj-mv7.jpg" data-cap="흥행할 영화를 미리 고를 수 있는가 — 점수표 검증"><img src="pj-mv8.jpg" data-cap="같은 점수, 다른 결과 — 첫날 스크린"><img src="pj-mv6.jpg" data-cap="평점은 흥행을 보장하지 않는다"><img src="pj-mv5.jpg" data-cap="흥행 수입작은 무엇이 다른가"><img src="pj-mv4.jpg" data-cap="분석 방법과 방향 전환"><img src="pj-mv2.jpg" data-cap="핵심 요약"><img src="pj-mv3.jpg" data-cap="왜 이 질문인가"><img src="pj-mv9.jpg" data-cap="수입 의사결정 가이드"><img src="pj-mv10.jpg" data-cap="한계와 다음 단계"><img src="pj-mv1.jpg" data-cap="표지"><img src="pj-mv11.jpg" data-cap="에필로그"></div>
+<div class="docs"><a class="doc" href="movie-import.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 11쪽</a></div></div></li>
+
 </ul>
   </div></section>
 
@@ -752,6 +767,21 @@ cohen_kappa_score(rev["label"], pred)   <span># 0.70</span></pre></li>
 <li><b>제안</b><span>재무 영향 × 실행 용이성으로 우선순위를 매겨, 고객 획득(25점)과 고객 유지(20점)를 즉시 실행 과제로 제안했습니다. 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
 <div class="gal"><img src="pj-c101dash.jpg" data-cap="Looker Studio 대시보드"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_9.jpg" data-cap="API 한계를 넘은 수집"><img src="pj-c101_8.jpg" data-cap="데이터를 보며 기획을 고친 과정"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_3.jpg" data-cap="재무 진단"></div>
 <div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
+<li class="rv" data-c="t4" data-v15="1" data-v16="1"><div class="rank">4<small>SOLO</small></div><div class="thumb" style="background:#1a1208 url(pj-mv1.jpg) top/cover"></div><div><h3>무엇을 수입해야 성공하는가</h3><p>웹 스크래핑 3개 출처 결합 → 수입 영화 382편 → 흥행 점수표 → 2026년 예측 검증 AUC 0.81</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">코드잇 스프린트 미션16 · 개인 프로젝트(수집부터 보고서까지 혼자 수행) · Python(pandas, BeautifulSoup, scikit-learn) · Google Colab</p>
+<div class="hero-dash"><img src="pj-mv1.jpg" data-cap="흥행은 고를 수 있다 — 보고서 표지"><span>3년의 박스오피스가 밝혀낸 수입 흥행 공식 — AUC 0.81 · 382편 · 59% : 4%</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>3개 출처 · 밤사이 자동 수집</em><p>미리 짜 둔 수집 코드를 Jupyter와 AI로 밤사이 돌리고, 낮에는 전처리와 가설 검증을 이어 가는 방식으로 진행했습니다. KOBIS(영화진흥위원회) 일별 박스오피스 1,013일치(10,130행)를 모으고, 씨네21의 전문가 별점과 20자평 1,164개를 웹 스크래핑으로, TMDB의 해외 평점·투표 수·시리즈 정보를 API로 수집했습니다.</p></li>
+<li><b>정제 · 결합</b><em>382편</em><p>2024년 1월~2026년 8월 개봉한 수입 영화 382편을 추리고, KOBIS 영화 정보(국가·장르·등급·배급사)와 씨네21(366편), TMDB(369편)를 영화 단위로 결합했습니다. 수입 영화 여부는 수입사 기록과 교차 검증했습니다.</p></li>
+<li><b>분석</b><em>ρ 0.17</em><p>국가·장르·등급·시리즈·원작별 흥행률을 비교했습니다. 평론가 별점과 관객 수의 순위 상관은 0.17, 해외 평점은 0.22로 약했고, 시리즈(49%)와 게임·코믹스 원작처럼 관객이 이미 아는 이야기가 흥행을 이끌었습니다.</p></li>
+<li><b>예측 검증</b><em>AUC 0.81</em><p>구매 전에 알 수 있는 5가지(시리즈·원작·미국·장르·등급)로 0~5점 점수표를 만들고, 2024–25년으로 기준을 정한 뒤 학습에 쓰지 않은 2026년 영화 102편에 적용했습니다. 학습 AUC 0.80, 검증 AUC 0.81로 처음 보는 해에도 성능이 유지됐습니다.</p></li>
+<li><b>방향 전환</b><em>패턴 → 예측</em><p>처음 계획(100만 명 기준, 평점으로 흥행 요인 찾기, 해외 성적으로 예측)이 데이터에서 막힐 때마다 한계를 확인하고 기준을 바꿨습니다. 구매 시점에 알 수 없는 사후 지표는 판단 기준에서 뺐습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>같은 3점 영화도 개봉 첫날 스크린이 많으면 흥행률 59%, 적으면 4%. 좋은 영화를 사는 것만으로는 부족하고 배급력이 함께 필요합니다.</span></li>
+<li><b>제안</b><span>수입 체크리스트로 4점 이상을 우선 검토하고, 구매와 동시에 대형 배급사 계약을 확정하며, 마케팅 예산을 개봉 전 예매율 확보에 집중하는 의사결정 가이드를 제시했습니다.</span></li></ul>
+<div class="gal"><img src="pj-mv7.jpg" data-cap="흥행할 영화를 미리 고를 수 있는가 — 점수표 검증"><img src="pj-mv8.jpg" data-cap="같은 점수, 다른 결과 — 첫날 스크린"><img src="pj-mv6.jpg" data-cap="평점은 흥행을 보장하지 않는다"><img src="pj-mv5.jpg" data-cap="흥행 수입작은 무엇이 다른가"><img src="pj-mv4.jpg" data-cap="분석 방법과 방향 전환"><img src="pj-mv2.jpg" data-cap="핵심 요약"><img src="pj-mv3.jpg" data-cap="왜 이 질문인가"><img src="pj-mv9.jpg" data-cap="수입 의사결정 가이드"><img src="pj-mv10.jpg" data-cap="한계와 다음 단계"><img src="pj-mv1.jpg" data-cap="표지"><img src="pj-mv11.jpg" data-cap="에필로그"></div>
+<div class="docs"><a class="doc" href="movie-import.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 11쪽</a></div></div></li>
+
 </template>
 <template id="skillSec">
 <div class="wrap">
@@ -968,6 +998,11 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){document.getEl
 (function(){const c=document.querySelector('#s5 .ab-contact');if(!c||c.querySelector('.ct-mail'))return;c.querySelectorAll('.ph').forEach(x=>x.remove());
   c.childNodes.forEach(n=>{if(n.nodeType===3&&/·/.test(n.textContent))n.textContent=''});
   c.insertAdjacentHTML('afterbegin','<a class="ct-mail" href="mailto:chipieejngk@gmail.com">chipieejngk@gmail.com</a> · <a class="ct-tel" href="tel:01077322453">010-7732-2453</a>')})();
+/* v15: 프로젝트 4 영화 수입 분석 추가 */
+(function(){const ul=document.querySelector('#s4 .chart');if(!ul||ul.querySelector('[data-v15]'))return;const t=document.getElementById('projTpl');const f=t&&t.content.querySelector('li[data-v15]');if(f)ul.appendChild(f.cloneNode(true))})();
+/* v16: 영화 프로젝트 개인 수행 표기 */
+(function(){const li=document.querySelector('#s4 .chart > li[data-v15]');if(!li||li.dataset.v16)return;const t=document.getElementById('projTpl');const f=t&&t.content.querySelector('li[data-v15]');
+  if(f){const c=f.cloneNode(true);c.dataset.v16='1';li.replaceWith(c)}})();
 /* 화면 번호·탭 이름 다시 매기기 */
 const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
 [...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
