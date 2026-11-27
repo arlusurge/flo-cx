@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이수진 — 고객 분석 포트폴리오</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000; --card:#141416; --card2:#1C1C1F; --line:#2A2A2E; --text:#EDEDF0; --sub:#8E8E93;
+  --blue:#3F3FFF; --blue2:#5868FF; --violet:#8B5CFF; --mint:#3DDBD9;
+  --ease:cubic-bezier(.22,.8,.24,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Pretendard Variable",Pretendard,"Noto Sans KR",-apple-system,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+main{position:fixed;inset:0;overflow:hidden}
+section{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;display:flex;align-items:center;justify-content:center;padding:84px 6vw 140px;background:var(--bg);
+  visibility:hidden;transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease),visibility 0s .9s}
+section.active{visibility:visible;z-index:2;transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease),visibility 0s 0s}
+@media(max-height:760px),(max-width:820px){section{align-items:flex-start}}
+/* 전환 1: 밀어올리기 (앱 화면 전환) */
+[data-m="push"] section{transform:translateY(100%)}
+[data-m="push"] section.past{transform:translateY(-18%) scale(.94);opacity:0}
+[data-m="push"] section.active{transform:none;opacity:1}
+/* 전환 2: 확대 페이드 */
+[data-m="zoom"] section{opacity:0;transform:scale(1.08)}
+[data-m="zoom"] section.past{opacity:0;transform:scale(.92)}
+[data-m="zoom"] section.active{opacity:1;transform:none}
+/* 전환 3: 블러 크로스페이드 */
+[data-m="blur"] section{opacity:0;filter:blur(24px)}
+[data-m="blur"] section.active{opacity:1;filter:none}
+.modes{display:flex;gap:4px;background:var(--card2);border-radius:999px;padding:4px}
+.modes button{border:0;background:none;color:var(--sub);font:inherit;font-size:12px;padding:6px 12px;border-radius:999px;cursor:pointer}
+.modes button.on{background:var(--blue);color:#fff;font-weight:700}
+@media(max-width:600px){.chip{display:none}}
+.wrap{width:100%;max-width:1040px;position:relative;z-index:1}
+
+/* 화면마다 번지는 보라 빛 */
+section:before{content:"";position:absolute;width:60vw;height:60vw;max-width:720px;max-height:720px;border-radius:50%;
+  background:radial-gradient(circle,rgba(63,63,255,.35),rgba(139,92,255,.12) 45%,transparent 70%);
+  top:-20%;right:-15%;opacity:0;transform:scale(.7);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+section.in:before{opacity:1;transform:none}
+section:nth-child(even):before{left:-20%;right:auto;top:auto;bottom:-25%}
+
+/* 상단 바 */
+header{position:fixed;top:0;left:0;right:0;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;z-index:20;background:linear-gradient(#000 40%,transparent)}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.5px}
+.logo b{color:var(--blue2)}
+.chip{font-size:12px;font-weight:700;color:#fff;background:var(--blue);padding:6px 12px;border-radius:999px}
+
+/* 등장 애니메이션 */
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.in .rv{opacity:1;transform:none}
+.in .rv:nth-child(2){transition-delay:.07s}.in .rv:nth-child(3){transition-delay:.14s}.in .rv:nth-child(4){transition-delay:.21s}
+.in .rv:nth-child(5){transition-delay:.28s}.in .rv:nth-child(6){transition-delay:.35s}
+
+.label{font-size:13px;font-weight:700;color:var(--blue2);letter-spacing:1.5px;margin-bottom:12px}
+h2{font-size:clamp(26px,3.8vw,38px);font-weight:900;letter-spacing:-1px;line-height:1.3;margin-bottom:32px}
+h2 small{display:block;font-size:15px;font-weight:500;color:var(--sub);letter-spacing:0;margin-top:8px}
+.ph{color:var(--sub);border-bottom:1px dashed #4A4A50}
+
+/* 1. 개인화 추천 카드 */
+.reco{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center}
+.reco h1{font-size:clamp(32px,4.6vw,52px);font-weight:900;line-height:1.18;letter-spacing:-1.5px;margin:10px 0 18px}
+.reco h1 em{font-style:normal;background:linear-gradient(90deg,var(--blue2),var(--violet),var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.reco p{color:#B5B5BC;line-height:1.75}
+.badge{display:inline-block;font-size:12px;color:var(--sub);border:1px solid var(--line);padding:5px 10px;border-radius:6px}
+.art{aspect-ratio:1;border-radius:20px;position:relative;overflow:hidden;
+  background:conic-gradient(from 200deg at 60% 40%,#1a1aff,#8B5CFF,#000 55%,#3F3FFF);box-shadow:0 30px 80px rgba(63,63,255,.35)}
+.art:after{content:"W";position:absolute;right:-4%;bottom:-18%;font-size:clamp(200px,28vw,340px);font-weight:900;color:rgba(255,255,255,.08);line-height:1}
+.art .disc{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,#000 0 14%,#111 15% 100%);border:1px solid rgba(255,255,255,.08);animation:spin 14s linear infinite}
+.art .disc:before{content:"";position:absolute;inset:8%;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 6px,rgba(255,255,255,.04) 7px 8px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art .cap{position:absolute;left:24px;top:24px;font-weight:700;font-size:14px}
+.playbtn{display:inline-flex;align-items:center;gap:12px;margin-top:26px;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 16px;font:inherit;font-weight:700;cursor:pointer;transition:transform .25s var(--ease),background .25s}
+.playbtn:hover{transform:translateY(-2px);background:var(--blue2)}
+.playbtn i{width:0;height:0;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:4px}
+.photo{aspect-ratio:4/5;max-height:70vh;border-radius:20px;position:relative;overflow:hidden;cursor:pointer;display:block;
+  background:var(--card);border:1.5px dashed #3A3A40;box-shadow:0 30px 80px rgba(63,63,255,.25);transition:border-color .25s}
+.photo:hover{border-color:var(--blue2)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.photo.has{border:0}.photo.has img{display:block}.photo.has .up{opacity:0}
+.photo.has:hover .up{opacity:1;background:rgba(0,0,0,.45)}
+.photo .up{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--sub);font-weight:700;transition:opacity .25s}
+.photo .up b{width:56px;height:56px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:28px;margin-bottom:6px}
+.photo .up small{font-weight:400;font-size:12px}
+@media(max-width:820px){.reco{grid-template-columns:1fr}.photo{max-width:320px}}
+
+/* 2. 취향 선택형 역량 */
+.picks{display:flex;gap:32px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.pick{text-align:center;cursor:pointer;width:150px}
+.circle{width:130px;height:130px;border-radius:50%;margin:0 auto 12px;position:relative;display:grid;place-items:center;font-size:30px;font-weight:900;transition:transform .35s var(--ease)}
+.p1{background:linear-gradient(135deg,#1F1F8F,#3F3FFF)}.p2{background:linear-gradient(135deg,#0B5E5D,#3DDBD9)}.p3{background:linear-gradient(135deg,#4B2A99,#8B5CFF)}
+.circle .heart{position:absolute;inset:0;border-radius:50%;background:rgba(63,63,255,.85);display:grid;place-items:center;opacity:0;transform:scale(.6);transition:all .4s var(--ease)}
+.circle .heart:before{content:"♥";font-size:46px;color:#fff}
+.pick.on .heart{opacity:1;transform:none}
+.pick:hover .circle{transform:scale(1.05)}
+.pick b{display:block;font-size:16px}.pick small{color:var(--sub);font-size:13px}
+.detail{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 28px;min-height:110px}
+.detail .num{font-size:40px;font-weight:900;color:var(--blue2);letter-spacing:-1px}
+.motive{margin-top:16px;background:var(--card);border-radius:16px;padding:24px 28px;line-height:1.8;border:1px solid var(--line)}
+
+/* 3. 경력 — 앨범 수록곡 */
+.album{display:grid;grid-template-columns:240px 1fr;gap:36px;align-items:start}
+.cover{aspect-ratio:1;border-radius:14px;background:linear-gradient(140deg,#262A3B,#3F3FFF);display:flex;align-items:flex-end;padding:18px;font-weight:900;font-size:22px;line-height:1.2}
+.cover small{display:block;font-size:13px;font-weight:500;color:#C9CBD6}
+.tracks{list-style:none}
+.tracks li{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:16px 8px;border-bottom:1px solid var(--line);border-radius:8px;transition:background .25s}
+.tracks li:hover{background:var(--card2)}
+.tracks .n{color:var(--sub);font-weight:700}
+.tracks h3{font-size:16px;font-weight:700}
+.tracks p{font-size:13px;color:var(--sub);margin-top:3px}
+.tracks .t{font-size:13px;color:var(--sub)}
+@media(max-width:820px){.album{grid-template-columns:1fr}.cover{max-width:200px}}
+
+/* 4. 프로젝트 — 차트 */
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tabs span{font-size:13px;padding:7px 14px;border-radius:999px;background:var(--card2);color:var(--sub)}
+.tabs span.on{background:#fff;color:#000;font-weight:700}
+.chart{list-style:none}
+.chart li{display:grid;grid-template-columns:44px 64px 1fr auto;gap:16px;align-items:center;padding:12px 10px;border-radius:10px;cursor:pointer;transition:background .25s,transform .25s var(--ease)}
+.chart li:hover{background:var(--card2);transform:translateX(4px)}
+.chart .rank{font-size:22px;font-weight:900;text-align:center}
+.chart .rank small{display:block;font-size:11px;color:var(--mint);font-weight:700}
+.thumb{width:64px;height:64px;border-radius:8px}
+.t1{background:linear-gradient(140deg,#3F3FFF,#8B5CFF)}.t2{background:linear-gradient(140deg,#0EA5A4,#3DDBD9)}
+.t3{background:linear-gradient(140deg,#262A3B,#5868FF)}.t4{background:linear-gradient(140deg,#FF6A3D,#FFB547)}
+.chart h3{font-size:16px}.chart p{font-size:13px;color:var(--sub);margin-top:3px}
+.chart .go{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center}
+.chart .go:before{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+
+/* 5. 연락처 */
+.contact{text-align:center}
+.btn{display:inline-block;margin:6px;padding:14px 26px;border-radius:999px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;transition:transform .25s var(--ease)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}
+.btn:hover{transform:translateY(-3px)}
+
+/* 하단 미니 재생바 = 내비게이션 */
+.player{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:rgba(28,28,31,.92);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;z-index:30;overflow:hidden}
+.player .bar{height:3px;background:var(--line)}
+.player .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--mint));transition:width .2s linear}
+.player .row{display:flex;align-items:center;gap:14px;padding:10px 14px}
+.player .mini{width:40px;height:40px;border-radius:8px;background:linear-gradient(140deg,var(--blue),var(--violet));flex:none;transition:background .5s}
+.player .now{flex:1;min-width:0}
+.player .now b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .now small{font-size:12px;color:var(--sub)}
+.ctrl{display:flex;gap:6px}
+.ctrl button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;color:#fff;cursor:pointer;font-size:16px;transition:background .2s}
+.ctrl button:hover{background:var(--card2)}
+.ctrl .pp{background:#fff;color:#000}
+.ctrl .pp:hover{background:#ddd}
+.tabbar{display:flex;border-top:1px solid var(--line)}
+.tabbar button{flex:1;background:none;border:0;color:var(--sub);font:inherit;font-size:12px;padding:9px 0;cursor:pointer;transition:color .2s}
+.tabbar button.on{color:#fff;font-weight:700}
+
+/* 지금 재생 중 — 프로젝트 상세 */
+#np{position:fixed;inset:0;z-index:50;background:#000;transform:translateY(100%);transition:transform .6s var(--ease);overflow-y:auto}
+#np.open{transform:none}
+#np .inner{max-width:760px;margin:0 auto;padding:70px 6vw 60px}
+#np .down{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:18px;cursor:pointer;z-index:2}
+#np .big{width:min(320px,70vw);aspect-ratio:1;border-radius:18px;margin:0 auto 28px;box-shadow:0 30px 80px rgba(63,63,255,.35)}
+#np h2{text-align:center;margin-bottom:6px}
+#np .who{text-align:center;color:var(--sub);margin-bottom:28px}
+.lyrics{list-style:none}
+.lyrics li{padding:18px 0;border-top:1px solid var(--line);opacity:.35;transition:opacity .4s}
+.lyrics li.cur{opacity:1}
+.lyrics li.role{background:rgba(63,63,255,.12);border-radius:10px;padding:14px 16px;border-top:0;margin-bottom:6px}
+.lyrics b{display:block;color:var(--blue2);font-size:13px;margin-bottom:4px}
+pre{background:var(--card);border:1px solid var(--line);color:#D6D8E4;border-radius:10px;padding:16px;font-size:13px;overflow-x:auto;margin-top:18px}
+
+/* FLO AARRR 분석 */
+.north{background:linear-gradient(120deg,rgba(63,63,255,.22),rgba(139,92,255,.1));border:1px solid rgba(88,104,255,.45);border-radius:16px;padding:22px 26px;margin-bottom:22px}
+.ns-k{font-size:12px;font-weight:700;color:var(--mint);letter-spacing:1px}
+.ns-v{display:block;font-size:clamp(20px,2.6vw,26px);font-weight:900;margin:6px 0 8px;letter-spacing:-.5px}
+.north p{font-size:14px;line-height:1.7;color:#C9CBD6}
+.aarrr{display:grid;grid-template-columns:260px 1fr;gap:22px;align-items:start}
+.funnel{display:flex;flex-direction:column;gap:8px}
+.fs{position:relative;display:flex;align-items:baseline;gap:8px;border:0;background:var(--card);color:var(--sub);font:inherit;text-align:left;padding:14px 16px;border-radius:10px;cursor:pointer;overflow:hidden;transition:color .3s}
+.fs i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,rgba(63,63,255,.55),rgba(139,92,255,.25));transition:width 1s var(--ease)}
+.in .fs i{width:var(--w)}
+.fs:nth-child(2) i{transition-delay:.1s}.fs:nth-child(3) i{transition-delay:.2s}.fs:nth-child(4) i{transition-delay:.3s}.fs:nth-child(5) i{transition-delay:.4s}
+.fs b,.fs small{position:relative}
+.fs b{font-size:15px}.fs small{font-size:12px}
+.fs.on{color:#fff;outline:1.5px solid var(--blue2)}
+.stages{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;min-height:300px}
+.stg{display:none;animation:stg .5s var(--ease)}.stg.on{display:block}
+@keyframes stg{from{opacity:0;transform:translateX(16px)}}
+.stg h3{font-size:18px;margin-bottom:8px}.stg>p{font-size:14px;line-height:1.7;color:#C9CBD6;margin-bottom:14px}
+.mt{list-style:none}
+.mt li{display:grid;grid-template-columns:160px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.mt b{color:var(--blue2)}.mt span{color:#C9CBD6}
+@media(max-width:820px){.aarrr{grid-template-columns:1fr}.mt li{grid-template-columns:1fr;gap:2px}}
+/* 경력 이미지 — 포스터 전체가 보이도록 맞추고, 뒤에는 같은 이미지를 흐리게 깔기 */
+.cover{position:relative;overflow:hidden;cursor:default}
+.cover .cv-bg,.cover .cv-img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s var(--ease)}
+.cover .cv-bg{object-fit:cover;filter:blur(22px) brightness(.55);transform:scale(1.2)}
+.cover .cv-img{object-fit:contain}
+.cover.hasimg .cv-bg,.cover.hasimg .cv-img{opacity:1}
+.cover.fading .cv-img,.cover.fading .cv-bg{opacity:0}
+.cover.hasimg>div{display:none}
+.cover>div{position:relative;z-index:1}
+.cv-dots{display:none!important;position:absolute;left:0;right:0;bottom:10px;z-index:3;display:flex;justify-content:center;gap:6px}
+.cv-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.4);cursor:pointer;transition:all .3s}
+.cv-dots i.on{width:18px;background:#fff}
+.cv-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:none;transition:background .2s}
+.cv-nav:hover{background:var(--blue)}.cv-nav.prev{left:10px}.cv-nav.next{right:10px}
+.cover.multi .cv-nav{display:block}
+/* 경력 화면 — 상단 번호 버튼 + 제목 + 큰 이미지 */
+#s3 .album{display:flex;flex-direction:column;gap:14px}
+#s3 .tracks{order:1}#s3 .cover{order:2}#s3 .cv-thumbs{order:3}#s3 .album>.edit-ui.add{order:4;margin-top:0}
+#s3 .tracks li{display:none;grid-template-columns:1fr auto;padding:4px 0;border:0;background:none!important;cursor:default}
+#s3 .tracks li.sel{display:grid;animation:stg .5s var(--ease)}
+#s3 .tracks li .n{display:none}
+#s3 .tracks h3{font-size:clamp(20px,2.6vw,26px);font-weight:900;letter-spacing:-.5px}
+#s3 .tracks p{font-size:14px;margin-top:6px}
+#s3 .tracks .t{align-self:start;font-size:13px;padding-top:6px}
+#s3 .cover{aspect-ratio:16/9;max-height:56vh;width:100%;padding:0;border-radius:16px;background:var(--card)}
+#s3 h2{margin-bottom:18px}
+.ctabs{display:flex;align-items:center;margin-bottom:18px}
+.ct{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:16px;font-weight:900;cursor:pointer;flex:none;transition:all .35s var(--ease)}
+.ct:hover{border-color:var(--blue2);color:#fff}
+.ct.done{border-color:var(--blue);color:#fff}
+.ct.on{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.12);box-shadow:0 0 0 6px rgba(63,63,255,.18)}
+.ct-line{flex:0 1 56px;min-width:16px;height:2px;background:var(--line);transition:background .4s}
+.ct-line.done{background:var(--blue)}
+.editing #s3 .tracks li.sel{padding-right:30px}
+@media(max-width:820px){#s3 .cover{aspect-ratio:4/5;max-height:60vh}}
+.cv-thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:thin}
+.cv-thumbs[hidden]{display:none}
+.editing .cv-thumbs button{cursor:grab}
+.cv-thumbs button.drag{opacity:.2}.cv-thumbs button.over{border-color:var(--blue2);opacity:1;transform:translateX(4px)}
+.cv-move{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:4;display:none;gap:6px}
+.editing .cover.hasimg .cv-move{display:flex}
+.cv-move button{border:0;border-radius:999px;background:rgba(0,0,0,.7);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;cursor:pointer;white-space:nowrap}
+.cv-move button:hover{background:var(--mint);color:#000}
+.cv-thumbs button{flex:none;height:64px;padding:0;border:2px solid transparent;border-radius:6px;background:var(--card);overflow:hidden;cursor:pointer;opacity:.45;transition:opacity .2s,border-color .2s}
+.cv-thumbs button:hover{opacity:.8}
+.cv-thumbs button.on{opacity:1;border-color:var(--mint)}
+.cv-thumbs img{height:100%;width:auto;display:block}
+.cv-zoom{position:absolute;left:10px;top:10px;z-index:4;border:0;border-radius:999px;background:rgba(0,0,0,.6);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:6px 10px;cursor:pointer;display:none}
+.cover.hasimg .cv-zoom{display:block}.cover.hasimg{cursor:zoom-in}.editing .cover.hasimg{cursor:pointer}
+#lb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column}
+#lb[hidden]{display:none}
+.lb-dim{position:absolute;inset:0;background:rgba(0,0,0,.94)}
+.lb-top{position:relative;display:flex;align-items:center;gap:14px;padding:14px 20px;color:#fff}
+.lb-num{font-size:12px;color:var(--sub);font-weight:700;white-space:nowrap}
+.lb-cap{flex:1;font-size:15px;font-weight:700}
+.lb-x{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:22px;cursor:pointer}
+.lb-stage{position:relative;flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:0 70px}
+.lb-img{max-width:100%;width:auto;height:auto;margin:auto;border-radius:8px;opacity:0;transform:scale(.98);transition:opacity .25s,transform .25s;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb-img.show{opacity:1;transform:none}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:30px;cursor:pointer}
+.lb-nav:hover{background:var(--blue)}.lb-prev{left:12px}.lb-next{right:12px}
+.lb-thumbs{position:relative;display:flex;gap:8px;overflow-x:auto;padding:12px 20px 18px;justify-content:safe center}
+.lb-thumbs img{height:54px;width:auto;border-radius:4px;opacity:.4;cursor:pointer;border:2px solid transparent;flex:none;transition:opacity .2s}
+.lb-thumbs img.on{opacity:1;border-color:var(--mint)}
+@media(max-width:700px){.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:24px}}
+.cv-up{position:absolute;inset:0;z-index:2;display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:rgba(0,0,0,.5);color:#fff;font-size:13px;font-weight:700;border:0;font-family:inherit;cursor:pointer}
+.cv-up small{font-weight:400;font-size:11px;color:#ccc}
+.cv-up b{width:48px;height:48px;border-radius:50%;background:var(--mint);color:#000;display:grid;place-items:center;font-size:24px;margin-bottom:4px}
+.editing .cover{cursor:pointer}.editing .cover:hover .cv-up,.editing .cover:not(.hasimg) .cv-up{display:flex}
+.cv-del{position:absolute;right:10px;top:10px;z-index:4;display:none;border:0;border-radius:999px;background:#FF4D4F;color:#fff;font:inherit;font-size:12px;padding:5px 10px;cursor:pointer}
+.editing .cover.hasimg .cv-del{display:block}
+.tracks li{cursor:pointer}
+.tracks li.sel{background:var(--card2)}
+.tracks li.sel .n{color:var(--mint)}
+.tracks li .ti{display:none}
+/* 역량 화면 */
+.cap-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.cap-tabs button{border:1px solid var(--line);background:var(--card);color:var(--sub);font:inherit;font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .25s}
+.cap-tabs button:hover{color:#fff;border-color:var(--blue2)}
+.cap-tabs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.caps{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.cap{display:none}.cap.on{display:block;animation:stg .5s var(--ease)}
+.cap-src{font-size:12px;font-weight:700;color:var(--mint);letter-spacing:1px}
+.cap-head h3{font-size:clamp(18px,2.2vw,22px);font-weight:900;margin:6px 0 16px;letter-spacing:-.5px}
+.cap-body{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;align-items:start}
+.flow{list-style:none;counter-reset:f}
+.flow li{counter-increment:f;display:grid;grid-template-columns:30px 110px 1fr;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line);font-size:13px}
+.flow li:before{content:counter(f);width:24px;height:24px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:12px;display:grid;place-items:center}
+.flow b{font-size:14px}.flow span{color:#C9CBD6;line-height:1.6}
+.kpis2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpis2 div{background:#0C0C0E;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpis2 b{display:block;font-size:22px;font-weight:900;color:var(--blue2);letter-spacing:-.5px}
+.kpis2 small{font-size:12px;color:var(--sub)}
+.cap-note{font-size:13px;line-height:1.7;color:#C9CBD6;margin-bottom:12px}
+.pts{list-style:none;margin-bottom:12px}
+.pts li{padding:9px 0;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
+.pts b{display:block;color:#fff;font-size:14px;margin-bottom:2px}.pts span{color:#C9CBD6}
+.code{background:#0C0C0E;border:1px solid var(--line);border-radius:12px;padding:16px 18px;font:12.5px/1.65 ui-monospace,Consolas,monospace;color:#D6D8E4;overflow-x:auto;white-space:pre;margin:0}
+.code .kw{color:#8B9BFF;font-weight:700}.code .st{color:#3DDBD9}.code .cm{color:#6C6C74;font-style:italic}.code .nu{color:#FFB547}
+.doc{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--mint);text-decoration:none;border:1px solid rgba(61,219,217,.4);border-radius:999px;padding:8px 14px;transition:all .2s}
+.doc:hover{background:var(--mint);color:#000}
+.hyp{width:100%;border-collapse:collapse;font-size:13px;line-height:1.6}
+.hyp th{text-align:left;color:var(--mint);font-size:12px;padding:8px;border-bottom:1px solid var(--line)}
+.hyp td{padding:10px 8px;border-bottom:1px solid var(--line);color:#C9CBD6;vertical-align:top}
+.hyp td:first-child{color:#fff;font-weight:700}
+.daynight{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dn{border-radius:14px;padding:22px 20px;min-height:170px}
+.dn span{font-size:13px;font-weight:900;letter-spacing:1px}
+.dn p{font-size:15px;line-height:1.7;margin-top:10px}
+.dn.day{background:linear-gradient(150deg,#F1EDE6,#D9D3FF);color:#111}
+.dn.night{background:linear-gradient(150deg,#0B0B2A,#3F3FFF);color:#fff}
+@media(max-width:900px){.cap-body{grid-template-columns:1fr}.flow li{grid-template-columns:30px 1fr}.flow li span{grid-column:2}.daynight{grid-template-columns:1fr}}
+/* 프로젝트 상세 — 이미지 갤러리 · 문서 */
+.chart .thumb{background-size:cover;background-position:center}
+#np pre span{color:#6C6C74;font-style:italic}
+#np pre{font:12.5px/1.65 ui-monospace,Consolas,monospace;white-space:pre}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;transition:transform .25s var(--ease),border-color .25s}
+.gal img:hover{transform:translateY(-3px);border-color:var(--mint)}
+.docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#np .inner{max-width:900px}
+/* 자기소개 */
+.about{max-width:1040px}
+.ab-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ab-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.ab-k{font-size:12px;font-weight:700;color:var(--mint);letter-spacing:1px}
+.ab-card h3{font-size:17px;font-weight:900;margin:8px 0 10px;line-height:1.4}
+.ab-card p,.ab-grow p{font-size:14px;line-height:1.75;color:#C9CBD6}
+.ab-card p b,.ab-grow p b{color:#fff}
+.ab-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.ab-tags span{font-size:12px;font-weight:700;color:var(--blue2);background:rgba(63,63,255,.12);border-radius:999px;padding:5px 10px}
+.ab-grow{margin-top:14px;background:linear-gradient(120deg,rgba(63,63,255,.22),rgba(139,92,255,.08));border:1px solid rgba(88,104,255,.45);border-radius:16px;padding:20px 24px}
+.ab-grow p{margin-top:8px}
+.ab-close{margin:22px 0 10px}
+.ab-close p{font-size:clamp(16px,1.9vw,19px);font-weight:700;line-height:1.7;color:#fff}
+.ab-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--sub);font-size:14px}
+.ab-contact .btn{margin:0 0 0 auto;padding:10px 20px}
+@media(max-width:900px){.ab-grid{grid-template-columns:1fr}}
+/* 원본 PDF 카드 */
+.pdfcard{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:20px;border-radius:14px;text-decoration:none;color:#fff;
+  background:linear-gradient(120deg,rgba(63,63,255,.25),rgba(139,92,255,.1));border:1px solid rgba(88,104,255,.5);transition:transform .25s var(--ease),border-color .25s}
+.pdfcard:hover{transform:translateY(-2px);border-color:var(--mint)}
+.pdf-ic{width:46px;height:56px;border-radius:6px;background:#fff;color:var(--blue);font-weight:900;font-size:13px;display:grid;place-items:center;flex:none;
+  clip-path:polygon(0 0,72% 0,100% 22%,100% 100%,0 100%)}
+.pdf-t{flex:1}.pdf-t b{display:block;font-size:16px}.pdf-t small{color:var(--sub);font-size:12px}
+.pdf-go{font-size:13px;font-weight:700;color:var(--mint);white-space:nowrap}
+.stg-k{display:block;font-size:12px;font-weight:700;color:var(--mint);letter-spacing:1px;margin-bottom:8px}
+.hint{color:var(--sub)!important;font-size:13px!important}
+.fs.star b{color:#fff}.fs.last{margin-top:6px}
+.fs.last i{background:linear-gradient(90deg,rgba(61,219,217,.35),rgba(63,63,255,.15))}
+/* 마지막으로 */
+.stg.letter blockquote{font-size:clamp(20px,2.4vw,26px)!important;margin:0 0 18px!important}
+.stg.letter .verses p{font-size:14px;margin-bottom:12px}
+blockquote{font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.35;letter-spacing:-1px;margin:6px 0 30px;
+  background:linear-gradient(90deg,#fff,#B9BEFF 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent}
+.verses p{font-size:16px;line-height:1.9;color:#fff;opacity:.22;margin-bottom:18px;transition:opacity 1s var(--ease),transform 1s var(--ease);transform:translateY(8px)}
+.verses p.lit{opacity:.75;transform:none}
+.verses p.cur{opacity:1}
+.verses p.last.lit{color:#fff;opacity:1}
+.sign{color:var(--sub);font-size:13px;text-align:right}
+.motive.home-motive{margin-top:22px;padding:18px 22px;font-size:14px;line-height:1.75;color:#C9CBD6;background:rgba(20,20,22,.8)}
+.motive.home-motive b{color:#fff}
+.sk{display:none}.sk.on{display:block}.sk p{margin-top:6px;line-height:1.7;color:#C9CBD6}
+/* 글 수정 모드 */
+.editbtn{border:1px solid var(--line);background:var(--card2);color:#fff;font:inherit;font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer}
+.editing .editbtn{background:var(--mint);color:#000;border-color:var(--mint)}
+.editing [contenteditable]{outline:1px dashed rgba(61,219,217,.45);outline-offset:3px;border-radius:4px;cursor:text}
+.editing [contenteditable]:focus{outline:2px solid var(--mint);background:rgba(61,219,217,.06)}
+.edit-bar{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:45;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;
+  background:rgba(20,20,22,.95);border:1px solid var(--mint);border-radius:12px;padding:8px 12px;font-size:12px;color:var(--sub);max-width:calc(100% - 24px)}
+.edit-bar[hidden]{display:none}
+.edit-bar button,#exportBox .x{border:0;background:var(--mint);color:#000;font:inherit;font-weight:700;padding:7px 12px;border-radius:8px;cursor:pointer}
+.edit-bar button.ghost{background:var(--card2);color:#fff}
+.edit-ui.del{position:absolute;right:-8px;top:-8px;width:24px;height:24px;border-radius:50%;border:0;background:#FF4D4F;color:#fff;cursor:pointer;font-size:14px;line-height:1}
+.tracks li,.chart li{position:relative}
+.edit-ui.add{margin-top:12px;width:100%;padding:12px;border:1.5px dashed var(--mint);background:none;color:var(--mint);border-radius:10px;font:inherit;font-weight:700;cursor:pointer}
+#exportBox{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:grid;place-items:center;padding:20px}
+#exportBox[hidden]{display:none}
+#exportBox .in2{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;width:min(760px,100%);position:relative}
+#exportBox .x{position:absolute;right:14px;top:14px}
+#exportBox p{color:var(--sub);font-size:13px;margin:6px 0 12px}
+#exportBox textarea{width:100%;height:50vh;background:#000;color:#D6D8E4;border:1px solid var(--line);border-radius:8px;padding:12px;font:12px monospace}
+#flash{position:fixed;left:50%;bottom:150px;transform:translate(-50%,20px);background:var(--mint);color:#000;font-weight:700;font-size:13px;padding:8px 14px;border-radius:999px;opacity:0;transition:all .3s;z-index:70;pointer-events:none}
+#flash.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:600px){.modes{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
+body:not(.editing) #s3 .cover:not(.hasimg){display:none}
+</style>
+</head>
+<body>
+<header><div class="logo">이수진<b>.</b></div><div class="modes" id="modes"><button data-v="push" class="on">밀어올리기</button><button data-v="zoom">확대</button><button data-v="blur">블러</button></div><span class="chip">고객 분석 인턴 지원</span><button id="editBtn" class="editbtn">✎ 글 수정</button></header>
+
+<main id="main">
+  <!-- 1 -->
+  <section id="s1" data-name="이수진 · 소개" data-sub="Track 01 · 소개"><div class="wrap reco">
+    <div>
+      <span class="badge rv">FLO CX팀 지원</span>
+      <h1 class="rv">데이터로 예술을<br><em>다시 읽는 사람</em></h1>
+      <p class="rv">공연 기획자이자 DJ로 오랜 기간을 활동해오며 고객이 왜 오고 왜 떠나는지를 직접 겪었습니다. 데이터 분석으로 그 이유를 숫자로 분석하고 우리의 문화와 예술이 더 나은 방향으로 이어가기 위해 기여합니다.</p>
+      <div class="motive rv home-motive"><b>지원 동기</b><br>꼭 공연이 아니더라도, 어떤 사업이던 가장 어려운 것은 새 고객이 유입되고, 고객을 유지하는 것이라고 생각합니다. 좋은 음악이 있어도, 좋은 서비스를 제공하여도 이것을 어떻게 알리고 그들의 마음에 닿게 할 것 인가는 좋은 서비스를 만든 것과 다른 문제라고 생각합니다. FLO가 말하는 "더 많은 음악이 팬을 만나게 하는 일"은 제가 현장에서 붙잡고 있던 문제와 같습니다. CX팀에서 고객의 목소리를 데이터로 읽고, FLO가 고객의 여정을 함께 하는데에 기여하고 싶습니다.</div>
+      <button class="playbtn rv" onclick="go(1)"><i></i>FLO 분석 보기</button>
+    </div>
+    <label class="photo rv" id="photo">
+      <img id="photoImg" src="photo.jpg" alt="이수진 프로필 사진" onload="this.parentNode.classList.add('has')" onerror="this.removeAttribute('src')">
+      <span class="up"><b>＋</b>사진 업로드<small>클릭해서 사진을 선택하세요</small></span>
+      <input type="file" accept="image/*" id="photoIn" hidden>
+    </label>
+  </div></section>
+  <section id="sA" data-tab="FLO 분석" data-name="FLO AARRR 분석" data-sub="Track 02 · 부트캠프 미션"><div class="wrap">
+    <div class="label rv">FLO · AARRR ANALYSIS</div>
+    <h2 class="rv">예전부터 FLO에 대해 관심을 가지고 분석했습니다.<small>부트캠프 과제 07 · 직접 서비스를 이해하고, 추측해본 FLO 지표 체계</small></h2>
+    <a class="pdfcard rv" href="flo-aarrr.pdf" target="_blank" rel="noopener">
+      <span class="pdf-ic">PDF</span>
+      <span class="pdf-t"><b>원본 과제 보기 — FLO AARRR 지표 설계</b><small>6페이지 · 실제 제출본</small></span>
+      <span class="pdf-go">열기 ↗</span>
+    </a>
+    <div class="aarrr rv">
+      <div class="funnel">
+        <button class="fs star on"><i style="--w:100%"></i><b>North Star</b><small>북극성 지표</small></button>
+        <button class="fs"><i style="--w:92%"></i><b>Acquisition</b><small>획득</small></button>
+        <button class="fs"><i style="--w:80%"></i><b>Activation</b><small>활성화</small></button>
+        <button class="fs"><i style="--w:68%"></i><b>Retention</b><small>유지</small></button>
+        <button class="fs"><i style="--w:56%"></i><b>Revenue</b><small>수익</small></button>
+        <button class="fs"><i style="--w:44%"></i><b>Referral</b><small>추천</small></button>
+        <button class="fs last"><i style="--w:100%"></i><b>마지막으로…</b><small>맺음말</small></button>
+      </div>
+      <div class="stages">
+        <div class="stg on"><span class="stg-k">North Star · 북극성 지표</span><h3>소비자 1인당 총 음악 청취 시간</h3><p>가입도 결제도 결국 음악을 듣기 위한 수단입니다. 청취 시간은 가입자 수나 매출처럼 일시적으로 부풀릴 수 없고, 소비자가 진짜 만족해야만 오릅니다. 다섯 단계는 모두 이 지표를 향한 경로이며, 다섯 단계가 모두 건강할 때 비로소 청취 시간이 늘어납니다.</p><p class="hint">왼쪽 단계를 눌러 지표를 살펴보세요 →</p></div>
+<div class="stg"><span class="stg-k">Acquisition · 획득</span><h3>어디서부터 소비자 획득으로 볼 것인가?</h3><p>광고를 통해 소비자가 첫 화면을 마주하는 순간까지입니다. 광고가 얼마나 많은 소비자에게 닿는지, 그 비용이 합리적인지 확인합니다.</p>
+          <ul class="mt"><li><b>CTR</b><span>클릭 수 ÷ 노출 수 × 100 — 광고 소재의 매력도</span></li><li><b>CPC</b><span>광고비 ÷ 클릭 수 — 클릭 1회당 비용</span></li><li><b>CPR</b><span>광고비 ÷ 도달 소비자 수(중복 제거)</span></li><li><b>CAC1</b><span>마케팅 총비용 ÷ 신규 가입자 수 — 가입 1명당 비용</span></li></ul></div>
+<div class="stg"><span class="stg-k">Activation · 활성화</span><h3>어디서부터 소비자 활성화로 볼 것인가?</h3><p>첫 화면 이후 얼마나 머무는지를 봅니다. 소비자에게 "나를 위한 서비스"라는 인상을 심어 동반자가 될 자격이 있는지 확인합니다.</p>
+          <ul class="mt"><li><b>5초 이탈률</b><span>5초 내 이탈 세션 ÷ 전체 유입 세션 × 100</span></li><li><b>체류 시간</b><span>세션별 체류 시간 평균</span></li><li><b>프로모션 PV · UV</b><span>이벤트 페이지 조회 수 · 순 방문자 수</span></li><li><b>곡 목록 붙여넣기 비율</b><span>아하 모먼트 — FLO만의 탐색 기능이 설득력을 갖는가</span></li><li><b>캡처 이미지로 찾기 비율</b><span>아하 모먼트 — 직관적 탐색 기능의 가치 확인</span></li></ul></div>
+<div class="stg"><span class="stg-k">Retention · 유지</span><h3>어디서부터 소비자 유지로 볼 것인가?</h3><p>한 번 들어온 소비자가 떠나지 않고, 다시 돌아오는지를 봅니다. FLO가 소비자 인생의 동반자로 인정받았는지를 드러냅니다.</p>
+          <ul class="mt"><li><b>DAU · MAU</b><span>일간 · 월간 활동 순 소비자 수</span></li><li><b>고착도</b><span>DAU ÷ MAU × 100</span></li><li><b>콘텐츠별 PV · UV · 체류 시간</b><span>차트·플레이리스트·라이브 등 FLO를 써야 하는 이유</span></li><li><b>코호트 리텐션율</b><span>가입 시점·프로모션·광고 채널별 X개월 뒤 활동 비율</span></li></ul></div>
+<div class="stg"><span class="stg-k">Revenue · 수익</span><h3>어디서부터 수익화로 볼 것인가?</h3><p>유지된 소비자가 실제 매출로 이어지는지 봅니다. 한 명을 데려온 비용(CAC2)보다 그가 만드는 가치(LTV)가 큰지를 따집니다.</p>
+          <ul class="mt"><li><b>유료 전환율</b><span>유료 전환 소비자 ÷ 전체 소비자 × 100</span></li><li><b>CAC2</b><span>마케팅 총비용 ÷ 첫 유료 전환 소비자</span></li><li><b>LTV</b><span>평균 결제액 × 결제 빈도 × 평균 유지 기간 — LTV/CAC2 3배 이상이면 건강</span></li><li><b>MRR</b><span>유료 소비자 수 × 구독 가격</span></li><li><b>ARPU · ARPPU</b><span>총매출 ÷ 전체 활성 소비자 · 유료 소비자</span></li></ul></div>
+<div class="stg"><span class="stg-k">Referral · 추천</span><h3>어디서부터 추천으로 볼 것인가?</h3><p>만족한 소비자가 새 소비자를 데려오는지 봅니다. 좋은 음악이 기억이 되어 누군가의 여정으로 이어집니다. (친구 초대 · 첫 달 100원 이벤트 기준)</p>
+          <ul class="mt"><li><b>프로모션 참여율</b><span>링크 공유 소비자 ÷ 전체 소비자 × 100</span></li><li><b>가입 전환 시간</b><span>링크 수신 후 가입 완료까지 걸린 시간 분포</span></li><li><b>가입 유효성</b><span>링크로 가입한 신규 소비자 ÷ 발송 링크 수 × 100</span></li><li><b>혜택 비용 효율</b><span>추천 가입자 1명당 혜택 비용 — CAC1과 비교</span></li><li><b>앱스토어 별점</b><span>1~5점 분포 — 신규 소비자에게 주는 영향 예측</span></li></ul></div>
+        <div class="stg letter"><blockquote class="rv">“우리는 소비자의 삶에<br>어떤 음악을, 어떤 순간을<br>남기고 있는가”</blockquote>
+    <div class="verses">
+      <p>도달과 클릭, 전환과 유지의 수학적 숫자들은 차갑지만, 그 숫자 하나하나의 끝에는 이어폰을 끼고 자신만의 계절, 추억을 듣는 한 사람이 있습니다.</p>
+      <p>개인을 파악한 좋은 지표는 한 사람에 대해 더 깊이 있게 알 수 있도록 도와준다고 생각합니다. 그 사람이 어느 계절에 머물렀는가, 어느 시대에 머물렀는가, 사랑의 기억 속 어떤 순간에서 망설였는지, 그리고 무엇이 그 사람을 다시 살아가게 하는가. 어떤 곡이 그의 삶과 흘러갔는가를 우리는 지표를 통해서 바라보고 이해해야 합니다.</p>
+      <p>매출, 당연히 중요합니다. 하지만 매출은 결국 소비자가 우리와 함께할 때, 우리가 주고자 하는 가치가 진정으로 그 한 사람의 가슴에 도달할 때 발생합니다. 그 한 사람에게 더 소중한 순간을 돌려주기 위해, 소비자에게 어떻게 도달하고 어떤 식으로 유지되는가, 그 구조를 살펴보아야 합니다.</p>
+      <p class="last">삶도 음악도 흘러갑니다. 음악은 우리 모두의 기억입니다. FLO가 누군가의 가장 빛나는 순간에 함께 흐르고 있기를, 그리고 그 순간이 다시 누군가에게 추천되어 찬란하고 아름다운, 죽음까지 도달하는 삶의 여정을 함께하게 되기를 바랍니다.</p>
+    </div>
+          <p class="sign">— 미션 07 · 이수진</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- 2 -->
+  <section id="s2" data-name="어떤 역량을 좋아하세요?" data-sub="Track 02 · 역량">
+<div class="wrap">
+  <div class="label rv">HOW I WORK</div>
+  <h2 class="rv">역량 — 이렇게 일했습니다<small>모든 내용은 실제로 수행한 프로젝트 문서에 근거합니다</small></h2>
+  <div class="cap-tabs rv">
+    <button class="on">웹 스크래핑 · 리뷰 분석</button><button>SQL</button><button>Python · 데이터 수집</button><button>가설 설계 · 검증</button><button>AI 활용 · 자동화</button>
+  </div>
+  <div class="caps rv">
+    <div class="cap on">
+      <div class="cap-head"><span class="cap-src">제페토 리뷰 분석 · 2026.11</span><h3>앱 리뷰 16,526건을 직접 모아 불만의 이동을 찾았습니다</h3></div>
+      <div class="cap-body">
+        <ol class="flow"><li><b>수집</b><span>구글플레이·앱스토어 한국·미국 공개 리뷰. 별점·작성일·본문만, 개인 식별 정보는 제외. 중복 14건 제거</span></li>
+          <li><b>형태소 분석</b><span>Kiwi로 명사·서술어 추출, 불용어 제거</span></li>
+          <li><b>주제 찾기</b><span>NMF(비음수 행렬 분해, 함께 자주 나오는 단어 묶음으로 주제를 찾는 기법)로 부정 리뷰 주제 후보 도출</span></li>
+          <li><b>분류 · 직접 검증</b><span>6개 범주 키워드 규칙 적용 → 부정 리뷰 40건을 직접 읽어 약 90% 적절 확인, 오분류 규칙 2건 수정</span></li>
+          <li><b>감성 모델</b><span>로지스틱 회귀로 본문의 긍정 확률 예측, 교차 검증 AUC 0.90</span></li>
+          <li><b>통계 검정</b><span>카이제곱 검정으로 전후 부정 비율 차이 확인 (p&lt;0.001)</span></li></ol>
+        <div class="cap-side"><div class="kpis2"><div><b>16,526</b><small>수집 리뷰</small></div><div><b>23.8→32.9%</b><small>2025.12 전후 부정 비율</small></div><div><b>44.6%</b><small>부정 리뷰 중 재화·과금</small></div><div><b>5.6%</b><small>별점은 높지만 본문은 불만</small></div></div>
+          <p class="cap-note">별점 평균만 보면 놓치는 불만(5.6%)까지 본문으로 잡아냈습니다. 결론은 모두 가설로 두고, 표본 편향 등 한계를 함께 적었습니다.</p>
+          <a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 원본 보고서 보기 · 8쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">제페토 검증 설계 · 코드잇 스프린트</span><h3>가설을 확인할 지표를 SQL로 설계하고 실행까지 확인했습니다</h3></div>
+      <div class="cap-body">
+        <div><pre class="code"><span class="cm">-- 지표 ① 첫 주 무료 재화 구매 여부별 2주차 잔존율</span>
+<span class="kw">WITH</span> first_week_buyers <span class="kw">AS</span> (
+  <span class="kw">SELECT DISTINCT</span> w.user_id
+  <span class="kw">FROM</span> wallet_events w
+  <span class="kw">JOIN</span> users u <span class="kw">ON</span> u.user_id = w.user_id
+  <span class="kw">WHERE</span> w.event_type = <span class="st">'spend'</span> <span class="kw">AND</span> w.source = <span class="st">'free'</span>
+    <span class="kw">AND</span> w.event_date &lt; DATE(u.signup_date, <span class="st">'+7 day'</span>)
+), retained <span class="kw">AS</span> ( <span class="cm">/* 가입 8~14일째 접속자 */</span> ... )
+<span class="kw">SELECT CASE WHEN</span> b.user_id <span class="kw">IS NOT NULL THEN</span> <span class="st">'bought_with_free'</span>
+            <span class="kw">ELSE</span> <span class="st">'no_purchase'</span> <span class="kw">END AS</span> segment,
+       ROUND(100.0 * COUNT(r.user_id) / COUNT(*), 1) <span class="kw">AS</span> week2_retention_pct
+<span class="kw">FROM</span> users u
+<span class="kw">LEFT JOIN</span> first_week_buyers b <span class="kw">ON</span> b.user_id = u.user_id
+<span class="kw">LEFT JOIN</span> retained r <span class="kw">ON</span> r.user_id = u.user_id
+<span class="kw">GROUP BY</span> segment;</pre></div>
+        <div class="cap-side"><ul class="pts"><li><b>가상 테이블 5개 설계</b><span>users · sessions · wallet_events · payments · sanctions</span></li>
+          <li><b>지표 쿼리 4개</b><span>2주차 잔존율, 무료 재화 만료율, 30일 결제 전환율, 제재 후 이탈률</span></li>
+          <li><b>실행 검증</b><span>가상 이용자 3,000명을 SQLite에 넣어 오류 없이 실행되는지 확인</span></li>
+          <li><b>쓰는 문법</b><span>WITH(임시 결과에 이름 붙이기), LEFT JOIN, CASE WHEN, 윈도우 함수(OVER·PARTITION BY·RANK)</span></li></ul>
+          <a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 문서 보기 · 4쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">클래스101 성장 회복 전략 · 미션17</span><h3>공공 API의 한계를 코드로 넘어 100만 건이 넘는 데이터를 모았습니다</h3></div>
+      <div class="cap-body">
+        <div><pre class="code"><span class="cm"># 전체 건수를 먼저 확인하고, 10만 행이 넘으면 12개월로 나눠 요청</span>
+first = call_list(page=<span class="nu">1</span>, crseTracseSe=cd)
+total = int(first[<span class="st">"scn_cnt"</span>])
+pages = (total + <span class="nu">99</span>) // <span class="nu">100</span>
+ranges = [(<span class="st">"20250101"</span>, <span class="st">"20251231"</span>)] \
+    <span class="kw">if</span> total &lt;= <span class="nu">100_000</span> <span class="kw">else</span> month_ranges(<span class="nu">2025</span>)
+
+<span class="kw">for</span> page <span class="kw">in</span> range(<span class="nu">2</span>, pages + <span class="nu">1</span>):
+    <span class="kw">for</span> attempt <span class="kw">in</span> range(<span class="nu">3</span>):      <span class="cm"># 실패 시 3번 재시도</span>
+        <span class="kw">try</span>: call_list(page=page) ...
+        time.sleep(<span class="nu">0.3</span>)</pre></div>
+        <div class="cap-side"><div class="kpis2"><div><b>84,524</b><small>내일배움카드 회차</small></div><div><b>15,101</b><small>사업주훈련 과정</small></div><div><b>104만 명</b><small>실제 수강 인원 추가 수집</small></div><div><b>1,500</b><small>앱 리뷰 (3개 앱)</small></div></div>
+          <ul class="pts"><li><b>한계 돌파</b><span>한 조건당 10만 행 제한 → 기간 분할 요청</span></li><li><b>안정성</b><span>3회 재시도, 받은 과정 기록 후 이어받기, 끝나면 API 총 건수와 대조</span></li><li><b>분석</b><span>pandas로 분야별 모집률·과정 수 정리, 가격·기간 회귀분석</span></li></ul>
+          <a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 보기 · 10쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">제페토 · 클래스101</span><h3>질문을 먼저 세우고, 데이터가 보여준 것에 따라 기획을 고쳤습니다</h3></div>
+      <div class="cap-body">
+        <table class="hyp"><tr><th>가설</th><th>확인할 지표</th><th>맞다면 예상되는 결과</th></tr>
+          <tr><td>무과금 이용자가 꾸밀 길이 좁아 핵심 가치를 경험하지 못하고 떠난다</td><td>첫 주 무료 재화 구매 여부별 2주차 잔존율 · 무료 재화 만료율</td><td>무료 재화로 산 집단의 잔존율이 높고, 무료 재화 상당량이 쓰이지 못하고 만료된다</td></tr>
+          <tr><td>제재에 대한 불신이 충성·결제 이용자의 이탈을 만든다</td><td>일시 제재 후 30일 이탈률(이의제기 결과별)</td><td>이의제기 기각 집단의 이탈률이 높다</td></tr></table>
+        <div class="cap-side"><ul class="pts"><li><b>검증 3단계</b><span>관찰(지표로 방향 확인) → 실험(일부 신규 가입자 A/B 테스트) → 판단(잔존 상승분과 유료 재화 감소분 비교)</span></li>
+          <li><b>우선순위</b><span>클래스101: 재무 영향 × 실행 용이성으로 네 영역(획득·유지·B2B·공급)의 순서를 정함</span></li>
+          <li><b>기획 수정</b><span>"정원 대비 신청"이 수요를 담는지 의심 → 기준을 바꿔 정보통신 모집률 8.8%를 36.2%로 재산정. 사업주훈련 신청 90%가 0명 → 실제 수강 인원 104만 명을 추가 수집</span></li>
+          <li><b>정직한 한계</b><span>측정할 수 없는 B2B는 점수 대신 정성 평가로 분리</span></li></ul></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">클래스101 · 분석 프로젝트 · 콘텐츠 운영</span><h3>판단은 제가 하고, 반복 작업은 AI에게 맡겼습니다</h3></div>
+      <div class="cap-body">
+        <div class="daynight"><div class="dn day"><span>낮 · 기획과 판단</span><p>수집 결과를 보며 질문하고, 기준과 가설을 직접 고쳤습니다.</p></div><div class="dn night"><span>밤 · AI 자동 수집</span><p>AI가 만든 수집 코드가 밤새 API를 호출하고, 아침에 검증 결과를 확인했습니다.</p></div></div>
+        <div class="cap-side"><ul class="pts"><li><b>보안 설계</b><span>AI는 인증키 값을 모른 채 코드를 작성. 키 파일은 작업 폴더 밖에 두고, 오류 메시지 속 키는 *** 로 가림</span></li>
+          <li><b>빈틈 발견·조치</b><span>Jupyter가 키 파일 백업 사본을 작업 폴더에 만든 것을 발견 즉시 삭제하고 키를 폴더 밖으로 옮김</span></li>
+          <li><b>AI 교차 검토</b><span>기획·쿼리 역할별 AI가 서로의 결과를 검토하게 해 오류를 줄임</span></li>
+          <li><b>콘텐츠 자동화</b><span>카드뉴스 기획 → 렌더링 → 게시 파이프라인 설계</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+  <!-- 3 -->
+  <section id="s3" data-name="경력 · 교육" data-sub="Track 03 · 경력"><div class="wrap">
+    <div class="label rv">EXPERIENCE</div>
+    <h2 class="rv">경력 · 교육</h2>
+    <div class="album">
+      <div class="cover rv"><div>Career</div></div>
+      <ul class="tracks" data-v8="1">
+        <li class="rv sel" data-preset="1"><span class="n">1</span><div><h3>코드잇 스프린트 · 데이터 분석 (DA) 16기</h3><p>SQL·Python·머신러닝, BigQuery·Looker Studio 파이프라인, 팀 프로젝트 수행</p></div></li>
+        <li class="rv" data-preset="1" data-preset2="1" data-flow5="1"><span class="n">2</span><div><h3>Rave Underground, SATURN · 프로모터 겸 레이블 운영</h3><p>아티스트 발굴, 앨범 발매, 기획, RA · 구글폼 · 네이버 예약 판매 구축, 티켓 판매 데이터 분석</p></div><img class="ti" alt="Rave Underground · SATURN — 티켓 판매 흐름 구조도" data-cap="Rave Underground · SATURN — 티켓 판매 흐름 구조도" src="ru-flow.jpg"><img class="ti" alt="" src="ru-ru0.jpg"><img class="ti" alt="" src="ru-ru1.jpg"><img class="ti" alt="" src="ru-ru2.jpg"><img class="ti" alt="" src="ru-ru3.jpg"><img class="ti" alt="" src="ru-saturn0.jpg"><img class="ti" alt="" src="ru-saturn1.jpg"><img class="ti" alt="" src="ru-goldie0.jpg"></li>
+        <li class="rv" data-preset="1" data-preset3="1" data-order4="1" data-split6="1"><span class="n">3</span><div><h3>NIGHTBOOK · 운영 대시보드</h3><p>입장객과 매출만 넣으면 노쇼율·LTV·정산액까지 자동 계산되는 대시보드를 기획·개발해 GitHub Pages로 무료 배포 (화면 속 수치는 예시 데이터)</p></div><img class="ti" alt="NIGHTBOOK · DAU 구성 · LTV 추이 (예시 데이터)" data-cap="NIGHTBOOK · DAU 구성 · LTV 추이 (예시 데이터)" src="rl-nb10.jpg"><img class="ti" alt="NIGHTBOOK · 시간당 평균 매출 추이 (예시 데이터)" data-cap="NIGHTBOOK · 시간당 평균 매출 추이 (예시 데이터)" src="rl-nb12.jpg"><img class="ti" alt="NIGHTBOOK · 베뉴별 평균 (예시 데이터)" data-cap="NIGHTBOOK · 베뉴별 평균 (예시 데이터)" src="rl-nb13.jpg"><img class="ti" alt="NIGHTBOOK · 회차별 매출 추이 (예시 데이터)" data-cap="NIGHTBOOK · 회차별 매출 추이 (예시 데이터)" src="rl-nb09.jpg"><img class="ti" alt="NIGHTBOOK · Per hour — 시간당 매출 추정 (예시 데이터)" data-cap="NIGHTBOOK · Per hour — 시간당 매출 추정 (예시 데이터)" src="rl-nb08.jpg"><img class="ti" alt="NIGHTBOOK · Night — 공연 기본 정보 (예시 데이터)" data-cap="NIGHTBOOK · Night — 공연 기본 정보 (예시 데이터)" src="rl-nb02.jpg"><img class="ti" alt="NIGHTBOOK · Tonight — 직전 회차 대비 요약 (예시 데이터)" data-cap="NIGHTBOOK · Tonight — 직전 회차 대비 요약 (예시 데이터)" src="rl-nb06.jpg"><img class="ti" alt="NIGHTBOOK · 메인 — 공연 정보 입력 (예시 데이터)" data-cap="NIGHTBOOK · 메인 — 공연 정보 입력 (예시 데이터)" src="rl-nb01.jpg"><img class="ti" alt="NIGHTBOOK · 공연 날짜 달력 — 저장된 회차 (예시 데이터)" data-cap="NIGHTBOOK · 공연 날짜 달력 — 저장된 회차 (예시 데이터)" src="rl-nb03.jpg"><img class="ti" alt="NIGHTBOOK · Door — 입장 지표 자동 계산 (예시 데이터)" data-cap="NIGHTBOOK · Door — 입장 지표 자동 계산 (예시 데이터)" src="rl-nb04.jpg"><img class="ti" alt="NIGHTBOOK · Sales — 매출·정산 자동 계산 (예시 데이터)" data-cap="NIGHTBOOK · Sales — 매출·정산 자동 계산 (예시 데이터)" src="rl-nb05.jpg"><img class="ti" alt="NIGHTBOOK · 정산서 (예시 데이터)" data-cap="NIGHTBOOK · 정산서 (예시 데이터)" src="rl-nb07.jpg"><img class="ti" alt="NIGHTBOOK · 정산액 · 노쇼율 · 정원 대비 입장률 (예시 데이터)" data-cap="NIGHTBOOK · 정산액 · 노쇼율 · 정원 대비 입장률 (예시 데이터)" src="rl-nb11.jpg"></li>
+        <li class="rv" data-preset="1" data-preset3="1" data-order4="1" data-split6="1" data-dev7="1"><span class="n">4</span><div><h3>rooted_linked · 클럽 씬 플랫폼</h3><p>[출시 전 · 서비스 개발 중] 장르 백과·믹스·커뮤니티 웹과, 방문자 행동(DAU·MAU·유입·방문 흐름)을 보는 관리자 대시보드를 기획·개발</p></div><img class="ti" alt="rooted_linked · 관리자 대시보드 · 방문 흐름 — 사용자 경로 (출시 전 테스트 화면)" data-cap="rooted_linked · 관리자 대시보드 · 방문 흐름 — 사용자 경로 (출시 전 테스트 화면)" src="rl-admin3.jpg"><img class="ti" alt="rooted_linked · 관리자 대시보드 · 커뮤니티 참여 · 많이 본 메뉴·장르 (출시 전 테스트 화면)" data-cap="rooted_linked · 관리자 대시보드 · 커뮤니티 참여 · 많이 본 메뉴·장르 (출시 전 테스트 화면)" src="rl-admin5.jpg"><img class="ti" alt="rooted_linked · 관리자 대시보드 · 믹스 재생 · 체류 시간 (출시 전 테스트 화면)" data-cap="rooted_linked · 관리자 대시보드 · 믹스 재생 · 체류 시간 (출시 전 테스트 화면)" src="rl-admin4.jpg"><img class="ti" alt="rooted_linked · 관리자 대시보드 · 사용자 — DAU·MAU·고착도 (출시 전 테스트 화면)" data-cap="rooted_linked · 관리자 대시보드 · 사용자 — DAU·MAU·고착도 (출시 전 테스트 화면)" src="rl-admin1.jpg"><img class="ti" alt="rooted_linked · 관리자 대시보드 · 유입 경로 (출시 전 테스트 화면)" data-cap="rooted_linked · 관리자 대시보드 · 유입 경로 (출시 전 테스트 화면)" src="rl-admin2.jpg"><img class="ti" alt="rooted_linked · PC · 홈 — 지구본 (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 홈 — 지구본 (출시 전 테스트 화면)" src="rl-pc1.jpg"><img class="ti" alt="rooted_linked · PC · 홈 — 평면도 (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 홈 — 평면도 (출시 전 테스트 화면)" src="rl-pc2.jpg"><img class="ti" alt="rooted_linked · PC · 장르 목록 (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 장르 목록 (출시 전 테스트 화면)" src="rl-pc3.jpg"><img class="ti" alt="rooted_linked · PC · 장르 목록 — 나라 필터 (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 장르 목록 — 나라 필터 (출시 전 테스트 화면)" src="rl-pc4.jpg"><img class="ti" alt="rooted_linked · PC · 장르 상세 — Amapiano (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 장르 상세 — Amapiano (출시 전 테스트 화면)" src="rl-pc5.jpg"><img class="ti" alt="rooted_linked · PC · 믹스 목록 (출시 전 테스트 화면)" data-cap="rooted_linked · PC · 믹스 목록 (출시 전 테스트 화면)" src="rl-pc6.jpg"><img class="ti" alt="rooted_linked · 모바일 · 홈 — 지구본 (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 홈 — 지구본 (출시 전 테스트 화면)" src="rl-m1.jpg"><img class="ti" alt="rooted_linked · 모바일 · 홈 — 평면도 (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 홈 — 평면도 (출시 전 테스트 화면)" src="rl-m2.jpg"><img class="ti" alt="rooted_linked · 모바일 · 장르 목록 (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 장르 목록 (출시 전 테스트 화면)" src="rl-m3.jpg"><img class="ti" alt="rooted_linked · 모바일 · 장르 목록 — 나라 필터 (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 장르 목록 — 나라 필터 (출시 전 테스트 화면)" src="rl-m4.jpg"><img class="ti" alt="rooted_linked · 모바일 · 장르 상세 — Amapiano (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 장르 상세 — Amapiano (출시 전 테스트 화면)" src="rl-m5.jpg"><img class="ti" alt="rooted_linked · 모바일 · 믹스 목록 (출시 전 테스트 화면)" data-cap="rooted_linked · 모바일 · 믹스 목록 (출시 전 테스트 화면)" src="rl-m6.jpg"></li>
+      </ul>
+    </div>
+  </div></section>
+
+  <!-- 4 -->
+  <section id="s4" data-name="프로젝트 차트" data-sub="Track 04 · 프로젝트"><div class="wrap">
+    <div class="label rv">PROJECTS</div>
+    <h2 class="rv">프로젝트<small>프로젝트를 누르면 문제 정의부터 개선안, 코드, 원본 문서까지 볼 수 있습니다</small></h2>
+    <ul class="chart">
+<li class="rv" data-c="t1" data-v9="1" data-role10="1"><div class="rank">1<small>TEAM</small></div><div class="thumb" style="background:#0F4C75 url(pj-vote1.jpg) center/cover"></div><div><h3>첫 결제자의 재결제 병목 진단</h3><p>10대 익명 투표 앱 · 6인 팀 · 전처리·대시보드·PPT 담당</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">코드잇 스프린트 고급 프로젝트 · 6인 팀(강력계 3팀) · 담당: 전처리 · 코드 리뷰 · 대시보드 · 발표 자료 구성 · MySQL, Python(pandas, matplotlib), 핵클 이벤트 로그</p>
+<ul class="lyrics"><li class="role"><b>내 역할</b><span>데이터 전처리(테이블 선별, 중복 제거, 시차 보정, 방문·연속 결제 정의), 팀 코드 리뷰, 대시보드 제작, 발표 자료 구성을 맡았습니다.</span></li><li><b>문제 정의</b><span>첫 결제 후 7일 재결제율이 한 달 만에 20.4%에서 7.1%로 떨어졌습니다. 재결제한 18.8%가 첫 결제 후 7일 매출의 44.9%를 만들었고, 재결제하지 않은 학생의 91.8%는 앱을 계속 쓰고 있었습니다.</span></li>
+<li><b>가설</b><span>앱은 다시 켜지만 상점까지 가지 않는다. 하트가 남아 있으면 상점에 갈 이유가 없다.</span></li>
+<li><b>검증</b><span>퍼널: 앱 재실행 72.7% → 상점 16.0% → 유료 상품 클릭 5.1% → 재결제 3.7%. 하트 잔액 0~99는 상점 진입 14.7%, 2,000 이상은 3.8%. 힌트 가격(200·700·1,700하트)으로 네 세그먼트를 나누고, 재결제 유저와의 격차를 95% 신뢰구간으로 비교했습니다.</span></li>
+<li><b>개선안 · 성과</b><span>우선순위 B → A → C → D. 1순위 B(잔액 200~699)는 부족 하트 결제 팝업과 유료 상품 상단 배치로 방문 중 결제율 2.6% → 5.5%를 목표로 제안. 개선 여지 결제자 +354명이며, 모든 안은 A/B 테스트로 확인하도록 설계했습니다.</span></li>
+<li><b>데이터 처리</b><span>25개 → 22개 테이블 선별, 완전 중복 198,273행 제거, 9시간 시차 보정, 30분 공백을 새 방문으로 정의, 첫 결제 10분 안 결제는 연속 결제로 분리했습니다.</span></li></ul>
+<pre><span># 30분 이상 비면 새 방문으로 나누고, 첫 결제 후 10분이 지난 방문만 남김</span>
+VISIT_GAP = pd.Timedelta(minutes=30)
+gap5 = ev5.groupby('user_id').event_datetime.diff()
+ev5['visit'] = (gap5.isna() | (gap5 &gt; VISIT_GAP)).cumsum()
+vis = ev5.groupby('visit').agg(user_id=('user_id', 'first'),
+        start=('event_datetime', 'min'), end=('event_datetime', 'max'))
+vis = vis[vis.start &gt;= vis.user_id.map(payer_first) + QUICK_GAP]</pre>
+<div class="gal"><img src="pj-votedash1.jpg" data-cap="재결제 병목 진단 · 대시보드"><img src="pj-vote12.jpg" data-cap="병목은 앱 → 상점 구간"><img src="pj-vote13.jpg" data-cap="하트 잔액별 상점 진입률"><img src="pj-vote9.jpg" data-cap="7일 재결제율 20% → 7%"><img src="pj-vote15.jpg" data-cap="힌트 가격 기준 네 세그먼트"><img src="pj-vote16.jpg" data-cap="세그먼트 우선순위"><img src="pj-vote18.jpg" data-cap="세그먼트별 개선안"><img src="pj-vote22.jpg" data-cap="A/B 테스트 확인 방법"><img src="pj-vote1.jpg" data-cap="발표 표지"><img src="pj-voterep1.jpg" data-cap="분석 보고서 표지"></div>
+<div class="docs"><a class="doc" href="vote-report.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 20쪽</a><a class="doc" href="vote-deck.pdf" target="_blank" rel="noopener">📄 발표 자료 · 25쪽</a><a class="doc" href="vote-dashboard.pdf" target="_blank" rel="noopener">📊 대시보드</a></div></div></li>
+<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>앱 리뷰 16,526건 · 웹 스크래핑 · NLP · SQL 검증 설계</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib), SQL</p>
+<ul class="lyrics"><li><b>문제 정의</b><span>네이버제트의 2025년 매출은 14.4% 줄었지만, 공시만으로는 어느 수익원에서 왜 줄었는지 알 수 없었습니다.</span></li>
+<li><b>가설</b><span>이용자가 직접 남긴 리뷰에 이탈과 결제를 막는 요인이 드러나 있을 것이다.</span></li>
+<li><b>검증</b><span>공개 리뷰 16,526건 수집 → Kiwi 형태소 분석 → NMF 주제 탐색 → 키워드 분류(직접 검토 약 90% 적절) → 로지스틱 회귀 감성 모델(AUC 0.90) → 카이제곱 검정(p&lt;0.001). 2025.12 이후 부정 비율이 23.8%에서 32.9%로 높아졌습니다.</span></li>
+<li><b>개선안 · 성과</b><span>불만의 중심이 오류에서 재화·과금(44.6%)으로 옮겨갔을 가능성을 찾고, 무과금 꾸미기 경로와 제재 이의제기 절차를 개선 후보로 제안했습니다. 내부 데이터로 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</span></li></ul>
+<pre><span>-- 지표 ② 무료 재화 만료율 (월별)</span>
+SELECT STRFTIME('%Y-%m', event_date) AS month,
+  ROUND(100.0 * SUM(CASE WHEN event_type = 'expire' THEN amount ELSE 0 END)
+        / SUM(CASE WHEN event_type = 'earn' THEN amount ELSE 0 END), 1) AS expire_pct
+FROM wallet_events
+WHERE source = 'free'
+GROUP BY month ORDER BY month;</pre>
+<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
+<div class="docs"><a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 8쪽</a><a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 · 4쪽</a></div></div></li>
+<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101_3.jpg) center/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>감사보고서 · 공공 API 100만 건 수집 · 회귀분석</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas), 고용24 공공 API, BigQuery · Looker Studio</p>
+<ul class="lyrics"><li><b>문제 정의</b><span>2025년 흑자를 지켰지만 광고비를 뺀 모든 지표가 나빠졌습니다(매출 −8.9%, 광고비 1원당 매출 −19.2%). 흑자는 구조조정의 비용 절감에서 나왔고, 남은 길은 매출을 다시 키우는 것이었습니다.</span></li>
+<li><b>가설</b><span>한정된 자원을 고객 획득·유지·B2B·크리에이터 공급 중 어디에 먼저 둘지, 재무 영향 × 실행 용이성으로 정할 수 있다.</span></li>
+<li><b>검증</b><span>내일배움카드 84,524회차, 사업주훈련 15,101과정과 실제 수강 인원 104만 명, 앱 리뷰 1,500건을 수집했습니다. 데이터를 보며 기준을 고쳐 정보통신 모집률을 8.8%에서 36.2%로 다시 계산했습니다.</span></li>
+<li><b>개선안 · 성과</b><span>네 영역의 결정 질문과 우선순위를 경영진 관점으로 정리하고, 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
+<pre><span># 한 조건당 10만 행 제한 → 넘으면 12개월로 나눠 요청</span>
+total = int(first["scn_cnt"])
+pages = (total + 99) // 100
+ranges = [("20250101", "20251231")] \
+    if total &lt;= 100_000 else month_ranges(2025)</pre>
+<div class="gal"><img src="pj-c101_3.jpg" data-cap="속을 들여다보면"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_8.jpg" data-cap="낮 · 기획을 고친 과정"><img src="pj-c101_9.jpg" data-cap="밤 · API 한계를 넘은 수집"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_1.jpg" data-cap="발표 표지"></div>
+<div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
+</ul>
+  </div></section>
+
+  <!-- 5 -->
+  <section id="s5" data-name="자기소개" data-sub="Track 06 · 자기소개" data-tab="자기소개">
+<div class="wrap about">
+  <div class="label rv">ABOUT ME</div>
+  <h2 class="rv">분석을 팀의 합의로 바꾸는 사람<small>코드잇 스프린트 파트1 동료 피어리뷰와 스스로의 회고로 정리했습니다</small></h2>
+  <div class="ab-grid">
+    <div class="ab-card rv"><span class="ab-k">동료가 본 나</span><h3>대화를 편하게 만들고, 방향을 정리합니다</h3>
+      <p>피어리뷰에서 가장 많이 나온 말은 분석력이 아니라 <b>"소통 주도"</b>, <b>"교통정리"</b>, <b>"대화를 편하게 만듦"</b>이었습니다. 첫 프로젝트에서 팀원들이 부담 없이 의견을 낼 수 있는 분위기를 만든 것을 동료들이 먼저 알아봐 주었습니다.</p>
+      <div class="ab-tags"><span>소통 주도</span><span>교통정리</span><span>심리적 안전감</span></div></div>
+    <div class="ab-card rv"><span class="ab-k">내가 아는 나</span><h3>질문이 많고, 끝까지 파고듭니다</h3>
+      <p>스스로 강점이라 여겨 온 정밀함과 논리는 동료들에게도 <b>"질문이 많고 정보를 꼼꼼히 찾아본다"</b>, <b>"분석에 깊이 파고든다"</b>로 보였습니다. 제가 아는 저와 동료가 본 제가 일치하는, 검증된 강점입니다.</p>
+      <div class="ab-tags"><span>정보 탐색</span><span>논리</span><span>깊이</span></div></div>
+    <div class="ab-card rv"><span class="ab-k">약점을 대하는 방식</span><h3>모르는 것을 먼저 말하고, 매일 따라잡습니다</h3>
+      <p>컴퓨터와 코딩이 익숙하지 않다는 것을 팀에 먼저 털어놓았습니다. 새벽까지 붙잡고 따라간 끝에 동료들은 이를 약점이 아니라 <b>"포기하지 않는 태도"</b>로 기억했고, 멘토에게서 <b>"나날이 발전하는 게 보인다"</b>는 피드백을 받았습니다.</p>
+      <div class="ab-tags"><span>회복탄력성</span><span>지속력</span></div></div>
+  </div>
+  <div class="ab-grow rv" data-v11="1"><span class="ab-k">피드백을 받고 바꾼 것</span>
+    <p>"열정이 장점이지만 가끔은 팀원을 믿고 따라보라"는 조언을 받았습니다. 그 뒤로는 결정하기 전에 <b>제 의견보다 "다른 분들 생각은 어때요?"를 먼저 묻고, 모인 의견을 종합해 움직입니다.</b> 주도권을 내려놓은 것이 아니라, 방향을 먼저 제시하던 방식에서 의견을 모아 결론을 이끄는 방식으로 바꾼 것입니다. 이제는 이것이 제가 일하는 기본 순서가 되었습니다.</p></div>
+  <div class="ab-close rv"><p>CX팀의 일도 결국 고객의 목소리를 숫자로 읽고, 그 결론을 여러 팀이 함께 움직일 합의로 바꾸는 일이라고 생각합니다. 데이터로 근거를 세우고, 사람들 사이에서 그 근거가 실행이 되도록 돕겠습니다.</p></div>
+  <div class="ab-contact rv"><span class="ph">[이메일]</span> · <span class="ph">[연락처]</span>
+    <a class="btn" href="https://github.com/arlusurge">GitHub</a></div>
+</div>
+</section>
+</main>
+
+<!-- FLO AARRR 분석 · 마지막으로 (홈 다음에 자동 삽입) -->
+<template id="aboutTpl">
+<div class="wrap about">
+  <div class="label rv">ABOUT ME</div>
+  <h2 class="rv">분석을 팀의 합의로 바꾸는 사람<small>코드잇 스프린트 파트1 동료 피어리뷰와 스스로의 회고로 정리했습니다</small></h2>
+  <div class="ab-grid">
+    <div class="ab-card rv"><span class="ab-k">동료가 본 나</span><h3>대화를 편하게 만들고, 방향을 정리합니다</h3>
+      <p>피어리뷰에서 가장 많이 나온 말은 분석력이 아니라 <b>"소통 주도"</b>, <b>"교통정리"</b>, <b>"대화를 편하게 만듦"</b>이었습니다. 첫 프로젝트에서 팀원들이 부담 없이 의견을 낼 수 있는 분위기를 만든 것을 동료들이 먼저 알아봐 주었습니다.</p>
+      <div class="ab-tags"><span>소통 주도</span><span>교통정리</span><span>심리적 안전감</span></div></div>
+    <div class="ab-card rv"><span class="ab-k">내가 아는 나</span><h3>질문이 많고, 끝까지 파고듭니다</h3>
+      <p>스스로 강점이라 여겨 온 정밀함과 논리는 동료들에게도 <b>"질문이 많고 정보를 꼼꼼히 찾아본다"</b>, <b>"분석에 깊이 파고든다"</b>로 보였습니다. 제가 아는 저와 동료가 본 제가 일치하는, 검증된 강점입니다.</p>
+      <div class="ab-tags"><span>정보 탐색</span><span>논리</span><span>깊이</span></div></div>
+    <div class="ab-card rv"><span class="ab-k">약점을 대하는 방식</span><h3>모르는 것을 먼저 말하고, 매일 따라잡습니다</h3>
+      <p>컴퓨터와 코딩이 익숙하지 않다는 것을 팀에 먼저 털어놓았습니다. 새벽까지 붙잡고 따라간 끝에 동료들은 이를 약점이 아니라 <b>"포기하지 않는 태도"</b>로 기억했고, 멘토에게서 <b>"나날이 발전하는 게 보인다"</b>는 피드백을 받았습니다.</p>
+      <div class="ab-tags"><span>회복탄력성</span><span>지속력</span></div></div>
+  </div>
+  <div class="ab-grow rv"><span class="ab-k">피드백을 받고 바꾼 것</span>
+    <p>"열정이 장점이지만 가끔은 팀원을 믿고 따라보라"는 조언을 받았습니다. 그 뒤로는 결정하기 전에 <b>제 의견보다 "다른 분들 생각은 어때요?"를 먼저 묻고, 모인 의견을 종합해 움직입니다.</b> 주도권을 내려놓은 것이 아니라, 방향을 먼저 제시하던 방식에서 의견을 모아 결론을 이끄는 방식으로 바꾼 것입니다. 이제는 이것이 제가 일하는 기본 순서가 되었습니다.</p></div>
+  <div class="ab-close rv"><p>CX팀의 일도 결국 고객의 목소리를 숫자로 읽고, 그 결론을 여러 팀이 함께 움직일 합의로 바꾸는 일이라고 생각합니다. 데이터로 근거를 세우고, 사람들 사이에서 그 근거가 실행이 되도록 돕겠습니다.</p></div>
+  <div class="ab-contact rv"><span class="ph">[이메일]</span> · <span class="ph">[연락처]</span>
+    <a class="btn" href="https://github.com/arlusurge">GitHub</a></div>
+</div>
+</template>
+<template id="projTpl">
+<li class="rv" data-c="t1" data-v9="1"><div class="rank">1<small>TEAM</small></div><div class="thumb" style="background:#0F4C75 url(pj-vote1.jpg) center/cover"></div><div><h3>첫 결제자의 재결제 병목 진단</h3><p>10대 익명 투표 앱 · 6인 팀 · 전처리·대시보드·PPT 담당</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">코드잇 스프린트 고급 프로젝트 · 6인 팀(강력계 3팀) · 담당: 전처리 · 코드 리뷰 · 대시보드 · 발표 자료 구성 · MySQL, Python(pandas, matplotlib), 핵클 이벤트 로그</p>
+<ul class="lyrics"><li class="role"><b>내 역할</b><span>데이터 전처리(테이블 선별, 중복 제거, 시차 보정, 방문·연속 결제 정의), 팀 코드 리뷰, 대시보드 제작, 발표 자료 구성을 맡았습니다.</span></li><li><b>문제 정의</b><span>첫 결제 후 7일 재결제율이 한 달 만에 20.4%에서 7.1%로 떨어졌습니다. 재결제한 18.8%가 첫 결제 후 7일 매출의 44.9%를 만들었고, 재결제하지 않은 학생의 91.8%는 앱을 계속 쓰고 있었습니다.</span></li>
+<li><b>가설</b><span>앱은 다시 켜지만 상점까지 가지 않는다. 하트가 남아 있으면 상점에 갈 이유가 없다.</span></li>
+<li><b>검증</b><span>퍼널: 앱 재실행 72.7% → 상점 16.0% → 유료 상품 클릭 5.1% → 재결제 3.7%. 하트 잔액 0~99는 상점 진입 14.7%, 2,000 이상은 3.8%. 힌트 가격(200·700·1,700하트)으로 네 세그먼트를 나누고, 재결제 유저와의 격차를 95% 신뢰구간으로 비교했습니다.</span></li>
+<li><b>개선안 · 성과</b><span>우선순위 B → A → C → D. 1순위 B(잔액 200~699)는 부족 하트 결제 팝업과 유료 상품 상단 배치로 방문 중 결제율 2.6% → 5.5%를 목표로 제안. 개선 여지 결제자 +354명이며, 모든 안은 A/B 테스트로 확인하도록 설계했습니다.</span></li>
+<li><b>데이터 처리</b><span>25개 → 22개 테이블 선별, 완전 중복 198,273행 제거, 9시간 시차 보정, 30분 공백을 새 방문으로 정의, 첫 결제 10분 안 결제는 연속 결제로 분리했습니다.</span></li></ul>
+<pre><span># 30분 이상 비면 새 방문으로 나누고, 첫 결제 후 10분이 지난 방문만 남김</span>
+VISIT_GAP = pd.Timedelta(minutes=30)
+gap5 = ev5.groupby('user_id').event_datetime.diff()
+ev5['visit'] = (gap5.isna() | (gap5 &gt; VISIT_GAP)).cumsum()
+vis = ev5.groupby('visit').agg(user_id=('user_id', 'first'),
+        start=('event_datetime', 'min'), end=('event_datetime', 'max'))
+vis = vis[vis.start &gt;= vis.user_id.map(payer_first) + QUICK_GAP]</pre>
+<div class="gal"><img src="pj-votedash1.jpg" data-cap="재결제 병목 진단 · 대시보드"><img src="pj-vote12.jpg" data-cap="병목은 앱 → 상점 구간"><img src="pj-vote13.jpg" data-cap="하트 잔액별 상점 진입률"><img src="pj-vote9.jpg" data-cap="7일 재결제율 20% → 7%"><img src="pj-vote15.jpg" data-cap="힌트 가격 기준 네 세그먼트"><img src="pj-vote16.jpg" data-cap="세그먼트 우선순위"><img src="pj-vote18.jpg" data-cap="세그먼트별 개선안"><img src="pj-vote22.jpg" data-cap="A/B 테스트 확인 방법"><img src="pj-vote1.jpg" data-cap="발표 표지"><img src="pj-voterep1.jpg" data-cap="분석 보고서 표지"></div>
+<div class="docs"><a class="doc" href="vote-report.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 20쪽</a><a class="doc" href="vote-deck.pdf" target="_blank" rel="noopener">📄 발표 자료 · 25쪽</a><a class="doc" href="vote-dashboard.pdf" target="_blank" rel="noopener">📊 대시보드</a></div></div></li>
+<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>앱 리뷰 16,526건 · 웹 스크래핑 · NLP · SQL 검증 설계</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib), SQL</p>
+<ul class="lyrics"><li><b>문제 정의</b><span>네이버제트의 2025년 매출은 14.4% 줄었지만, 공시만으로는 어느 수익원에서 왜 줄었는지 알 수 없었습니다.</span></li>
+<li><b>가설</b><span>이용자가 직접 남긴 리뷰에 이탈과 결제를 막는 요인이 드러나 있을 것이다.</span></li>
+<li><b>검증</b><span>공개 리뷰 16,526건 수집 → Kiwi 형태소 분석 → NMF 주제 탐색 → 키워드 분류(직접 검토 약 90% 적절) → 로지스틱 회귀 감성 모델(AUC 0.90) → 카이제곱 검정(p&lt;0.001). 2025.12 이후 부정 비율이 23.8%에서 32.9%로 높아졌습니다.</span></li>
+<li><b>개선안 · 성과</b><span>불만의 중심이 오류에서 재화·과금(44.6%)으로 옮겨갔을 가능성을 찾고, 무과금 꾸미기 경로와 제재 이의제기 절차를 개선 후보로 제안했습니다. 내부 데이터로 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</span></li></ul>
+<pre><span>-- 지표 ② 무료 재화 만료율 (월별)</span>
+SELECT STRFTIME('%Y-%m', event_date) AS month,
+  ROUND(100.0 * SUM(CASE WHEN event_type = 'expire' THEN amount ELSE 0 END)
+        / SUM(CASE WHEN event_type = 'earn' THEN amount ELSE 0 END), 1) AS expire_pct
+FROM wallet_events
+WHERE source = 'free'
+GROUP BY month ORDER BY month;</pre>
+<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
+<div class="docs"><a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 8쪽</a><a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 · 4쪽</a></div></div></li>
+<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101_3.jpg) center/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>감사보고서 · 공공 API 100만 건 수집 · 회귀분석</p></div><span class="go"></span>
+<div class="pd" hidden><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas), 고용24 공공 API, BigQuery · Looker Studio</p>
+<ul class="lyrics"><li><b>문제 정의</b><span>2025년 흑자를 지켰지만 광고비를 뺀 모든 지표가 나빠졌습니다(매출 −8.9%, 광고비 1원당 매출 −19.2%). 흑자는 구조조정의 비용 절감에서 나왔고, 남은 길은 매출을 다시 키우는 것이었습니다.</span></li>
+<li><b>가설</b><span>한정된 자원을 고객 획득·유지·B2B·크리에이터 공급 중 어디에 먼저 둘지, 재무 영향 × 실행 용이성으로 정할 수 있다.</span></li>
+<li><b>검증</b><span>내일배움카드 84,524회차, 사업주훈련 15,101과정과 실제 수강 인원 104만 명, 앱 리뷰 1,500건을 수집했습니다. 데이터를 보며 기준을 고쳐 정보통신 모집률을 8.8%에서 36.2%로 다시 계산했습니다.</span></li>
+<li><b>개선안 · 성과</b><span>네 영역의 결정 질문과 우선순위를 경영진 관점으로 정리하고, 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
+<pre><span># 한 조건당 10만 행 제한 → 넘으면 12개월로 나눠 요청</span>
+total = int(first["scn_cnt"])
+pages = (total + 99) // 100
+ranges = [("20250101", "20251231")] \
+    if total &lt;= 100_000 else month_ranges(2025)</pre>
+<div class="gal"><img src="pj-c101_3.jpg" data-cap="속을 들여다보면"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_8.jpg" data-cap="낮 · 기획을 고친 과정"><img src="pj-c101_9.jpg" data-cap="밤 · API 한계를 넘은 수집"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_1.jpg" data-cap="발표 표지"></div>
+<div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
+</template>
+<template id="skillSec">
+<div class="wrap">
+  <div class="label rv">HOW I WORK</div>
+  <h2 class="rv">역량 — 이렇게 일했습니다<small>모든 내용은 실제로 수행한 프로젝트 문서에 근거합니다</small></h2>
+  <div class="cap-tabs rv">
+    <button class="on">웹 스크래핑 · 리뷰 분석</button><button>SQL</button><button>Python · 데이터 수집</button><button>가설 설계 · 검증</button><button>AI 활용 · 자동화</button>
+  </div>
+  <div class="caps rv">
+    <div class="cap on">
+      <div class="cap-head"><span class="cap-src">제페토 리뷰 분석 · 2026.11</span><h3>앱 리뷰 16,526건을 직접 모아 불만의 이동을 찾았습니다</h3></div>
+      <div class="cap-body">
+        <ol class="flow"><li><b>수집</b><span>구글플레이·앱스토어 한국·미국 공개 리뷰. 별점·작성일·본문만, 개인 식별 정보는 제외. 중복 14건 제거</span></li>
+          <li><b>형태소 분석</b><span>Kiwi로 명사·서술어 추출, 불용어 제거</span></li>
+          <li><b>주제 찾기</b><span>NMF(비음수 행렬 분해, 함께 자주 나오는 단어 묶음으로 주제를 찾는 기법)로 부정 리뷰 주제 후보 도출</span></li>
+          <li><b>분류 · 직접 검증</b><span>6개 범주 키워드 규칙 적용 → 부정 리뷰 40건을 직접 읽어 약 90% 적절 확인, 오분류 규칙 2건 수정</span></li>
+          <li><b>감성 모델</b><span>로지스틱 회귀로 본문의 긍정 확률 예측, 교차 검증 AUC 0.90</span></li>
+          <li><b>통계 검정</b><span>카이제곱 검정으로 전후 부정 비율 차이 확인 (p&lt;0.001)</span></li></ol>
+        <div class="cap-side"><div class="kpis2"><div><b>16,526</b><small>수집 리뷰</small></div><div><b>23.8→32.9%</b><small>2025.12 전후 부정 비율</small></div><div><b>44.6%</b><small>부정 리뷰 중 재화·과금</small></div><div><b>5.6%</b><small>별점은 높지만 본문은 불만</small></div></div>
+          <p class="cap-note">별점 평균만 보면 놓치는 불만(5.6%)까지 본문으로 잡아냈습니다. 결론은 모두 가설로 두고, 표본 편향 등 한계를 함께 적었습니다.</p>
+          <a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 원본 보고서 보기 · 8쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">제페토 검증 설계 · 코드잇 스프린트</span><h3>가설을 확인할 지표를 SQL로 설계하고 실행까지 확인했습니다</h3></div>
+      <div class="cap-body">
+        <div><pre class="code"><span class="cm">-- 지표 ① 첫 주 무료 재화 구매 여부별 2주차 잔존율</span>
+<span class="kw">WITH</span> first_week_buyers <span class="kw">AS</span> (
+  <span class="kw">SELECT DISTINCT</span> w.user_id
+  <span class="kw">FROM</span> wallet_events w
+  <span class="kw">JOIN</span> users u <span class="kw">ON</span> u.user_id = w.user_id
+  <span class="kw">WHERE</span> w.event_type = <span class="st">'spend'</span> <span class="kw">AND</span> w.source = <span class="st">'free'</span>
+    <span class="kw">AND</span> w.event_date &lt; DATE(u.signup_date, <span class="st">'+7 day'</span>)
+), retained <span class="kw">AS</span> ( <span class="cm">/* 가입 8~14일째 접속자 */</span> ... )
+<span class="kw">SELECT CASE WHEN</span> b.user_id <span class="kw">IS NOT NULL THEN</span> <span class="st">'bought_with_free'</span>
+            <span class="kw">ELSE</span> <span class="st">'no_purchase'</span> <span class="kw">END AS</span> segment,
+       ROUND(100.0 * COUNT(r.user_id) / COUNT(*), 1) <span class="kw">AS</span> week2_retention_pct
+<span class="kw">FROM</span> users u
+<span class="kw">LEFT JOIN</span> first_week_buyers b <span class="kw">ON</span> b.user_id = u.user_id
+<span class="kw">LEFT JOIN</span> retained r <span class="kw">ON</span> r.user_id = u.user_id
+<span class="kw">GROUP BY</span> segment;</pre></div>
+        <div class="cap-side"><ul class="pts"><li><b>가상 테이블 5개 설계</b><span>users · sessions · wallet_events · payments · sanctions</span></li>
+          <li><b>지표 쿼리 4개</b><span>2주차 잔존율, 무료 재화 만료율, 30일 결제 전환율, 제재 후 이탈률</span></li>
+          <li><b>실행 검증</b><span>가상 이용자 3,000명을 SQLite에 넣어 오류 없이 실행되는지 확인</span></li>
+          <li><b>쓰는 문법</b><span>WITH(임시 결과에 이름 붙이기), LEFT JOIN, CASE WHEN, 윈도우 함수(OVER·PARTITION BY·RANK)</span></li></ul>
+          <a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 문서 보기 · 4쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">클래스101 성장 회복 전략 · 미션17</span><h3>공공 API의 한계를 코드로 넘어 100만 건이 넘는 데이터를 모았습니다</h3></div>
+      <div class="cap-body">
+        <div><pre class="code"><span class="cm"># 전체 건수를 먼저 확인하고, 10만 행이 넘으면 12개월로 나눠 요청</span>
+first = call_list(page=<span class="nu">1</span>, crseTracseSe=cd)
+total = int(first[<span class="st">"scn_cnt"</span>])
+pages = (total + <span class="nu">99</span>) // <span class="nu">100</span>
+ranges = [(<span class="st">"20250101"</span>, <span class="st">"20251231"</span>)] \
+    <span class="kw">if</span> total &lt;= <span class="nu">100_000</span> <span class="kw">else</span> month_ranges(<span class="nu">2025</span>)
+
+<span class="kw">for</span> page <span class="kw">in</span> range(<span class="nu">2</span>, pages + <span class="nu">1</span>):
+    <span class="kw">for</span> attempt <span class="kw">in</span> range(<span class="nu">3</span>):      <span class="cm"># 실패 시 3번 재시도</span>
+        <span class="kw">try</span>: call_list(page=page) ...
+        time.sleep(<span class="nu">0.3</span>)</pre></div>
+        <div class="cap-side"><div class="kpis2"><div><b>84,524</b><small>내일배움카드 회차</small></div><div><b>15,101</b><small>사업주훈련 과정</small></div><div><b>104만 명</b><small>실제 수강 인원 추가 수집</small></div><div><b>1,500</b><small>앱 리뷰 (3개 앱)</small></div></div>
+          <ul class="pts"><li><b>한계 돌파</b><span>한 조건당 10만 행 제한 → 기간 분할 요청</span></li><li><b>안정성</b><span>3회 재시도, 받은 과정 기록 후 이어받기, 끝나면 API 총 건수와 대조</span></li><li><b>분석</b><span>pandas로 분야별 모집률·과정 수 정리, 가격·기간 회귀분석</span></li></ul>
+          <a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 보기 · 10쪽</a></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">제페토 · 클래스101</span><h3>질문을 먼저 세우고, 데이터가 보여준 것에 따라 기획을 고쳤습니다</h3></div>
+      <div class="cap-body">
+        <table class="hyp"><tr><th>가설</th><th>확인할 지표</th><th>맞다면 예상되는 결과</th></tr>
+          <tr><td>무과금 이용자가 꾸밀 길이 좁아 핵심 가치를 경험하지 못하고 떠난다</td><td>첫 주 무료 재화 구매 여부별 2주차 잔존율 · 무료 재화 만료율</td><td>무료 재화로 산 집단의 잔존율이 높고, 무료 재화 상당량이 쓰이지 못하고 만료된다</td></tr>
+          <tr><td>제재에 대한 불신이 충성·결제 이용자의 이탈을 만든다</td><td>일시 제재 후 30일 이탈률(이의제기 결과별)</td><td>이의제기 기각 집단의 이탈률이 높다</td></tr></table>
+        <div class="cap-side"><ul class="pts"><li><b>검증 3단계</b><span>관찰(지표로 방향 확인) → 실험(일부 신규 가입자 A/B 테스트) → 판단(잔존 상승분과 유료 재화 감소분 비교)</span></li>
+          <li><b>우선순위</b><span>클래스101: 재무 영향 × 실행 용이성으로 네 영역(획득·유지·B2B·공급)의 순서를 정함</span></li>
+          <li><b>기획 수정</b><span>"정원 대비 신청"이 수요를 담는지 의심 → 기준을 바꿔 정보통신 모집률 8.8%를 36.2%로 재산정. 사업주훈련 신청 90%가 0명 → 실제 수강 인원 104만 명을 추가 수집</span></li>
+          <li><b>정직한 한계</b><span>측정할 수 없는 B2B는 점수 대신 정성 평가로 분리</span></li></ul></div>
+      </div>
+    </div>
+    <div class="cap">
+      <div class="cap-head"><span class="cap-src">클래스101 · 분석 프로젝트 · 콘텐츠 운영</span><h3>판단은 제가 하고, 반복 작업은 AI에게 맡겼습니다</h3></div>
+      <div class="cap-body">
+        <div class="daynight"><div class="dn day"><span>낮 · 기획과 판단</span><p>수집 결과를 보며 질문하고, 기준과 가설을 직접 고쳤습니다.</p></div><div class="dn night"><span>밤 · AI 자동 수집</span><p>AI가 만든 수집 코드가 밤새 API를 호출하고, 아침에 검증 결과를 확인했습니다.</p></div></div>
+        <div class="cap-side"><ul class="pts"><li><b>보안 설계</b><span>AI는 인증키 값을 모른 채 코드를 작성. 키 파일은 작업 폴더 밖에 두고, 오류 메시지 속 키는 *** 로 가림</span></li>
+          <li><b>빈틈 발견·조치</b><span>Jupyter가 키 파일 백업 사본을 작업 폴더에 만든 것을 발견 즉시 삭제하고 키를 폴더 밖으로 옮김</span></li>
+          <li><b>AI 교차 검토</b><span>기획·쿼리 역할별 AI가 서로의 결과를 검토하게 해 오류를 줄임</span></li>
+          <li><b>콘텐츠 자동화</b><span>카드뉴스 기획 → 렌더링 → 게시 파이프라인 설계</span></li></ul></div>
+      </div>
+    </div>
+  </div>
+</div>
+</template>
+<template id="newSecs">
+  <section id="sA" data-tab="FLO 분석" data-name="FLO AARRR 분석" data-sub="Track 02 · 부트캠프 미션"><div class="wrap">
+    <div class="label rv">FLO · AARRR ANALYSIS</div>
+    <h2 class="rv">지원하기 전부터, FLO를 분석했습니다<small>코드잇 스프린트 미션 07 · 직접 설계한 FLO 지표 체계</small></h2>
+    <a class="pdfcard rv" href="flo-aarrr.pdf" target="_blank" rel="noopener">
+      <span class="pdf-ic">PDF</span>
+      <span class="pdf-t"><b>원본 과제 보기 — FLO AARRR 지표 설계</b><small>미션_07 · 6쪽 · 실제 제출본</small></span>
+      <span class="pdf-go">열기 ↗</span>
+    </a>
+    <div class="aarrr rv">
+      <div class="funnel">
+        <button class="fs star on"><i style="--w:100%"></i><b>North Star</b><small>북극성 지표</small></button>
+        <button class="fs"><i style="--w:92%"></i><b>Acquisition</b><small>획득</small></button>
+        <button class="fs"><i style="--w:80%"></i><b>Activation</b><small>활성화</small></button>
+        <button class="fs"><i style="--w:68%"></i><b>Retention</b><small>유지</small></button>
+        <button class="fs"><i style="--w:56%"></i><b>Revenue</b><small>수익</small></button>
+        <button class="fs"><i style="--w:44%"></i><b>Referral</b><small>추천</small></button>
+        <button class="fs last"><i style="--w:100%"></i><b>마지막으로…</b><small>맺음말</small></button>
+      </div>
+      <div class="stages">
+        <div class="stg on"><span class="stg-k">North Star · 북극성 지표</span><h3>소비자 1인당 총 음악 청취 시간</h3><p>가입도 결제도 결국 음악을 듣기 위한 수단입니다. 청취 시간은 가입자 수나 매출처럼 일시적으로 부풀릴 수 없고, 소비자가 진짜 만족해야만 오릅니다. 다섯 단계는 모두 이 지표를 향한 경로이며, 다섯 단계가 모두 건강할 때 비로소 청취 시간이 늘어납니다.</p><p class="hint">왼쪽 단계를 눌러 지표를 살펴보세요 →</p></div>
+<div class="stg"><span class="stg-k">Acquisition · 획득</span><h3>어디서부터 소비자 획득으로 볼 것인가?</h3><p>광고를 통해 소비자가 첫 화면을 마주하는 순간까지입니다. 광고가 얼마나 많은 소비자에게 닿는지, 그 비용이 합리적인지 확인합니다.</p>
+          <ul class="mt"><li><b>CTR</b><span>클릭 수 ÷ 노출 수 × 100 — 광고 소재의 매력도</span></li><li><b>CPC</b><span>광고비 ÷ 클릭 수 — 클릭 1회당 비용</span></li><li><b>CPR</b><span>광고비 ÷ 도달 소비자 수(중복 제거)</span></li><li><b>CAC1</b><span>마케팅 총비용 ÷ 신규 가입자 수 — 가입 1명당 비용</span></li></ul></div>
+<div class="stg"><span class="stg-k">Activation · 활성화</span><h3>어디서부터 소비자 활성화로 볼 것인가?</h3><p>첫 화면 이후 얼마나 머무는지를 봅니다. 소비자에게 "나를 위한 서비스"라는 인상을 심어 동반자가 될 자격이 있는지 확인합니다.</p>
+          <ul class="mt"><li><b>5초 이탈률</b><span>5초 내 이탈 세션 ÷ 전체 유입 세션 × 100</span></li><li><b>체류 시간</b><span>세션별 체류 시간 평균</span></li><li><b>프로모션 PV · UV</b><span>이벤트 페이지 조회 수 · 순 방문자 수</span></li><li><b>곡 목록 붙여넣기 비율</b><span>아하 모먼트 — FLO만의 탐색 기능이 설득력을 갖는가</span></li><li><b>캡처 이미지로 찾기 비율</b><span>아하 모먼트 — 직관적 탐색 기능의 가치 확인</span></li></ul></div>
+<div class="stg"><span class="stg-k">Retention · 유지</span><h3>어디서부터 소비자 유지로 볼 것인가?</h3><p>한 번 들어온 소비자가 떠나지 않고, 다시 돌아오는지를 봅니다. FLO가 소비자 인생의 동반자로 인정받았는지를 드러냅니다.</p>
+          <ul class="mt"><li><b>DAU · MAU</b><span>일간 · 월간 활동 순 소비자 수</span></li><li><b>고착도</b><span>DAU ÷ MAU × 100</span></li><li><b>콘텐츠별 PV · UV · 체류 시간</b><span>차트·플레이리스트·라이브 등 FLO를 써야 하는 이유</span></li><li><b>코호트 리텐션율</b><span>가입 시점·프로모션·광고 채널별 X개월 뒤 활동 비율</span></li></ul></div>
+<div class="stg"><span class="stg-k">Revenue · 수익</span><h3>어디서부터 수익화로 볼 것인가?</h3><p>유지된 소비자가 실제 매출로 이어지는지 봅니다. 한 명을 데려온 비용(CAC2)보다 그가 만드는 가치(LTV)가 큰지를 따집니다.</p>
+          <ul class="mt"><li><b>유료 전환율</b><span>유료 전환 소비자 ÷ 전체 소비자 × 100</span></li><li><b>CAC2</b><span>마케팅 총비용 ÷ 첫 유료 전환 소비자</span></li><li><b>LTV</b><span>평균 결제액 × 결제 빈도 × 평균 유지 기간 — LTV/CAC2 3배 이상이면 건강</span></li><li><b>MRR</b><span>유료 소비자 수 × 구독 가격</span></li><li><b>ARPU · ARPPU</b><span>총매출 ÷ 전체 활성 소비자 · 유료 소비자</span></li></ul></div>
+<div class="stg"><span class="stg-k">Referral · 추천</span><h3>어디서부터 추천으로 볼 것인가?</h3><p>만족한 소비자가 새 소비자를 데려오는지 봅니다. 좋은 음악이 기억이 되어 누군가의 여정으로 이어집니다. (친구 초대 · 첫 달 100원 이벤트 기준)</p>
+          <ul class="mt"><li><b>프로모션 참여율</b><span>링크 공유 소비자 ÷ 전체 소비자 × 100</span></li><li><b>가입 전환 시간</b><span>링크 수신 후 가입 완료까지 걸린 시간 분포</span></li><li><b>가입 유효성</b><span>링크로 가입한 신규 소비자 ÷ 발송 링크 수 × 100</span></li><li><b>혜택 비용 효율</b><span>추천 가입자 1명당 혜택 비용 — CAC1과 비교</span></li><li><b>앱스토어 별점</b><span>1~5점 분포 — 신규 소비자에게 주는 영향 예측</span></li></ul></div>
+        <div class="stg letter"><blockquote class="rv">“우리는 소비자의 삶에<br>어떤 음악을, 어떤 순간을<br>남기고 있는가”</blockquote>
+    <div class="verses">
+      <p>도달과 클릭, 전환과 유지의 수학적 숫자들은 차갑지만, 그 숫자 하나하나의 끝에는 이어폰을 끼고 자신만의 계절, 추억을 듣는 한 사람이 있습니다.</p>
+      <p>개인을 파악한 좋은 지표는 한 사람에 대해 더 깊이 있게 알 수 있도록 도와준다고 생각합니다. 그 사람이 어느 계절에 머물렀는가, 어느 시대에 머물렀는가, 사랑의 기억 속 어떤 순간에서 망설였는지, 그리고 무엇이 그 사람을 다시 살아가게 하는가. 어떤 곡이 그의 삶과 흘러갔는가를 우리는 지표를 통해서 바라보고 이해해야 합니다.</p>
+      <p>매출, 당연히 중요합니다. 하지만 매출은 결국 소비자가 우리와 함께할 때, 우리가 주고자 하는 가치가 진정으로 그 한 사람의 가슴에 도달할 때 발생합니다. 그 한 사람에게 더 소중한 순간을 돌려주기 위해, 소비자에게 어떻게 도달하고 어떤 식으로 유지되는가, 그 구조를 살펴보아야 합니다.</p>
+      <p class="last">삶도 음악도 흘러갑니다. 음악은 우리 모두의 기억입니다. FLO가 누군가의 가장 빛나는 순간에 함께 흐르고 있기를, 그리고 그 순간이 다시 누군가에게 추천되어 찬란하고 아름다운, 죽음까지 도달하는 삶의 여정을 함께하게 되기를 바랍니다.</p>
+    </div>
+          <p class="sign">— 미션 07 · 이수진</p></div>
+      </div>
+    </div>
+  </div></section>
+</template>
+
+<!-- 하단 재생바 -->
+<div class="player">
+  <div class="bar"><i id="prog"></i></div>
+  <div class="row">
+    <div class="mini" id="mini"></div>
+    <div class="now"><b id="nowName">이수진 · 소개</b><small id="nowSub">Track 01 · 소개</small></div>
+    <div class="ctrl"><button id="prev" aria-label="이전 화면">⏮</button><button class="pp" id="pp" aria-label="다음 화면">▶</button><button id="next" aria-label="다음 화면">⏭</button></div>
+  </div>
+  <div class="tabbar" id="tabbar"></div>
+</div>
+
+<!-- 지금 재생 중 -->
+<div id="np"><button class="down" aria-label="닫기">⌄</button><div class="inner">
+  <div class="big t1" id="npArt"></div>
+  <h2 id="npTitle">[프로젝트명]</h2>
+  <div id="npBody"></div>
+</div></div>
+
+<!-- 글 수정 도구 (완성 HTML에서는 숨겨짐) -->
+<div class="edit-bar" hidden>
+  <span>✎ 글자를 눌러 바로 고치세요 · 자동 임시 저장</span>
+  <button id="sendBtn">Claude에게 보내기</button><button id="exportBtn">완성 HTML 복사</button>
+  <button id="showHtml" class="ghost">HTML 보기</button>
+  <button id="resetBtn" class="ghost">처음 상태로</button>
+</div>
+<div id="exportBox" hidden><div class="in2"><button class="x">×</button><b>완성 HTML</b><p>전체 선택(Ctrl+A) 후 복사해 index.html로 저장하세요.</p><textarea readonly></textarea></div></div>
+<div id="flash"></div>
+<div id="lb" hidden><div class="lb-dim"></div>
+  <div class="lb-top"><span class="lb-num"></span><span class="lb-cap"></span><button class="lb-x" aria-label="닫기">×</button></div>
+  <div class="lb-stage"><img class="lb-img" alt=""></div>
+  <button class="lb-nav lb-prev" aria-label="이전">‹</button><button class="lb-nav lb-next" aria-label="다음">›</button>
+  <div class="lb-thumbs"></div>
+</div>
+
+<script>
+const DRAFT='sujin-portfolio-draft-v2';
+/* 임시 저장된 수정 내용 불러오기 */
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){document.getElementById('main').innerHTML=d.main;document.querySelector('.logo').innerHTML=d.logo;document.querySelector('.chip').innerHTML=d.chip}}catch(e){}
+/* 지원 동기를 홈 화면으로 이동 (임시 저장된 수정본에도 적용) */
+(function(){const mv=document.querySelector('#s2 .motive'),left=document.querySelector('#s1 .reco > div');
+  if(mv&&left){mv.classList.add('home-motive');left.insertBefore(mv,left.querySelector('.playbtn'))}
+  const pb=document.querySelector('#s1 .playbtn');if(pb){pb.innerHTML='<i></i>FLO 분석 보기';pb.setAttribute('onclick','go(1)')}})();
+/* FLO 분석 · 마지막으로 화면을 홈 다음에 넣기 (이미 있으면 건너뜀) */
+(function(){const L=document.getElementById('sL');if(L)L.remove();
+  const o=document.getElementById('sA');if(o&&!o.querySelector('.pdfcard'))o.remove();
+  if(document.getElementById('sA'))return;const t=document.getElementById('newSecs').content.cloneNode(true);
+  document.getElementById('s1').after(t)})();
+/* 역량 화면 새 구성으로 교체 (한 번만) */
+(function(){const s=document.getElementById('s2');if(!s||s.querySelector('.cap-tabs'))return;s.innerHTML='';s.appendChild(document.getElementById('skillSec').content.cloneNode(true))})();
+/* 프로젝트 차트 새 구성 (한 번만) */
+(function(){const ul=document.querySelector('#s4 .chart');if(!ul||ul.querySelector('[data-v9]'))return;ul.innerHTML='';ul.appendChild(document.getElementById('projTpl').content.cloneNode(true));
+  const h2=document.querySelector('#s4 h2');if(h2)h2.innerHTML='프로젝트<small>프로젝트를 누르면 문제 정의부터 개선안, 코드, 원본 문서까지 볼 수 있습니다</small>';
+  const tabs=document.querySelector('#s4 .tabs');if(tabs)tabs.remove()})();
+/* v10: 투표 앱 프로젝트에 내 역할 */
+(function(){const li=[...document.querySelectorAll('#s4 .chart > li')].find(l=>/재결제 병목/.test((l.querySelector('h3')||{}).textContent||''));if(!li||li.dataset.role10)return;
+  const pd=li.querySelector('.pd');if(pd&&!pd.querySelector('.lyrics .role')){const ul=pd.querySelector('.lyrics');if(ul)ul.insertAdjacentHTML('afterbegin','<li class="role"><b>내 역할</b><span>데이터 전처리(테이블 선별, 중복 제거, 시차 보정, 방문·연속 결제 정의), 팀 코드 리뷰, 대시보드 제작, 발표 자료 구성을 맡았습니다.</span></li>');
+    const w=pd.querySelector('.who');if(w&&!/담당/.test(w.textContent))w.textContent=w.textContent.replace('6인 팀(강력계 3팀)','6인 팀(강력계 3팀) · 담당: 전처리 · 코드 리뷰 · 대시보드 · 발표 자료 구성')}
+  const p=li.querySelector(':scope > div > p');if(p&&/MySQL · Python$/.test(p.textContent))p.textContent='10대 익명 투표 앱 · 6인 팀 · 전처리·대시보드·PPT 담당';
+  li.dataset.role10='1'})();
+/* 연락처 → 자기소개 (한 번만) */
+(function(){const s=document.getElementById('s5');if(!s)return;s.dataset.tab='자기소개';s.dataset.name='자기소개';if(s.querySelector('.about'))return;
+  const old=s.querySelector('.contact p');s.innerHTML='';s.appendChild(document.getElementById('aboutTpl').content.cloneNode(true));
+  if(old&&!/\[이메일\]/.test(old.textContent)){const c=s.querySelector('.ab-contact');c.firstChild&&c.querySelectorAll('.ph').forEach(x=>x.remove());c.insertAdjacentHTML('afterbegin','<span>'+old.innerHTML+'</span>')}})();
+/* v11: 피드백 반영 결과를 완료형으로 */
+(function(){const g=document.querySelector('#s5 .ab-grow');if(!g||g.dataset.v11)return;const k=g.querySelector('.ab-k'),p=g.querySelector('p');
+  if(k&&/다듬고 있는/.test(k.textContent))k.textContent='피드백을 받고 바꾼 것';
+  if(p&&/바꾸고 있습니다/.test(p.textContent))p.outerHTML=`<p>"열정이 장점이지만 가끔은 팀원을 믿고 따라보라"는 조언을 받았습니다. 그 뒤로는 결정하기 전에 <b>제 의견보다 "다른 분들 생각은 어때요?"를 먼저 묻고, 모인 의견을 종합해 움직입니다.</b> 주도권을 내려놓은 것이 아니라, 방향을 먼저 제시하던 방식에서 의견을 모아 결론을 이끄는 방식으로 바꾼 것입니다. 이제는 이것이 제가 일하는 기본 순서가 되었습니다.</p>`;g.dataset.v11='1'})();
+/* 화면 번호·탭 이름 다시 매기기 */
+const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
+[...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
+document.getElementById('tabbar').innerHTML=[...document.querySelectorAll('#main section')].map(s=>`<button>${s.dataset.tab||TABN[s.id]}</button>`).join('');
+const main=document.getElementById('main'),secs=[...document.querySelectorAll('#main section')],tabs=[...document.querySelectorAll('#tabbar button')];
+let cur=-1,lock=false;
+document.body.dataset.m=document.body.dataset.m||'push';
+document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x.dataset.v===document.body.dataset.m));
+document.querySelectorAll('#modes button').forEach(b=>b.onclick=()=>{document.body.dataset.m=b.dataset.v;
+  document.querySelectorAll('#modes button').forEach(x=>x.classList.toggle('on',x===b));const c=cur;cur=-1;secs.forEach(s=>s.classList.remove('active','past','in'));setTimeout(()=>go(c),50)});
+const grads0=null;
+function go(i){i=Math.max(0,Math.min(secs.length-1,i));if(i===cur)return;
+  secs.forEach((s,k)=>{s.classList.toggle('past',k<i);if(k!==i){s.classList.remove('active');setTimeout(()=>{if(k!==cur)s.classList.remove('in')},900)}});
+  const s=secs[i];s.scrollTop=0;s.classList.add('active');requestAnimationFrame(()=>s.classList.add('in'));
+  cur=i;onEnter(s);lock=true;setTimeout(()=>lock=false,950)}
+/* 휠·터치로 화면 넘기기 (화면 안에 스크롤할 내용이 남아 있으면 먼저 스크롤) */
+main.addEventListener('wheel',e=>{if(np.classList.contains('open'))return;const s=secs[cur];
+  const atTop=s.scrollTop<=0,atBot=s.scrollTop+s.clientHeight>=s.scrollHeight-2;
+  if(Math.abs(e.deltaY)<12)return;
+  if(e.deltaY>0&&atBot){e.preventDefault();if(!lock)go(cur+1)}else if(e.deltaY<0&&atTop){e.preventDefault();if(!lock)go(cur-1)}},{passive:false});
+let ty=null;main.addEventListener('touchstart',e=>ty=e.touches[0].clientY,{passive:true});
+main.addEventListener('touchend',e=>{if(ty===null||lock)return;const d=ty-e.changedTouches[0].clientY,s=secs[cur];
+  if(d>60&&s.scrollTop+s.clientHeight>=s.scrollHeight-2)go(cur+1);if(d<-60&&s.scrollTop<=0)go(cur-1);ty=null},{passive:true});
+tabs.forEach((b,i)=>b.onclick=()=>go(i));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=document.getElementById('pp').onclick=()=>go(cur+1);
+const grads=['linear-gradient(140deg,#3F3FFF,#8B5CFF)','linear-gradient(140deg,#1F1F8F,#3DDBD9)','linear-gradient(140deg,#262A3B,#3F3FFF)','linear-gradient(140deg,#4B2A99,#FF6FD8)','linear-gradient(140deg,#0EA5A4,#3F3FFF)'];
+function onEnter(s){
+  tabs.forEach((b,k)=>b.classList.toggle('on',k===cur));
+  document.getElementById('nowName').textContent=s.dataset.name;
+  document.getElementById('nowSub').textContent=s.dataset.sub;
+  document.getElementById('mini').style.background=grads[cur%grads.length];
+  document.getElementById('pp').textContent=cur===secs.length-1?'■':'▶';
+  document.getElementById('prog').style.width=(cur/(secs.length-1)*100)+'%';
+}
+document.addEventListener('keydown',e=>{if(e.target.isContentEditable||e.target.tagName==='TEXTAREA')return;if(np.classList.contains('open')){if(e.key==='Escape')closeProject();return}
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+
+/* 역량 선택 */
+const picks=[...document.querySelectorAll('.pick')],sk=document.getElementById('skill');
+function showSkill(k){picks.forEach((p,i)=>p.classList.toggle('on',i===k));sk.style.opacity=0;
+  setTimeout(()=>{[...sk.querySelectorAll('.sk')].forEach((d,i)=>d.classList.toggle('on',i===k));sk.style.opacity=1},180)}
+if(sk)sk.style.transition='opacity .25s';picks.forEach((p,i)=>p.onclick=e=>{if(editing&&e.target.isContentEditable)return;showSkill(i)});
+
+/* 경력 — 항목을 누르면 왼쪽 정사각형에 그 항목의 이미지들이 슬라이드로 표시 */
+const cover=document.querySelector('#s3 .cover');
+(function(){cover.querySelectorAll('.cv-img,.cv-bg,.cv-up,.cv-del,.cv-in,.cv-dots,.cv-nav,.cv-zoom,.cv-move').forEach(x=>x.remove());
+  cover.insertAdjacentHTML('afterbegin','<img class="cv-bg" alt=""><img class="cv-img" alt="">');
+  cover.insertAdjacentHTML('beforeend','<div class="cv-dots"></div><button class="cv-zoom" type="button">⤢ 크게 보기</button><div class="cv-move"><button type="button" data-m="first">⇤ 맨 앞으로</button><button type="button" data-m="-1">◀ 앞으로</button><button type="button" data-m="1">뒤로 ▶</button></div><button class="cv-nav prev" type="button" aria-label="이전 이미지">‹</button><button class="cv-nav next" type="button" aria-label="다음 이미지">›</button><button class="cv-up" type="button"><b>＋</b>이미지 추가<small>여러 장 선택 가능</small></button><button class="cv-del" type="button">이 이미지 삭제</button><input type="file" accept="image/*" multiple class="cv-in" hidden>')})();
+const cvImg=cover.querySelector('.cv-img'),cvBg=cover.querySelector('.cv-bg'),cvIn=cover.querySelector('.cv-in'),cvDots=cover.querySelector('.cv-dots');
+const PRE={"ru": ["ru-ru0.jpg", "ru-ru1.jpg", "ru-ru2.jpg", "ru-ru3.jpg"], "saturn": ["ru-saturn0.jpg", "ru-saturn1.jpg"], "goldie": ["ru-goldie0.jpg"]};
+document.querySelectorAll('.tracks li').forEach(li=>{if(li.dataset.preset)return;const t=(li.querySelector('h3')||{}).textContent||'';
+  const k=/Rave Underground/i.test(t)?'ru':/SATURN/i.test(t)?'saturn':null;
+  if(k&&!li.querySelector('img.ti[src]'))PRE[k].forEach(s=>{const i=document.createElement('img');i.className='ti';i.alt='';i.src=s;li.appendChild(i)});
+  li.dataset.preset='1'});
+/* v2: RU·SATURN 통합 항목에 Goldie 포함 전체 이미지 보장 (한 번만) */
+(function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>/Rave Underground|SATURN/i.test((l.querySelector('h3')||{}).textContent||''));
+  if(!li||li.dataset.preset2)return;const have=new Set([...li.querySelectorAll('img.ti')].map(i=>i.getAttribute('src')));
+  [...PRE.ru,...PRE.saturn,...PRE.goldie].forEach(s=>{if(!have.has(s)){const i=document.createElement('img');i.className='ti';i.alt='';i.src=s;li.appendChild(i)}});
+  li.dataset.preset2='1'})();
+/* v3: 3번째 경력 항목(rooted_linked · NIGHTBOOK)에 화면 캡처 넣기 (한 번만) */
+const RL=[{"src": "rl-pc1.jpg", "cap": "rooted_linked · PC · 홈 — 지구본"}, {"src": "rl-pc2.jpg", "cap": "rooted_linked · PC · 홈 — 평면도"}, {"src": "rl-pc3.jpg", "cap": "rooted_linked · PC · 장르 목록"}, {"src": "rl-pc4.jpg", "cap": "rooted_linked · PC · 장르 목록 — 나라 필터"}, {"src": "rl-pc5.jpg", "cap": "rooted_linked · PC · 장르 상세 — Amapiano"}, {"src": "rl-pc6.jpg", "cap": "rooted_linked · PC · 믹스 목록"}, {"src": "rl-m1.jpg", "cap": "rooted_linked · 모바일 · 홈 — 지구본"}, {"src": "rl-m2.jpg", "cap": "rooted_linked · 모바일 · 홈 — 평면도"}, {"src": "rl-m3.jpg", "cap": "rooted_linked · 모바일 · 장르 목록"}, {"src": "rl-m4.jpg", "cap": "rooted_linked · 모바일 · 장르 목록 — 나라 필터"}, {"src": "rl-m5.jpg", "cap": "rooted_linked · 모바일 · 장르 상세 — Amapiano"}, {"src": "rl-m6.jpg", "cap": "rooted_linked · 모바일 · 믹스 목록"}, {"src": "rl-admin1.jpg", "cap": "rooted_linked · 관리자 대시보드 · 사용자 — DAU·MAU·고착도"}, {"src": "rl-admin2.jpg", "cap": "rooted_linked · 관리자 대시보드 · 유입 경로"}, {"src": "rl-admin3.jpg", "cap": "rooted_linked · 관리자 대시보드 · 방문 흐름 — 사용자 경로"}, {"src": "rl-admin4.jpg", "cap": "rooted_linked · 관리자 대시보드 · 믹스 재생 · 체류 시간"}, {"src": "rl-admin5.jpg", "cap": "rooted_linked · 관리자 대시보드 · 커뮤니티 참여 · 많이 본 메뉴·장르"}, {"src": "rl-nb01.jpg", "cap": "NIGHTBOOK · 메인 — 공연 정보 입력"}, {"src": "rl-nb02.jpg", "cap": "NIGHTBOOK · Night — 공연 기본 정보"}, {"src": "rl-nb03.jpg", "cap": "NIGHTBOOK · 공연 날짜 달력 — 저장된 회차"}, {"src": "rl-nb04.jpg", "cap": "NIGHTBOOK · Door — 입장 지표 자동 계산"}, {"src": "rl-nb05.jpg", "cap": "NIGHTBOOK · Sales — 매출·정산 자동 계산"}, {"src": "rl-nb06.jpg", "cap": "NIGHTBOOK · Tonight — 직전 회차 대비 요약"}, {"src": "rl-nb07.jpg", "cap": "NIGHTBOOK · 정산서"}, {"src": "rl-nb08.jpg", "cap": "NIGHTBOOK · Per hour — 시간당 매출 추정"}, {"src": "rl-nb09.jpg", "cap": "NIGHTBOOK · 회차별 매출 추이"}, {"src": "rl-nb10.jpg", "cap": "NIGHTBOOK · DAU 구성 · LTV 추이"}, {"src": "rl-nb11.jpg", "cap": "NIGHTBOOK · 정산액 · 노쇼율 · 정원 대비 입장률"}, {"src": "rl-nb12.jpg", "cap": "NIGHTBOOK · 시간당 평균 매출 추이"}, {"src": "rl-nb13.jpg", "cap": "NIGHTBOOK · 베뉴별 평균"}];
+(function(){let li=document.querySelectorAll('.tracks li')[2];
+  if(!li){const last=[...document.querySelectorAll('.tracks li')].pop();if(!last)return;li=last.cloneNode(true);
+    li.querySelectorAll('img.ti,.edit-ui').forEach(x=>x.remove());['preset','preset2','preset3'].forEach(k=>delete li.dataset[k]);li.classList.remove('sel');
+    li.querySelector('.n').textContent='3';li.querySelector('h3').textContent='rooted_linked · NIGHTBOOK 기획·개발';
+    const p=li.querySelector('p');if(p)p.textContent='클럽 씬 장르·믹스 플랫폼과 파티팀 운영 대시보드를 기획하고 직접 만들어 배포';
+    const t=li.querySelector('.t');if(t){t.textContent='2026';t.classList.remove('ph')}last.after(li)}
+  if(li.dataset.preset3)return;
+  RL.forEach(o=>{const i=document.createElement('img');i.className='ti';i.alt=o.cap;i.dataset.cap=o.cap;i.setAttribute('src',o.src);li.appendChild(i)});
+  li.dataset.preset3='1'})();
+/* v5: 2번 항목 맨 앞에 판매 흐름 구조도 */
+(function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>/Rave Underground|SATURN/i.test((l.querySelector('h3')||{}).textContent||''));
+  if(!li||li.dataset.flow5)return;const i=document.createElement('img');i.className='ti';i.dataset.cap='Rave Underground · SATURN — 티켓 판매 흐름 구조도';i.alt=i.dataset.cap;i.setAttribute('src','ru-flow.jpg');
+  const first=li.querySelector('img.ti');first?li.insertBefore(i,first):li.appendChild(i);li.dataset.flow5='1'})();
+/* v4: 3번 항목 — 대시보드(ADMIN·NIGHTBOOK)를 앞으로 */
+(function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>l.querySelector('img.ti[src^="rl-"]'));if(!li||li.dataset.order4)return;
+  const rank=s=>/rl\/admin/.test(s)?0:/rl\/nb/.test(s)?1:/rl\/pc/.test(s)?2:/rl\/m\d/.test(s)?3:4;
+  [...li.querySelectorAll('img.ti')].map((im,i)=>({im,i,r:rank(im.getAttribute('src')||'')})).sort((a,b)=>a.r-b.r||a.i-b.i).forEach(o=>li.appendChild(o.im));
+  li.dataset.order4='1'})();
+/* v6: NIGHTBOOK(3번)과 rooted_linked(4번) 나누기 */
+(function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>l.querySelector('img.ti[src^="rl-"]'));if(!li||li.dataset.split6)return;
+  const rl=[...li.querySelectorAll('img.ti')].filter(i=>/rl-(admin|pc|m\d)/.test(i.getAttribute('src')||''));
+  const n=li.cloneNode(true);n.querySelectorAll('img.ti,.edit-ui').forEach(x=>x.remove());n.classList.remove('sel');
+  ['admin','pc','m'].forEach(k=>rl.filter(i=>new RegExp('rl/'+k+(k==='m'?'\\d':'')).test(i.getAttribute('src'))).forEach(i=>n.appendChild(i)));
+  li.querySelector('h3').textContent='NIGHTBOOK · 파티팀 운영 대시보드';
+  const p=li.querySelector('p');if(p)p.textContent='입장객과 매출만 넣으면 노쇼율·LTV·정산액까지 자동 계산되는 대시보드를 기획·개발해 GitHub Pages로 무료 배포';
+  n.querySelector('h3').textContent='rooted_linked · 클럽 씬 플랫폼';
+  const q=n.querySelector('p');if(q)q.textContent='장르 백과·믹스·커뮤니티 웹과, 방문자 행동(DAU·MAU·유입·방문 흐름)을 보는 관리자 대시보드를 기획·개발';
+  li.after(n);li.dataset.split6='1';n.dataset.split6='1';
+  document.querySelectorAll('.tracks li .n').forEach((x,i)=>x.textContent=i+1)})();
+/* v7: rooted_linked는 출시 전·개발 중으로 표기 */
+(function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>l.querySelector('img.ti[src^="rl-admin"]'));if(!li||li.dataset.dev7)return;
+  const t=li.querySelector('.t');if(t){t.textContent='출시 전 · 서비스 개발 중';t.classList.remove('ph')}
+  const p=li.querySelector('p');if(p&&!/개발 중/.test(p.textContent))p.textContent='[출시 전 · 서비스 개발 중] '+p.textContent;
+  li.querySelectorAll('img.ti').forEach(i=>{const c=i.dataset.cap||'';if(c&&!/개발 중|테스트/.test(c)){i.dataset.cap=c+' (출시 전 테스트 화면)';i.alt=i.dataset.cap}});
+  li.dataset.dev7='1'})();
+/* v8: 기간 지우기 · NIGHTBOOK 예시 데이터 표기 */
+(function(){if(document.querySelector('.tracks').dataset.v8)return;document.querySelectorAll('.tracks li .t').forEach(t=>t.remove());
+  document.querySelectorAll('.cover small').forEach(s=>s.remove());
+  document.querySelectorAll('.tracks img.ti[src^="rl-nb"]').forEach(i=>{const c=i.dataset.cap||'';if(!/예시 데이터/.test(c)){i.dataset.cap=c+' (예시 데이터)';i.alt=i.dataset.cap}});
+  const nb=[...document.querySelectorAll('.tracks li')].find(l=>l.querySelector('img.ti[src^="rl-nb"]'));
+  if(nb){const p=nb.querySelector('p');if(p&&!/예시 데이터/.test(p.textContent))p.textContent+=' (화면 속 수치는 예시 데이터)'}
+  document.querySelector('.tracks').dataset.v8='1'})();
+const imgsOf=li=>li?[...li.querySelectorAll('img.ti')].filter(i=>i.getAttribute('src')):[];
+let cvTimer=null,cvIdx=0,cvList=[];
+function cvShow(i){if(!cvList.length){cover.classList.remove('hasimg');cvImg.removeAttribute('src');cvBg.removeAttribute('src');cvDots.innerHTML='';return}
+  cvIdx=(i+cvList.length)%cvList.length;cover.classList.add('fading');
+  setTimeout(()=>{const s=cvList[cvIdx].getAttribute('src');cvImg.src=s;cvBg.src=s;cover.classList.add('hasimg');cover.classList.remove('fading')},220);
+  cover.classList.toggle('multi',cvList.length>1);
+  if(typeof cvThumbs!=='undefined'&&cvThumbs){[...cvThumbs.children].forEach((b,k)=>b.classList.toggle('on',k===cvIdx));const t=cvThumbs.children[cvIdx];
+    if(t)cvThumbs.scrollTo({left:t.offsetLeft-cvThumbs.clientWidth/2+t.clientWidth/2,behavior:'smooth'})}
+  cvDots.innerHTML=cvList.length>1?cvList.map((_,k)=>`<i class="${k===cvIdx?'on':''}"></i>`).join(''):'';
+  [...cvDots.children].forEach((d,k)=>d.onclick=e=>{e.stopPropagation();cvShow(k);cvAuto()})}
+function cvAuto(){clearInterval(cvTimer)}
+/* 상단 1 - 2 - 3 버튼 */
+let ctabs=document.querySelector('#s3 .ctabs');if(!ctabs){ctabs=document.createElement('div');ctabs.className='ctabs rv';document.querySelector('#s3 .album').before(ctabs)}
+function buildTabs(){const lis=[...document.querySelectorAll('.tracks li')];
+  ctabs.innerHTML=lis.map((li,i)=>`${i?'<span class="ct-line"></span>':''}<button class="ct" data-k="${i}" title="${(li.querySelector('h3')||{}).textContent||''}">${i+1}</button>`).join('');
+  [...ctabs.querySelectorAll('.ct')].forEach(b=>b.onclick=()=>selectTrack(lis[+b.dataset.k]));
+  const s=document.querySelector('.tracks li.sel');if(s)markTab(s)}
+function markTab(li){const lis=[...document.querySelectorAll('.tracks li')],k=lis.indexOf(li);
+  [...ctabs.querySelectorAll('.ct')].forEach(b=>{const n=+b.dataset.k;b.classList.toggle('on',n===k);b.classList.toggle('done',n<k)});
+  [...ctabs.querySelectorAll('.ct-line')].forEach((l,n)=>l.classList.toggle('done',n<k))}
+let cvThumbs=document.querySelector('#s3 .cv-thumbs');if(!cvThumbs){cvThumbs=document.createElement('div');cvThumbs.className='cv-thumbs';cover.after(cvThumbs)}
+function buildThumbs(){cvThumbs.innerHTML=cvList.map((im,k)=>`<button type="button" data-k="${k}" title="${(im.dataset.cap||'').replace(/"/g,'&quot;')}"><img src="${im.getAttribute('src')}" alt=""></button>`).join('');
+  [...cvThumbs.children].forEach(b=>{b.onclick=()=>cvShow(+b.dataset.k);b.draggable=true;
+    b.ondragstart=e=>{if(!editing){e.preventDefault();return}e.dataTransfer.setData('text/plain',b.dataset.k);b.classList.add('drag')};
+    b.ondragend=()=>b.classList.remove('drag');
+    b.ondragover=e=>{if(editing){e.preventDefault();b.classList.add('over')}};b.ondragleave=()=>b.classList.remove('over');
+    b.ondrop=e=>{e.preventDefault();b.classList.remove('over');moveImg(+e.dataTransfer.getData('text/plain'),+b.dataset.k)}});
+  cvThumbs.hidden=cvList.length<2}
+/* 이미지 순서 바꾸기 */
+function moveImg(from,to){const li=document.querySelector('.tracks li.sel');if(!li)return;const ims=imgsOf(li);
+  to=Math.max(0,Math.min(ims.length-1,to));if(from===to||!ims[from])return;const el=ims[from];
+  if(to<from)ims[to].before(el);else ims[to].after(el);
+  cvList=imgsOf(li);buildThumbs();cvShow(to);saveDraft();flash((to+1)+'번째로 옮겼습니다')}
+function selectTrack(li,at){document.querySelectorAll('.tracks li').forEach(x=>x.classList.toggle('sel',x===li));if(li)markTab(li);
+  cvList=imgsOf(li);buildThumbs();cvShow(at||0);cvAuto()}
+document.querySelector('.tracks').addEventListener('click',e=>{const li=e.target.closest('li');if(!li||e.target.closest('.edit-ui'))return;if(!li.classList.contains('sel'))selectTrack(li)});
+cover.querySelector('.cv-nav.prev').onclick=e=>{e.stopPropagation();cvShow(cvIdx-1);cvAuto()};
+cover.querySelector('.cv-nav.next').onclick=e=>{e.stopPropagation();cvShow(cvIdx+1);cvAuto()};
+cover.querySelector('.cv-up').onclick=e=>{e.stopPropagation();if(editing)cvIn.click()};
+cover.onclick=e=>{if(e.target.isContentEditable)return;if(editing)cvIn.click();else if(cvList.length)openLb(cvIdx)};
+cover.querySelectorAll('.cv-move button').forEach(b=>b.onclick=e=>{e.stopPropagation();const m=b.dataset.m;moveImg(cvIdx,m==='first'?0:cvIdx+(+m))});
+cover.querySelector('.cv-zoom').onclick=e=>{e.stopPropagation();if(cvList.length)openLb(cvIdx)};
+/* ───── 크게 보기 (라이트박스) ───── */
+const lb=document.getElementById('lb'),lbImg=lb.querySelector('.lb-img'),lbCap=lb.querySelector('.lb-cap'),lbNum=lb.querySelector('.lb-num'),lbThumbs=lb.querySelector('.lb-thumbs'),lbStage=lb.querySelector('.lb-stage');
+let lbIdx=0,lbList=[],lbFromCover=true;
+function capOf(i){return i.dataset.cap||i.alt||''}
+function openLb(i,list){lbFromCover=!list;lbList=list||cvList;clearInterval(cvTimer);lb.hidden=false;document.body.classList.add('lb-open');
+  lbThumbs.innerHTML=lbList.map((im,k)=>`<img src="${im.getAttribute('src')}" data-k="${k}" alt="">`).join('');
+  [...lbThumbs.children].forEach(t=>t.onclick=()=>lbShow(+t.dataset.k));lbShow(i);
+  if(editing)lbCap.setAttribute('contenteditable','true');else lbCap.removeAttribute('contenteditable')}
+function lbShow(i){lbIdx=(i+lbList.length)%lbList.length;const im=lbList[lbIdx];lbImg.classList.remove('show');
+  setTimeout(()=>{lbImg.src=im.getAttribute('src');lbStage.scrollTop=0;lbImg.classList.add('show')},120);
+  lbCap.textContent=capOf(im)||' ';lbNum.textContent=(lbIdx+1)+' / '+lbList.length;
+  [...lbThumbs.children].forEach((t,k)=>t.classList.toggle('on',k===lbIdx));
+  const t=lbThumbs.children[lbIdx];if(t)t.scrollIntoView({block:'nearest',inline:'center'})}
+function closeLb(){lb.hidden=true;document.body.classList.remove('lb-open');if(lbFromCover){cvShow(lbIdx);cvAuto()}}
+lbCap.addEventListener('input',()=>{const im=lbList[lbIdx];if(im){im.dataset.cap=lbCap.textContent.trim();im.alt=im.dataset.cap;saveDraftSoon()}});
+lb.querySelector('.lb-prev').onclick=()=>lbShow(lbIdx-1);lb.querySelector('.lb-next').onclick=()=>lbShow(lbIdx+1);
+lb.querySelector('.lb-x').onclick=closeLb;lb.querySelector('.lb-dim').onclick=closeLb;
+document.addEventListener('keydown',e=>{if(lb.hidden||e.target.isContentEditable)return;
+  if(e.key==='Escape')closeLb();if(e.key==='ArrowLeft')lbShow(lbIdx-1);if(e.key==='ArrowRight')lbShow(lbIdx+1);e.stopImmediatePropagation()},true);
+cover.querySelector('.cv-del').onclick=e=>{e.stopPropagation();const li=document.querySelector('.tracks li.sel');if(!li||!cvList[cvIdx])return;
+  cvList[cvIdx].remove();const n=cvIdx;selectTrack(li,n);saveDraft()};
+/* 사진을 최대 900px JPEG로 줄여 페이지 안에 저장 (별도 파일 없이 완성 HTML에 포함) */
+function shrink(f){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/Math.max(im.width,im.height));
+  const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.8))};im.src=r.result};r.readAsDataURL(f)})}
+cvIn.onchange=async()=>{const fs=[...cvIn.files];cvIn.value='';const li=document.querySelector('.tracks li.sel')||document.querySelector('.tracks li');if(!li||!fs.length)return;
+  for(const f of fs){const i=document.createElement('img');i.className='ti';i.alt='';i.src=await shrink(f);li.appendChild(i)}
+  selectTrack(li,imgsOf(li).length-1);saveDraft()};
+buildTabs();selectTrack(document.querySelector('.tracks li'));
+
+/* 역량 탭 */
+document.querySelectorAll('#s2 .cap-tabs button').forEach((b,i)=>b.onclick=()=>{if(editing&&b.isContentEditable)return;
+  document.querySelectorAll('#s2 .cap-tabs button').forEach((x,k)=>x.classList.toggle('on',k===i));
+  document.querySelectorAll('#s2 .cap').forEach((x,k)=>x.classList.toggle('on',k===i))});
+/* AARRR 단계 선택 */
+document.querySelectorAll('#sA .fs').forEach((b,i)=>b.onclick=()=>{
+  document.querySelectorAll('#sA .fs').forEach((x,k)=>x.classList.toggle('on',k===i));
+  document.querySelectorAll('#sA .stg').forEach((x,k)=>x.classList.toggle('on',k===i));
+  const st=document.querySelectorAll('#sA .stg')[i];if(st.classList.contains('letter'))playVerses(st)});
+/* 마지막으로 — 가사처럼 한 단락씩 밝아짐 */
+let vt=[];function playVerses(s){vt.forEach(clearTimeout);vt=[];const ps=[...s.querySelectorAll('.verses p')];
+  if(editing){ps.forEach(p=>p.classList.add('lit'));return}
+  ps.forEach(p=>p.classList.remove('lit','cur'));
+  ps.forEach((p,i)=>vt.push(setTimeout(()=>{ps.forEach(x=>x.classList.remove('cur'));p.classList.add('lit','cur')},900+i*2200)));
+  vt.push(setTimeout(()=>ps.forEach(x=>x.classList.remove('cur')),900+ps.length*2200+1500))}
+
+/* 지금 재생 중 — 프로젝트마다 상세 내용(.pd)을 따로 보관 */
+const np=document.getElementById('np'),npBody=document.getElementById('npBody');let openLi=null;
+const pdDefault=`<p class="who">[기간 · 팀/개인 · 사용 도구]</p><ul class="lyrics"><li><b>문제 정의</b><span>[어떤 문제를 발견했는가]</span></li><li><b>가설</b><span>[왜 그런 문제가 생겼다고 보았는가]</span></li><li><b>검증</b><span>[SQL·분석으로 어떻게 확인했는가]</span></li><li><b>개선안 · 성과</b><span>[무엇을 제안했고 결과는 무엇인가]</span></li></ul><pre>-- 대표 쿼리 자리\nSELECT ...\nFROM ...\nGROUP BY ...;</pre>`;
+document.querySelectorAll('.chart > li').forEach(li=>{if(!li.querySelector('.pd')){const d=document.createElement('div');d.className='pd';d.hidden=true;d.innerHTML=pdDefault;li.appendChild(d)}});
+function openProject(li){openLi=li;
+  document.getElementById('npArt').className='big '+(li.dataset.c||'t1');
+  document.getElementById('npTitle').innerHTML=li.querySelector('h3').innerHTML;
+  npBody.innerHTML=li.querySelector('.pd').innerHTML;if(editing)setEditable(np,true);
+  const gal=[...npBody.querySelectorAll('.gal img')];gal.forEach((g,k)=>g.onclick=()=>openLb(k,gal));
+  np.scrollTop=0;np.classList.add('open');const ly=[...npBody.querySelectorAll('.lyrics li')];
+  if(editing){ly.forEach(l=>l.classList.add('cur'));return}
+  ly.forEach(l=>l.classList.remove('cur'));
+  ly.forEach((l,i)=>setTimeout(()=>{ly.forEach(x=>x.classList.remove('cur'));l.classList.add('cur')},700+i*900));
+  setTimeout(()=>ly.forEach(l=>l.classList.add('cur')),700+ly.length*900)}
+function closeProject(){if(openLi&&editing){setEditable(np,false);
+    openLi.querySelector('.pd').innerHTML=npBody.innerHTML;openLi.querySelector('h3').innerHTML=document.getElementById('npTitle').innerHTML;setEditable(np,true);saveDraft()}
+  np.classList.remove('open');openLi=null}
+document.querySelector('.chart').addEventListener('click',e=>{const li=e.target.closest('.chart > li');if(!li||e.target.closest('.edit-ui'))return;
+  if(editing&&!e.target.closest('.go'))return;openProject(li)});
+np.querySelector('.down').onclick=closeProject;
+
+/* ───── 글 수정 모드 ───── */
+let editing=false;
+const EDIT_SEL='.ab-k,.ab-card h3,.ab-card p,.ab-tags span,.ab-grow p,.ab-close p,.ab-contact>span,.cap-src,.cap-head h3,.flow b,.flow span,.kpis2 b,.kpis2 small,.cap-note,.pts b,.pts span,.hyp td,.hyp th,.dn span,.dn p,.pdf-t b,.pdf-t small,.stg-k,.hint,.ns-k,.ns-v,.north p,.stg h3,.stg p,.mt b,.mt span,.fs small,blockquote,.verses p,.sign,.logo,.chip,.badge,h1,.reco p,.label,h2,.pick b,.pick small,.sk .num,.sk b,.sk p,.motive,.cover,.tracks h3,.tracks p,.tracks .t,.chart .rank,.chart h3,.chart p,.contact p,.btn,#npTitle,#np .who,.lyrics b,.lyrics span,#np pre';
+function setEditable(root,on){root.querySelectorAll(EDIT_SEL).forEach(el=>{if(el.closest('.pd'))return;on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable')})}
+function addRowTools(on){document.querySelectorAll('.edit-ui').forEach(x=>x.remove());if(!on)return;
+  document.querySelectorAll('.tracks > li,.chart > li').forEach(li=>{const b=document.createElement('button');b.className='edit-ui del';b.textContent='×';b.title='이 항목 삭제';
+    b.onclick=e=>{e.stopPropagation();li.remove();renumber();saveDraft()};li.appendChild(b)});
+  document.querySelectorAll('.tracks,.chart').forEach(list=>{const a=document.createElement('button');a.className='edit-ui add';a.textContent='＋ 항목 추가';
+    a.onclick=()=>{const last=list.querySelector('li');if(!last)return;const c=last.cloneNode(true);c.querySelectorAll('.edit-ui').forEach(x=>x.remove());
+      c.classList.add('rv');list.appendChild(c);renumber();setEditable(list,true);addRowTools(true);saveDraft()};list.after(a)})}
+function renumber(){document.querySelectorAll('.tracks li .n').forEach((n,i)=>n.textContent=i+1);if(typeof buildTabs==='function'){buildTabs();const s=document.querySelector('.tracks li.sel')||document.querySelector('.tracks li');if(s)selectTrack(s)}}
+function toggleEdit(on){editing=on;document.body.classList.toggle('editing',on);setEditable(document,on);addRowTools(on);
+  document.getElementById('editBtn').textContent=on?'✓ 수정 완료':'✎ 글 수정';
+  document.querySelectorAll('.edit-bar').forEach(b=>b.hidden=!on);if(!on)saveDraft()}
+document.getElementById('editBtn').onclick=()=>toggleEdit(!editing);
+document.addEventListener('click',e=>{if(editing&&e.target.closest('a'))e.preventDefault()},true);
+document.addEventListener('input',e=>{if(e.target.isContentEditable)saveDraftSoon()});
+let st;function saveDraftSoon(){clearTimeout(st);st=setTimeout(saveDraft,600)}
+function cleanClone(node){const c=node.cloneNode(true);c.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));
+  c.querySelectorAll('.edit-ui').forEach(x=>x.remove());c.querySelectorAll('section').forEach(s=>s.classList.remove('active','past','in'));return c}
+function saveDraft(){try{localStorage.setItem(DRAFT,JSON.stringify({main:cleanClone(main).innerHTML,logo:document.querySelector('.logo').innerHTML,chip:document.querySelector('.chip').innerHTML}));flash('임시 저장됨')}catch(e){flash('임시 저장 공간이 부족합니다 — 완성 HTML 복사로 보관하세요')}}
+function flash(t){const f=document.getElementById('flash');f.textContent=t;f.classList.add('on');clearTimeout(f._t);f._t=setTimeout(()=>f.classList.remove('on'),1400)}
+document.getElementById('resetBtn').onclick=()=>{if(document.getElementById('resetBtn').dataset.sure){try{localStorage.removeItem(DRAFT)}catch(e){}location.reload()}
+  else{document.getElementById('resetBtn').dataset.sure=1;document.getElementById('resetBtn').textContent='한 번 더 누르면 초기화';setTimeout(()=>{delete document.getElementById('resetBtn').dataset.sure;document.getElementById('resetBtn').textContent='처음 상태로'},2500)}};
+/* 완성 HTML 복사 — GitHub Pages에 올릴 최종 파일 */
+document.getElementById('exportBtn').onclick=async()=>{if(np.classList.contains('open'))closeProject();
+  const d=cleanClone(document.documentElement);d.querySelector('body').classList.remove('editing');d.querySelector('#np').classList.remove('open');
+  d.querySelectorAll('.edit-bar').forEach(b=>b.hidden=true);
+  const img=d.querySelector('#photoImg');img.setAttribute('src','photo.jpg');d.querySelector('#photo').classList.remove('has');
+  d.querySelector('#editBtn').textContent='✎ 글 수정';
+  ['mini','prog','skill'].forEach(id=>{const el=d.querySelector('#'+id);if(el)el.removeAttribute('style')});
+  const html='<!DOCTYPE html>\n'+d.outerHTML;const box=document.getElementById('exportBox');box.querySelector('textarea').value=html;
+  try{await navigator.clipboard.writeText(html);flash('완성 HTML을 복사했습니다')}catch(e){box.hidden=false}};
+document.getElementById('showHtml').onclick=()=>{document.getElementById('exportBtn').click();document.getElementById('exportBox').hidden=false};
+document.querySelector('#exportBox .x').onclick=()=>document.getElementById('exportBox').hidden=true;
+/* 사진 업로드 (미리보기) */
+document.getElementById('photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;
+  const img=document.getElementById('photoImg');img.src=URL.createObjectURL(f)};
+/* 수정본을 Claude가 읽을 수 있는 저장소로 보내기 (소유자만 읽기·쓰기) */
+let dbRef=null,syncT=null;
+(async()=>{try{if(!window.claude||!claude.use)return;dbRef=await claude.use('db');if(dbRef)syncDraft(true)}catch(e){}})();
+async function syncDraft(quiet){if(!dbRef)return;try{let raw=localStorage.getItem(DRAFT);if(!raw)return;
+  /* 이미 알고 있는 기본 이미지는 짧은 표시로 바꾸고, 새로 넣은 사진은 따로 보냄 */
+  Object.keys(PRE).forEach(k=>PRE[k].forEach((s,i)=>{raw=raw.split(s).join('__PRE_'+k+'_'+i+'__')}));
+  const imgs=[];raw=raw.replace(/data:image\/[a-zA-Z+]+;base64,[A-Za-z0-9+\/=]+/g,m=>{imgs.push(m);return '__IMG_'+(imgs.length-1)+'__'});
+  for(let i=0;i<imgs.length;i++){const s=imgs[i],M=250000,n=Math.ceil(s.length/M);for(let j=0;j<n;j++)await dbRef.doc('export/img'+i+'_'+j).set({s:s.slice(j*M,(j+1)*M)});
+    await dbRef.doc('export/img'+i).set({n,len:s.length})}
+  const N=250000,parts=[];for(let i=0;i<raw.length;i+=N)parts.push(raw.slice(i,i+N));
+  for(let i=0;i<parts.length;i++)await dbRef.doc('export/p'+i).set({s:parts[i]});
+  await dbRef.doc('export/meta').set({n:parts.length,at:new Date().toISOString(),len:raw.length,imgs:imgs.length,v:2});
+  if(!quiet)flash('Claude에게 수정본을 보냈습니다')}catch(e){if(!quiet)flash('보내기 실패 — 다시 눌러 주세요')}}
+const _sd=saveDraft;saveDraft=function(){_sd();clearTimeout(syncT);syncT=setTimeout(()=>syncDraft(true),4000)};
+document.getElementById('sendBtn').onclick=()=>syncDraft(false);
+go(0);
+</script>
+</body>
+</html>
