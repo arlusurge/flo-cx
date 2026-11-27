@@ -329,6 +329,16 @@ pre{background:var(--card);border:1px solid var(--line);color:#D6D8E4;border-rad
 .ab-contact{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--sub);font-size:14px}
 .ab-contact .btn{margin:0 0 0 auto;padding:10px 20px}
 @media(max-width:900px){.ab-grid{grid-template-columns:1fr}}
+.hero-dash{position:relative;margin:4px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
+.hero-dash img{width:100%;max-height:440px;object-fit:cover;object-position:top;display:block}
+.hero-dash span{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+.pipe{list-style:none;counter-reset:p;margin:0 0 18px;position:relative}
+.pipe:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--mint))}
+.pipe li{counter-increment:p;position:relative;padding:4px 0 18px 52px}
+.pipe li:before{content:counter(p);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 5px #000}
+.pipe b{font-size:17px}.pipe em{font-style:normal;font-size:12px;font-weight:700;color:var(--mint);margin-left:8px;border:1px solid rgba(61,219,217,.4);border-radius:999px;padding:2px 8px}
+.pipe p{font-size:14px;line-height:1.75;color:#C9CBD6;margin-top:6px}
+.pipe pre{margin-top:10px}
 /* 원본 PDF 카드 */
 .pdfcard{display:flex;align-items:center;gap:16px;padding:16px 20px;margin-bottom:20px;border-radius:14px;text-decoration:none;color:#fff;
   background:linear-gradient(120deg,rgba(63,63,255,.25),rgba(139,92,255,.1));border:1px solid rgba(88,104,255,.5);transition:transform .25s var(--ease),border-color .25s}
@@ -377,8 +387,9 @@ blockquote{font-size:clamp(26px,3.6vw,38px);font-weight:900;line-height:1.35;let
 #flash.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:600px){.modes{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
-#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
 body:not(.editing) #s3 .cover:not(.hasimg){display:none}
+#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
+#np.has-hero .big{display:none}#np.has-hero .inner{padding-top:84px}
 </style>
 </head>
 <body>
@@ -571,33 +582,53 @@ vis = ev5.groupby('visit').agg(user_id=('user_id', 'first'),
 vis = vis[vis.start &gt;= vis.user_id.map(payer_first) + QUICK_GAP]</pre>
 <div class="gal"><img src="pj-votedash1.jpg" data-cap="재결제 병목 진단 · 대시보드"><img src="pj-vote12.jpg" data-cap="병목은 앱 → 상점 구간"><img src="pj-vote13.jpg" data-cap="하트 잔액별 상점 진입률"><img src="pj-vote9.jpg" data-cap="7일 재결제율 20% → 7%"><img src="pj-vote15.jpg" data-cap="힌트 가격 기준 네 세그먼트"><img src="pj-vote16.jpg" data-cap="세그먼트 우선순위"><img src="pj-vote18.jpg" data-cap="세그먼트별 개선안"><img src="pj-vote22.jpg" data-cap="A/B 테스트 확인 방법"><img src="pj-vote1.jpg" data-cap="발표 표지"><img src="pj-voterep1.jpg" data-cap="분석 보고서 표지"></div>
 <div class="docs"><a class="doc" href="vote-report.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 20쪽</a><a class="doc" href="vote-deck.pdf" target="_blank" rel="noopener">📄 발표 자료 · 25쪽</a><a class="doc" href="vote-dashboard.pdf" target="_blank" rel="noopener">📊 대시보드</a></div></div></li>
-<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>앱 리뷰 16,526건 · 웹 스크래핑 · NLP · SQL 검증 설계</p></div><span class="go"></span>
-<div class="pd" hidden><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib), SQL</p>
-<ul class="lyrics"><li><b>문제 정의</b><span>네이버제트의 2025년 매출은 14.4% 줄었지만, 공시만으로는 어느 수익원에서 왜 줄었는지 알 수 없었습니다.</span></li>
-<li><b>가설</b><span>이용자가 직접 남긴 리뷰에 이탈과 결제를 막는 요인이 드러나 있을 것이다.</span></li>
-<li><b>검증</b><span>공개 리뷰 16,526건 수집 → Kiwi 형태소 분석 → NMF 주제 탐색 → 키워드 분류(직접 검토 약 90% 적절) → 로지스틱 회귀 감성 모델(AUC 0.90) → 카이제곱 검정(p&lt;0.001). 2025.12 이후 부정 비율이 23.8%에서 32.9%로 높아졌습니다.</span></li>
-<li><b>개선안 · 성과</b><span>불만의 중심이 오류에서 재화·과금(44.6%)으로 옮겨갔을 가능성을 찾고, 무과금 꾸미기 경로와 제재 이의제기 절차를 개선 후보로 제안했습니다. 내부 데이터로 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</span></li></ul>
-<pre><span>-- 지표 ② 무료 재화 만료율 (월별)</span>
+<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>리뷰 16,526건 수집 → NLP 분류 → 통계 검증 → 리뷰 대시보드</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib) · SQL</p>
+<div class="hero-dash"><img src="pj-zp4.jpg" data-cap="제페토 리뷰 대시보드 2022–2026"><span>리뷰 대시보드 — 별점 추이, 불만 주제 비중, 급증 단어, 유사 서비스 비교를 한 화면에</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>16,526건</em><p>구글플레이·앱스토어의 한국·미국 공개 리뷰를 직접 모았습니다. 제페토 한국 12,149건(2022.1–2026.11)을 주 분석으로, 미국·앱스토어 리뷰와 유사 서비스 IMVU·하이라이즈 각 500건을 비교군으로 썼습니다. 별점·작성일·본문만 수집하고 작성자 이름 등 개인 식별 정보는 받지 않았습니다.</p></li>
+<li><b>정제</b><em>중복 14건 제거</em><p>스토어마다 다른 날짜 형식을 통일하고 중복 리뷰를 지웠습니다. 한국어 형태소 분석기 Kiwi로 명사·서술어만 뽑고 불용어(분석에 의미 없는 흔한 단어)를 제거했습니다.</p></li>
+<li><b>분류</b><em>직접 검토 약 90%</em><p>NMF(비음수 행렬 분해, 함께 자주 나오는 단어 묶음으로 주제를 찾는 기법)로 부정 리뷰의 주제 후보를 찾고, 6개 범주의 키워드 규칙으로 옮겨 전체 리뷰에 적용했습니다. 부정 리뷰 40건을 직접 읽어 라벨의 약 90%가 맞는 것을 확인하고, 틀린 규칙 2건을 고쳤습니다.</p></li>
+<li><b>분석 · 검증</b><em>AUC 0.90 · p&lt;0.001</em><p>로지스틱 회귀로 본문의 긍정 확률을 예측해(교차 검증 AUC 0.90, 0.5는 무작위·1은 완벽), 별점은 4–5점인데 본문은 불만인 리뷰 5.6%를 찾아냈습니다. 2025년 12월 전후 부정 비율 23.8% → 32.9%의 차이는 카이제곱 검정(비율 차이가 우연인지 판정)으로 확인했습니다.</p></li>
+<li><b>대시보드</b><em>결과 → 원인 → 세부</em><p>별점·리뷰 수 추이, 불만 주제 비중 변화, 급증 단어, 유사 서비스 비교를 한 화면에 담았습니다. 내부 데이터로 가설을 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>불만의 중심이 오류·성능(41.5% → 21.4%)에서 재화·과금(29.4% → 44.6%)으로 옮겨갔을 가능성.</span></li>
+<li><b>제안</b><span>무과금 이용자의 꾸미기 경로와 계정 제재 이의제기 절차를 개선 후보로 제안. 모든 결론은 가설로 두고 표본 편향 등 한계를 함께 적었습니다.</span></li></ul>
+<pre><span>-- 검증 설계 · 지표 ② 무료 재화 만료율 (월별)</span>
 SELECT STRFTIME('%Y-%m', event_date) AS month,
   ROUND(100.0 * SUM(CASE WHEN event_type = 'expire' THEN amount ELSE 0 END)
         / SUM(CASE WHEN event_type = 'earn' THEN amount ELSE 0 END), 1) AS expire_pct
 FROM wallet_events
 WHERE source = 'free'
 GROUP BY month ORDER BY month;</pre>
-<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
+<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
 <div class="docs"><a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 8쪽</a><a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 · 4쪽</a></div></div></li>
-<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101_3.jpg) center/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>감사보고서 · 공공 API 100만 건 수집 · 회귀분석</p></div><span class="go"></span>
-<div class="pd" hidden><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas), 고용24 공공 API, BigQuery · Looker Studio</p>
-<ul class="lyrics"><li><b>문제 정의</b><span>2025년 흑자를 지켰지만 광고비를 뺀 모든 지표가 나빠졌습니다(매출 −8.9%, 광고비 1원당 매출 −19.2%). 흑자는 구조조정의 비용 절감에서 나왔고, 남은 길은 매출을 다시 키우는 것이었습니다.</span></li>
-<li><b>가설</b><span>한정된 자원을 고객 획득·유지·B2B·크리에이터 공급 중 어디에 먼저 둘지, 재무 영향 × 실행 용이성으로 정할 수 있다.</span></li>
-<li><b>검증</b><span>내일배움카드 84,524회차, 사업주훈련 15,101과정과 실제 수강 인원 104만 명, 앱 리뷰 1,500건을 수집했습니다. 데이터를 보며 기준을 고쳐 정보통신 모집률을 8.8%에서 36.2%로 다시 계산했습니다.</span></li>
-<li><b>개선안 · 성과</b><span>네 영역의 결정 질문과 우선순위를 경영진 관점으로 정리하고, 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
-<pre><span># 한 조건당 10만 행 제한 → 넘으면 12개월로 나눠 요청</span>
-total = int(first["scn_cnt"])
-pages = (total + 99) // 100
-ranges = [("20250101", "20251231")] \
-    if total &lt;= 100_000 else month_ranges(2025)</pre>
-<div class="gal"><img src="pj-c101_3.jpg" data-cap="속을 들여다보면"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_8.jpg" data-cap="낮 · 기획을 고친 과정"><img src="pj-c101_9.jpg" data-cap="밤 · API 한계를 넘은 수집"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_1.jpg" data-cap="발표 표지"></div>
+<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101dash.jpg) top/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>리뷰 수집 → BigQuery 적재 → 분류·검증 → Looker Studio 대시보드</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas, scikit-learn, requests) · Google Cloud Storage · BigQuery SQL · Looker Studio</p>
+<div class="hero-dash"><img src="pj-c101dash.jpg" data-cap="클래스101 성장 회복 대시보드 (Looker Studio)"><span>Looker Studio 대시보드 — 재무 KPI, 수요 변화, 앱 리뷰 불만 유형, 우선순위 매트릭스</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>리뷰 1,500건</em><p>앱스토어 공개 리뷰 RSS로 클래스101과 경쟁 앱(클래스유·탈잉)의 최신 리뷰를 앱마다 500건씩 모았습니다. 수집 전에 iTunes 검색 API로 앱 ID가 의도한 앱인지 먼저 확인했고, 작성자 닉네임은 저장하지 않았습니다. 같은 파이프라인으로 고용24 공공 API의 교육 과정 데이터 100만 건 이상도 함께 수집했습니다.</p>
+<pre><span># 앱 하나의 최신 리뷰를 쪽 단위로 수집 (한 쪽 50건 × 최대 10쪽)</span>
+def fetch_reviews(app_id, max_pages=10):
+    for page in range(1, max_pages + 1):
+        url = (f"https://itunes.apple.com/kr/rss/customerreviews/"
+               f"page={page}/id={app_id}/sortby=mostrecent/json")
+        entries = requests.get(url, timeout=30).json() \
+                          .get("feed", {}).get("entry", [])</pre></li>
+<li><b>적재 · 정제</b><em>GCS → BigQuery</em><p>원본 CSV를 Google Cloud Storage에 보관하고 BigQuery raw 테이블로 옮겼습니다. 자동 형 변환으로 값이 바뀌지 않게 모든 컬럼을 문자열로 적재하고, 정제는 SQL(staging) 단계에서만 했습니다. 로컬 파일과 BigQuery의 행 수가 같은지 매번 대조했습니다.</p></li>
+<li><b>분류</b><em>9개 유형 기준표</em><p>2024–2025년 리뷰 366건을 앱 오류·사용성·결제 절차·구독 가격·콘텐츠·마케팅 알림·고객센터 등 9개 유형으로 나누는 기준표를 먼저 만들었습니다. 그리고 유형마다 "제품 개선으로 해결 가능한가"를 표시해, 불만을 실행 가능한 것과 아닌 것으로 갈랐습니다.</p></li>
+<li><b>검증</b><em>kappa 0.70</em><p>AI가 붙인 라벨을 그대로 믿지 않고, 글자 단위 TF-IDF(단어 조각의 중요도를 수치로 바꾸는 방법)와 로지스틱 회귀 모델로 3겹 교차 검증했습니다. 일치율 79%, Cohen's kappa(우연한 일치를 뺀 일치도, 0.6 이상 양호) 0.70이었고, 둘이 다르게 본 리뷰는 사람이 최종 판정했습니다.</p>
+<pre><span># AI 라벨의 일관성 확인: 글자 2~4개 조각 TF-IDF + 로지스틱 회귀, 3겹 교차 검증</span>
+vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True)
+clf = LogisticRegression(max_iter=2000, class_weight="balanced", C=5)
+pred = cross_val_predict(clf, vec.fit_transform(text), rev["label"],
+                         cv=StratifiedKFold(3, shuffle=True, random_state=42))
+cohen_kappa_score(rev["label"], pred)   <span># 0.70</span></pre></li>
+<li><b>대시보드</b><em>Looker Studio</em><p>BigQuery mart 테이블(월별 추이, 분야별 변화, 리뷰 요약, 우선순위 매트릭스)을 만들고 Looker Studio로 연결했습니다. 재무 KPI → 수요 변화 → 리뷰 불만 유형 → 우선순위 순서로, 위에서 아래로 결론에서 근거로 읽히게 배치했습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>클래스101 리뷰의 1–2점 비율은 59%로 경쟁 앱(29~32%)보다 높았고, 앱 오류와 결제·구독 불만 비중이 컸습니다. 2025년 불만의 73%가 제품 개선으로 해결 가능한 유형이었습니다.</span></li>
+<li><b>제안</b><span>재무 영향 × 실행 용이성으로 우선순위를 매겨, 고객 획득(25점)과 고객 유지(20점)를 즉시 실행 과제로 제안했습니다. 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
+<div class="gal"><img src="pj-c101dash.jpg" data-cap="Looker Studio 대시보드"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_9.jpg" data-cap="API 한계를 넘은 수집"><img src="pj-c101_8.jpg" data-cap="데이터를 보며 기획을 고친 과정"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_3.jpg" data-cap="재무 진단"></div>
 <div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
 </ul>
   </div></section>
@@ -667,33 +698,53 @@ vis = ev5.groupby('visit').agg(user_id=('user_id', 'first'),
 vis = vis[vis.start &gt;= vis.user_id.map(payer_first) + QUICK_GAP]</pre>
 <div class="gal"><img src="pj-votedash1.jpg" data-cap="재결제 병목 진단 · 대시보드"><img src="pj-vote12.jpg" data-cap="병목은 앱 → 상점 구간"><img src="pj-vote13.jpg" data-cap="하트 잔액별 상점 진입률"><img src="pj-vote9.jpg" data-cap="7일 재결제율 20% → 7%"><img src="pj-vote15.jpg" data-cap="힌트 가격 기준 네 세그먼트"><img src="pj-vote16.jpg" data-cap="세그먼트 우선순위"><img src="pj-vote18.jpg" data-cap="세그먼트별 개선안"><img src="pj-vote22.jpg" data-cap="A/B 테스트 확인 방법"><img src="pj-vote1.jpg" data-cap="발표 표지"><img src="pj-voterep1.jpg" data-cap="분석 보고서 표지"></div>
 <div class="docs"><a class="doc" href="vote-report.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 20쪽</a><a class="doc" href="vote-deck.pdf" target="_blank" rel="noopener">📄 발표 자료 · 25쪽</a><a class="doc" href="vote-dashboard.pdf" target="_blank" rel="noopener">📊 대시보드</a></div></div></li>
-<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>앱 리뷰 16,526건 · 웹 스크래핑 · NLP · SQL 검증 설계</p></div><span class="go"></span>
-<div class="pd" hidden><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib), SQL</p>
-<ul class="lyrics"><li><b>문제 정의</b><span>네이버제트의 2025년 매출은 14.4% 줄었지만, 공시만으로는 어느 수익원에서 왜 줄었는지 알 수 없었습니다.</span></li>
-<li><b>가설</b><span>이용자가 직접 남긴 리뷰에 이탈과 결제를 막는 요인이 드러나 있을 것이다.</span></li>
-<li><b>검증</b><span>공개 리뷰 16,526건 수집 → Kiwi 형태소 분석 → NMF 주제 탐색 → 키워드 분류(직접 검토 약 90% 적절) → 로지스틱 회귀 감성 모델(AUC 0.90) → 카이제곱 검정(p&lt;0.001). 2025.12 이후 부정 비율이 23.8%에서 32.9%로 높아졌습니다.</span></li>
-<li><b>개선안 · 성과</b><span>불만의 중심이 오류에서 재화·과금(44.6%)으로 옮겨갔을 가능성을 찾고, 무과금 꾸미기 경로와 제재 이의제기 절차를 개선 후보로 제안했습니다. 내부 데이터로 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</span></li></ul>
-<pre><span>-- 지표 ② 무료 재화 만료율 (월별)</span>
+<li class="rv" data-c="t2" data-v9="1"><div class="rank">2<small>SOLO</small></div><div class="thumb" style="background:#1F1F8F url(pj-zp4.jpg) top/cover"></div><div><h3>이용자의 목소리로 다시 읽는 제페토</h3><p>리뷰 16,526건 수집 → NLP 분류 → 통계 검증 → 리뷰 대시보드</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">개인 프로젝트 · 2026.11 · Python(pandas, scikit-learn, kiwipiepy, matplotlib) · SQL</p>
+<div class="hero-dash"><img src="pj-zp4.jpg" data-cap="제페토 리뷰 대시보드 2022–2026"><span>리뷰 대시보드 — 별점 추이, 불만 주제 비중, 급증 단어, 유사 서비스 비교를 한 화면에</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>16,526건</em><p>구글플레이·앱스토어의 한국·미국 공개 리뷰를 직접 모았습니다. 제페토 한국 12,149건(2022.1–2026.11)을 주 분석으로, 미국·앱스토어 리뷰와 유사 서비스 IMVU·하이라이즈 각 500건을 비교군으로 썼습니다. 별점·작성일·본문만 수집하고 작성자 이름 등 개인 식별 정보는 받지 않았습니다.</p></li>
+<li><b>정제</b><em>중복 14건 제거</em><p>스토어마다 다른 날짜 형식을 통일하고 중복 리뷰를 지웠습니다. 한국어 형태소 분석기 Kiwi로 명사·서술어만 뽑고 불용어(분석에 의미 없는 흔한 단어)를 제거했습니다.</p></li>
+<li><b>분류</b><em>직접 검토 약 90%</em><p>NMF(비음수 행렬 분해, 함께 자주 나오는 단어 묶음으로 주제를 찾는 기법)로 부정 리뷰의 주제 후보를 찾고, 6개 범주의 키워드 규칙으로 옮겨 전체 리뷰에 적용했습니다. 부정 리뷰 40건을 직접 읽어 라벨의 약 90%가 맞는 것을 확인하고, 틀린 규칙 2건을 고쳤습니다.</p></li>
+<li><b>분석 · 검증</b><em>AUC 0.90 · p&lt;0.001</em><p>로지스틱 회귀로 본문의 긍정 확률을 예측해(교차 검증 AUC 0.90, 0.5는 무작위·1은 완벽), 별점은 4–5점인데 본문은 불만인 리뷰 5.6%를 찾아냈습니다. 2025년 12월 전후 부정 비율 23.8% → 32.9%의 차이는 카이제곱 검정(비율 차이가 우연인지 판정)으로 확인했습니다.</p></li>
+<li><b>대시보드</b><em>결과 → 원인 → 세부</em><p>별점·리뷰 수 추이, 불만 주제 비중 변화, 급증 단어, 유사 서비스 비교를 한 화면에 담았습니다. 내부 데이터로 가설을 확인할 지표 4개와 SQL, 대시보드 구성안을 별도 문서로 설계했습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>불만의 중심이 오류·성능(41.5% → 21.4%)에서 재화·과금(29.4% → 44.6%)으로 옮겨갔을 가능성.</span></li>
+<li><b>제안</b><span>무과금 이용자의 꾸미기 경로와 계정 제재 이의제기 절차를 개선 후보로 제안. 모든 결론은 가설로 두고 표본 편향 등 한계를 함께 적었습니다.</span></li></ul>
+<pre><span>-- 검증 설계 · 지표 ② 무료 재화 만료율 (월별)</span>
 SELECT STRFTIME('%Y-%m', event_date) AS month,
   ROUND(100.0 * SUM(CASE WHEN event_type = 'expire' THEN amount ELSE 0 END)
         / SUM(CASE WHEN event_type = 'earn' THEN amount ELSE 0 END), 1) AS expire_pct
 FROM wallet_events
 WHERE source = 'free'
 GROUP BY month ORDER BY month;</pre>
-<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
+<div class="gal"><img src="pj-zp4.jpg" data-cap="리뷰 대시보드 2022–2026"><img src="pj-zp5.jpg" data-cap="분석 결과"><img src="pj-zp7.jpg" data-cap="가설과 개선 제안"><img src="pj-zp2.jpg" data-cap="요약 · 제페토 이해"><img src="pj-zp1.jpg" data-cap="보고서 표지"></div>
 <div class="docs"><a class="doc" href="zepeto-review.pdf" target="_blank" rel="noopener">📄 분석 보고서 · 8쪽</a><a class="doc" href="zepeto-verify.pdf" target="_blank" rel="noopener">📄 검증 설계 · 4쪽</a></div></div></li>
-<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101_3.jpg) center/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>감사보고서 · 공공 API 100만 건 수집 · 회귀분석</p></div><span class="go"></span>
-<div class="pd" hidden><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas), 고용24 공공 API, BigQuery · Looker Studio</p>
-<ul class="lyrics"><li><b>문제 정의</b><span>2025년 흑자를 지켰지만 광고비를 뺀 모든 지표가 나빠졌습니다(매출 −8.9%, 광고비 1원당 매출 −19.2%). 흑자는 구조조정의 비용 절감에서 나왔고, 남은 길은 매출을 다시 키우는 것이었습니다.</span></li>
-<li><b>가설</b><span>한정된 자원을 고객 획득·유지·B2B·크리에이터 공급 중 어디에 먼저 둘지, 재무 영향 × 실행 용이성으로 정할 수 있다.</span></li>
-<li><b>검증</b><span>내일배움카드 84,524회차, 사업주훈련 15,101과정과 실제 수강 인원 104만 명, 앱 리뷰 1,500건을 수집했습니다. 데이터를 보며 기준을 고쳐 정보통신 모집률을 8.8%에서 36.2%로 다시 계산했습니다.</span></li>
-<li><b>개선안 · 성과</b><span>네 영역의 결정 질문과 우선순위를 경영진 관점으로 정리하고, 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
-<pre><span># 한 조건당 10만 행 제한 → 넘으면 12개월로 나눠 요청</span>
-total = int(first["scn_cnt"])
-pages = (total + 99) // 100
-ranges = [("20250101", "20251231")] \
-    if total &lt;= 100_000 else month_ranges(2025)</pre>
-<div class="gal"><img src="pj-c101_3.jpg" data-cap="속을 들여다보면"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_8.jpg" data-cap="낮 · 기획을 고친 과정"><img src="pj-c101_9.jpg" data-cap="밤 · API 한계를 넘은 수집"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_1.jpg" data-cap="발표 표지"></div>
+<li class="rv" data-c="t3" data-v9="1"><div class="rank">3<small>SOLO</small></div><div class="thumb" style="background:#262A3B url(pj-c101dash.jpg) top/cover"></div><div><h3>클래스101 성장 회복 전략</h3><p>리뷰 수집 → BigQuery 적재 → 분류·검증 → Looker Studio 대시보드</p></div><span class="go"></span>
+<div class="pd" hidden data-v12="1"><p class="who">코드잇 스프린트 미션17 · 개인 · Python(pandas, scikit-learn, requests) · Google Cloud Storage · BigQuery SQL · Looker Studio</p>
+<div class="hero-dash"><img src="pj-c101dash.jpg" data-cap="클래스101 성장 회복 대시보드 (Looker Studio)"><span>Looker Studio 대시보드 — 재무 KPI, 수요 변화, 앱 리뷰 불만 유형, 우선순위 매트릭스</span></div>
+<ol class="pipe">
+<li><b>수집</b><em>리뷰 1,500건</em><p>앱스토어 공개 리뷰 RSS로 클래스101과 경쟁 앱(클래스유·탈잉)의 최신 리뷰를 앱마다 500건씩 모았습니다. 수집 전에 iTunes 검색 API로 앱 ID가 의도한 앱인지 먼저 확인했고, 작성자 닉네임은 저장하지 않았습니다. 같은 파이프라인으로 고용24 공공 API의 교육 과정 데이터 100만 건 이상도 함께 수집했습니다.</p>
+<pre><span># 앱 하나의 최신 리뷰를 쪽 단위로 수집 (한 쪽 50건 × 최대 10쪽)</span>
+def fetch_reviews(app_id, max_pages=10):
+    for page in range(1, max_pages + 1):
+        url = (f"https://itunes.apple.com/kr/rss/customerreviews/"
+               f"page={page}/id={app_id}/sortby=mostrecent/json")
+        entries = requests.get(url, timeout=30).json() \
+                          .get("feed", {}).get("entry", [])</pre></li>
+<li><b>적재 · 정제</b><em>GCS → BigQuery</em><p>원본 CSV를 Google Cloud Storage에 보관하고 BigQuery raw 테이블로 옮겼습니다. 자동 형 변환으로 값이 바뀌지 않게 모든 컬럼을 문자열로 적재하고, 정제는 SQL(staging) 단계에서만 했습니다. 로컬 파일과 BigQuery의 행 수가 같은지 매번 대조했습니다.</p></li>
+<li><b>분류</b><em>9개 유형 기준표</em><p>2024–2025년 리뷰 366건을 앱 오류·사용성·결제 절차·구독 가격·콘텐츠·마케팅 알림·고객센터 등 9개 유형으로 나누는 기준표를 먼저 만들었습니다. 그리고 유형마다 "제품 개선으로 해결 가능한가"를 표시해, 불만을 실행 가능한 것과 아닌 것으로 갈랐습니다.</p></li>
+<li><b>검증</b><em>kappa 0.70</em><p>AI가 붙인 라벨을 그대로 믿지 않고, 글자 단위 TF-IDF(단어 조각의 중요도를 수치로 바꾸는 방법)와 로지스틱 회귀 모델로 3겹 교차 검증했습니다. 일치율 79%, Cohen's kappa(우연한 일치를 뺀 일치도, 0.6 이상 양호) 0.70이었고, 둘이 다르게 본 리뷰는 사람이 최종 판정했습니다.</p>
+<pre><span># AI 라벨의 일관성 확인: 글자 2~4개 조각 TF-IDF + 로지스틱 회귀, 3겹 교차 검증</span>
+vec = TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 4), min_df=2, sublinear_tf=True)
+clf = LogisticRegression(max_iter=2000, class_weight="balanced", C=5)
+pred = cross_val_predict(clf, vec.fit_transform(text), rev["label"],
+                         cv=StratifiedKFold(3, shuffle=True, random_state=42))
+cohen_kappa_score(rev["label"], pred)   <span># 0.70</span></pre></li>
+<li><b>대시보드</b><em>Looker Studio</em><p>BigQuery mart 테이블(월별 추이, 분야별 변화, 리뷰 요약, 우선순위 매트릭스)을 만들고 Looker Studio로 연결했습니다. 재무 KPI → 수요 변화 → 리뷰 불만 유형 → 우선순위 순서로, 위에서 아래로 결론에서 근거로 읽히게 배치했습니다.</p></li>
+</ol>
+<ul class="lyrics"><li><b>발견</b><span>클래스101 리뷰의 1–2점 비율은 59%로 경쟁 앱(29~32%)보다 높았고, 앱 오류와 결제·구독 불만 비중이 컸습니다. 2025년 불만의 73%가 제품 개선으로 해결 가능한 유형이었습니다.</span></li>
+<li><b>제안</b><span>재무 영향 × 실행 용이성으로 우선순위를 매겨, 고객 획득(25점)과 고객 유지(20점)를 즉시 실행 과제로 제안했습니다. 측정할 수 없는 B2B는 점수 대신 정성 평가로 분리했습니다.</span></li></ul>
+<div class="gal"><img src="pj-c101dash.jpg" data-cap="Looker Studio 대시보드"><img src="pj-c101_7.jpg" data-cap="데이터와 가설"><img src="pj-c101_9.jpg" data-cap="API 한계를 넘은 수집"><img src="pj-c101_8.jpg" data-cap="데이터를 보며 기획을 고친 과정"><img src="pj-c101_10.jpg" data-cap="AI 보안 설계"><img src="pj-c101_6.jpg" data-cap="결정 질문과 우선순위"><img src="pj-c101_3.jpg" data-cap="재무 진단"></div>
 <div class="docs"><a class="doc" href="class101.pdf" target="_blank" rel="noopener">📄 분석 기획 발표 · 10쪽</a></div></div></li>
 </template>
 <template id="skillSec">
@@ -898,6 +949,12 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){document.getEl
 (function(){const g=document.querySelector('#s5 .ab-grow');if(!g||g.dataset.v11)return;const k=g.querySelector('.ab-k'),p=g.querySelector('p');
   if(k&&/다듬고 있는/.test(k.textContent))k.textContent='피드백을 받고 바꾼 것';
   if(p&&/바꾸고 있습니다/.test(p.textContent))p.outerHTML=`<p>"열정이 장점이지만 가끔은 팀원을 믿고 따라보라"는 조언을 받았습니다. 그 뒤로는 결정하기 전에 <b>제 의견보다 "다른 분들 생각은 어때요?"를 먼저 묻고, 모인 의견을 종합해 움직입니다.</b> 주도권을 내려놓은 것이 아니라, 방향을 먼저 제시하던 방식에서 의견을 모아 결론을 이끄는 방식으로 바꾼 것입니다. 이제는 이것이 제가 일하는 기본 순서가 되었습니다.</p>`;g.dataset.v11='1'})();
+/* v12: 제페토·클래스101 상세를 수집→분석→대시보드 중심으로 */
+(function(){const tp=document.getElementById('projTpl');if(!tp)return;const fresh=[...tp.content.querySelectorAll(':scope > li')];
+  document.querySelectorAll('#s4 .chart > li').forEach(li=>{const t=(li.querySelector('h3')||{}).textContent||'';if(!/제페토|클래스101/.test(t))return;
+    const pd=li.querySelector('.pd');if(pd&&pd.dataset.v12)return;const f=fresh.find(x=>(x.querySelector('h3')||{}).textContent===t);if(!f)return;
+    if(pd)pd.replaceWith(f.querySelector('.pd').cloneNode(true));const p=li.querySelector(':scope > div > p'),fp=f.querySelector(':scope > div > p');if(p&&fp)p.textContent=fp.textContent;
+    const th=li.querySelector('.thumb'),fth=f.querySelector('.thumb');if(th&&fth)th.setAttribute('style',fth.getAttribute('style'))})})();
 /* 화면 번호·탭 이름 다시 매기기 */
 const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
 [...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
@@ -980,7 +1037,7 @@ const RL=[{"src": "rl-pc1.jpg", "cap": "rooted_linked · PC · 홈 — 지구본
   li.dataset.order4='1'})();
 /* v6: NIGHTBOOK(3번)과 rooted_linked(4번) 나누기 */
 (function(){const li=[...document.querySelectorAll('.tracks li')].find(l=>l.querySelector('img.ti[src^="rl-"]'));if(!li||li.dataset.split6)return;
-  const rl=[...li.querySelectorAll('img.ti')].filter(i=>/rl-(admin|pc|m\d)/.test(i.getAttribute('src')||''));
+  const rl=[...li.querySelectorAll('img.ti')].filter(i=>/img\/rl\/(admin|pc|m\d)/.test(i.getAttribute('src')||''));
   const n=li.cloneNode(true);n.querySelectorAll('img.ti,.edit-ui').forEach(x=>x.remove());n.classList.remove('sel');
   ['admin','pc','m'].forEach(k=>rl.filter(i=>new RegExp('rl/'+k+(k==='m'?'\\d':'')).test(i.getAttribute('src'))).forEach(i=>n.appendChild(i)));
   li.querySelector('h3').textContent='NIGHTBOOK · 파티팀 운영 대시보드';
@@ -1098,6 +1155,8 @@ function openProject(li){openLi=li;
   document.getElementById('npTitle').innerHTML=li.querySelector('h3').innerHTML;
   npBody.innerHTML=li.querySelector('.pd').innerHTML;if(editing)setEditable(np,true);
   const gal=[...npBody.querySelectorAll('.gal img')];gal.forEach((g,k)=>g.onclick=()=>openLb(k,gal));
+  np.classList.toggle('has-hero',!!npBody.querySelector('.hero-dash'));
+  const hd=npBody.querySelector('.hero-dash');if(hd&&gal.length)hd.onclick=()=>openLb(0,gal);
   np.scrollTop=0;np.classList.add('open');const ly=[...npBody.querySelectorAll('.lyrics li')];
   if(editing){ly.forEach(l=>l.classList.add('cur'));return}
   ly.forEach(l=>l.classList.remove('cur'));
@@ -1112,7 +1171,7 @@ np.querySelector('.down').onclick=closeProject;
 
 /* ───── 글 수정 모드 ───── */
 let editing=false;
-const EDIT_SEL='.ab-k,.ab-card h3,.ab-card p,.ab-tags span,.ab-grow p,.ab-close p,.ab-contact>span,.cap-src,.cap-head h3,.flow b,.flow span,.kpis2 b,.kpis2 small,.cap-note,.pts b,.pts span,.hyp td,.hyp th,.dn span,.dn p,.pdf-t b,.pdf-t small,.stg-k,.hint,.ns-k,.ns-v,.north p,.stg h3,.stg p,.mt b,.mt span,.fs small,blockquote,.verses p,.sign,.logo,.chip,.badge,h1,.reco p,.label,h2,.pick b,.pick small,.sk .num,.sk b,.sk p,.motive,.cover,.tracks h3,.tracks p,.tracks .t,.chart .rank,.chart h3,.chart p,.contact p,.btn,#npTitle,#np .who,.lyrics b,.lyrics span,#np pre';
+const EDIT_SEL='.pipe b,.pipe em,.pipe p,.hero-dash span,.ab-k,.ab-card h3,.ab-card p,.ab-tags span,.ab-grow p,.ab-close p,.ab-contact>span,.cap-src,.cap-head h3,.flow b,.flow span,.kpis2 b,.kpis2 small,.cap-note,.pts b,.pts span,.hyp td,.hyp th,.dn span,.dn p,.pdf-t b,.pdf-t small,.stg-k,.hint,.ns-k,.ns-v,.north p,.stg h3,.stg p,.mt b,.mt span,.fs small,blockquote,.verses p,.sign,.logo,.chip,.badge,h1,.reco p,.label,h2,.pick b,.pick small,.sk .num,.sk b,.sk p,.motive,.cover,.tracks h3,.tracks p,.tracks .t,.chart .rank,.chart h3,.chart p,.contact p,.btn,#npTitle,#np .who,.lyrics b,.lyrics span,#np pre';
 function setEditable(root,on){root.querySelectorAll(EDIT_SEL).forEach(el=>{if(el.closest('.pd'))return;on?el.setAttribute('contenteditable','true'):el.removeAttribute('contenteditable')})}
 function addRowTools(on){document.querySelectorAll('.edit-ui').forEach(x=>x.remove());if(!on)return;
   document.querySelectorAll('.tracks > li,.chart > li').forEach(li=>{const b=document.createElement('button');b.className='edit-ui del';b.textContent='×';b.title='이 항목 삭제';
