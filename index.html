@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko">
-<head>
+<head><meta name="robots" content="noindex, nofollow">
 <meta charset="UTF-8">
-<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이수진 — 고객 분석 포트폴리오</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -393,9 +392,35 @@ body:not(.editing) #s3 .cover:not(.hasimg){display:none}
 #np.has-hero .big{display:none}#np.has-hero .inner{padding-top:84px}
 section{align-items:flex-start!important}section>.wrap{margin-top:auto;margin-bottom:auto}
 #s5{padding-bottom:170px}
-#editBtn,#modes,.edit-bar,#exportBox{display:none!important}
 </style>
-</head>
+<style id="v17css">.tap-hint{display:inline-block;font-size:14px;color:#3DDBD9;border:1px solid rgba(61,219,217,.45);border-radius:999px;padding:6px 14px;margin:0 0 14px;animation:tapPulse 1.8s ease-in-out 3}
+@keyframes tapPulse{0%,100%{box-shadow:0 0 0 0 rgba(61,219,217,.0)}50%{box-shadow:0 0 0 6px rgba(61,219,217,.18)}}
+#s3 .tracks li,#s4 .chart>li{cursor:pointer}#s3 .tracks li:not(.sel):hover,#s4 .chart>li:hover{background:rgba(88,104,255,.08)}
+#s4 .chart>li .go,#s3 .tracks li:not(.sel) .n{animation:tapPulse 1.8s ease-in-out 3}</style><style id="v19css">.ctabs .ct{width:auto!important;min-width:0!important;height:auto!important;padding:8px 14px!important;border-radius:999px!important;font-size:13px!important;line-height:1.3;white-space:nowrap}
+.ctabs{flex-wrap:wrap;row-gap:8px}.ctabs .ct-line{min-width:14px}
+.next-hint{position:absolute;left:50%;bottom:150px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;color:#fff;font-size:15px;font-weight:700;letter-spacing:.5px;pointer-events:none;z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.next-hint i{font-style:normal;font-size:34px;line-height:1;color:#3DDBD9;animation:nhBounce 1.4s ease-in-out infinite}
+@keyframes nhBounce{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(7px);opacity:1}}
+</style><style id="v22css">
+/* 뉴모피즘 + 테두리 빛: 모든 버튼 */
+button:not(.edit-ui):not(.player button):not(.fs),a.doc,.pdfcard,#s4 .chart>li .go{--up:-3px -3px 8px rgba(255,255,255,.07),5px 6px 14px rgba(0,0,0,.8);
+ box-shadow:var(--up),0 0 0 1.5px rgba(61,219,217,.25)!important;transition:transform .2s!important}
+@keyframes nmGlow{0%,100%{box-shadow:var(--up),0 0 0 1.5px rgba(61,219,217,.25),0 0 0 rgba(61,219,217,0)}50%{box-shadow:var(--up),0 0 0 2px rgba(61,219,217,.95),0 0 16px rgba(61,219,217,.55)}}
+button:not(.edit-ui):not(.player button):not(.fs):hover,a.doc:hover,.pdfcard:hover,#s4 .chart>li:hover .go{transform:translateY(-2px)}
+button.on:not(.player button):not(.fs),button.sel:not(.player button),button.active:not(.player button),.ctabs .ct.on,#s4 .chart>li.open .go,#s4 .chart>li.sel .go,button:not(.edit-ui):not(.player button):not(.fs):active,a.doc:active,.pdfcard:active{
+ animation:none!important;transform:translateY(2px)!important;
+ box-shadow:inset 5px 5px 12px rgba(0,0,0,.75),inset -3px -3px 8px rgba(255,255,255,.1),0 0 0 1px rgba(255,255,255,.08)!important}
+.fs-none{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 6px 6px 14px rgba(0,0,0,.8),inset -3px -3px 8px rgba(255,255,255,.12);pointer-events:none;z-index:2}
+
+</style><style id="v24css">
+.lz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+.lz rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);fill:none;stroke:rgba(61,219,217,.45);stroke-width:1.5;stroke-linecap:round;
+ stroke-dasharray:12 88;animation:lzRun 5.5s linear infinite;filter:drop-shadow(0 0 3px rgba(61,219,217,.25))}
+@keyframes lzRun{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
+.on>.lz,.sel>.lz,.open .go>.lz,.sel .go>.lz{display:none}
+</style><style id="v25css">.pf-wrap{display:flex;justify-content:flex-end;margin-top:22px}
+.pf-link{color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:12px 20px;border-radius:999px;background:#17171c;border:1px solid rgba(88,104,255,.5);
+box-shadow:-3px -3px 8px rgba(255,255,255,.06),5px 6px 14px rgba(0,0,0,.8);transition:transform .2s}.pf-link:hover{transform:translateY(-2px);border-color:#5868FF}</style><style id="v26css">.pp.playing{font-size:13px;letter-spacing:-2px}</style><style>#editBtn,#modes,.edit-bar,#exportBox{display:none!important}</style></head>
 <body>
 <header><div class="logo">이수진<b>.</b></div><div class="modes" id="modes"><button data-v="push" class="on">밀어올리기</button><button data-v="zoom">확대</button><button data-v="blur">블러</button></div><span class="chip">고객 분석 인턴 지원</span><button id="editBtn" class="editbtn">✎ 글 수정</button></header>
 
@@ -1003,6 +1028,30 @@ try{const d=JSON.parse(localStorage.getItem(DRAFT)||'null');if(d){document.getEl
 /* v16: 영화 프로젝트 개인 수행 표기 */
 (function(){const li=document.querySelector('#s4 .chart > li[data-v15]');if(!li||li.dataset.v16)return;const t=document.getElementById('projTpl');const f=t&&t.content.querySelector('li[data-v15]');
   if(f){const c=f.cloneNode(true);c.dataset.v16='1';li.replaceWith(c)}})();
+/* v17: 트레이너 경력 + 눌러서 보기 안내 */
+(function(){const ul=document.querySelector('#s3 .tracks');if(ul&&!ul.querySelector('[data-v17]')){
+  ul.insertAdjacentHTML('beforeend','<li class="rv in" data-v17="1"><span class="n">5</span><div><h3>피트니스 트레이너 · 2016–2026 (약 10년)</h3><p>렛츠핏 팀장(2023–2025) · 체형·동작 분석으로 회원 상태를 진단하고 개인별 수업을 설계 · 그룹 운동 서비스 \'탄탄크루\' 기획·설립·운영(2021–2022, 현재까지 시스템 유지) · 교정·재활 운동 과정 수료</p></div></li>')}
+ const ab=document.querySelector('#s3 .album');if(ab&&!document.querySelector('#s3 .tap-hint'))ab.insertAdjacentHTML('beforebegin','<p class="tap-hint">👆 제목을 누르면 자세한 내용과 사진을 볼 수 있습니다</p>');
+ const ch=document.querySelector('#s4 .chart');if(ch&&!document.querySelector('#s4 .tap-hint'))ch.insertAdjacentHTML('beforebegin','<p class="tap-hint">👆 프로젝트를 누르면 문제 정의 · 진행 과정 · 코드 · 원본 문서가 펼쳐집니다</p>');
+})();
+/* v18: 수료증 + 트레이너 사진 + 자격증 */
+(function(){const ul=document.querySelector('#s3 .tracks');if(!ul)return;
+ const t=ul.querySelector('li[data-v17]');if(t&&!t.dataset.v18){t.dataset.v18='1';const p=t.querySelector('p');if(p&&!/생활체육지도자/.test(p.textContent))p.textContent+=' · 생활체육지도자 2급';t.insertAdjacentHTML('beforeend','<img class="ti" alt="트레이너 · 자세 분석 — 후면 격자 기준선으로 좌우 균형 확인" data-cap="트레이너 · 자세 분석 — 후면 격자 기준선으로 좌우 균형 확인" src="tr-tr1.jpg"><img class="ti" alt="트레이너 · 자세 분석 — 후면 격자 기준선(다른 회원)" data-cap="트레이너 · 자세 분석 — 후면 격자 기준선(다른 회원)" src="tr-tr2.jpg"><img class="ti" alt="트레이너 · 고관절 가동 범위 측정 — 오른쪽" data-cap="트레이너 · 고관절 가동 범위 측정 — 오른쪽" src="tr-tr3.jpg"><img class="ti" alt="트레이너 · 고관절 가동 범위 측정 — 왼쪽" data-cap="트레이너 · 고관절 가동 범위 측정 — 왼쪽" src="tr-tr4.jpg"><img class="ti" alt="트레이너 · 고관절 가동 범위 측정 — 오른쪽 (다른 회원)" data-cap="트레이너 · 고관절 가동 범위 측정 — 오른쪽 (다른 회원)" src="tr-tr5.jpg"><img class="ti" alt="트레이너 · 고관절 가동 범위 측정 — 왼쪽 (다른 회원)" data-cap="트레이너 · 고관절 가동 범위 측정 — 왼쪽 (다른 회원)" src="tr-tr6.jpg"><img class="ti" alt="트레이너 · 어깨·골반 높이 비교 기준선" data-cap="트레이너 · 어깨·골반 높이 비교 기준선" src="tr-tr7.jpg"><img class="ti" alt="트레이너 · 어깨 높이 Before / After" data-cap="트레이너 · 어깨 높이 Before / After" src="tr-tr8.jpg"><img class="ti" alt="트레이너 · 견갑골 위치 Before / After — 척추-날개뼈·날개뼈-어깨선 간격" data-cap="트레이너 · 견갑골 위치 Before / After — 척추-날개뼈·날개뼈-어깨선 간격" src="tr-tr9.jpg"><img class="ti" alt="트레이너 · 거북목 Before / After — 귀와 어깨 수직선 간격" data-cap="트레이너 · 거북목 Before / After — 귀와 어깨 수직선 간격" src="tr-tr10.jpg">')}
+ const c=ul.querySelector('li:first-child');if(c&&!c.querySelector('img[src="cert.jpg"]'))c.insertAdjacentHTML('beforeend','<img class="ti" alt="코드잇 AI 활용 데이터 분석가 부트캠프 수료증 (2026.04.30–11.27, 1,250시간)" data-cap="코드잇 AI 활용 데이터 분석가 부트캠프 수료증 (2026.04.30–11.27, 1,250시간)" src="cert.jpg">');
+})();
+/* v19: 안내 강화 · 화보 사진 */
+(function(){const t=document.querySelector('#s3 .tracks li[data-v17]');if(t&&!t.dataset.v19){t.dataset.v19='1';
+  t.insertAdjacentHTML('beforeend','<img class="ti" alt="트레이너 · 회원 바디프로필 (촬영·공개 동의)" data-cap="트레이너 · 회원 바디프로필 (촬영·공개 동의)" src="tr-tr11.jpg"><img class="ti" alt="트레이너 · 회원 바디프로필 후면 (촬영·공개 동의)" data-cap="트레이너 · 회원 바디프로필 후면 (촬영·공개 동의)" src="tr-tr12.jpg">')}
+ const add=(sel,txt,pos)=>{const e=document.querySelector(sel);if(e&&!e.parentElement.querySelector(':scope > .tap-hint'))e.insertAdjacentHTML(pos||'beforebegin','<p class="tap-hint">'+txt+'</p>')};
+ add('#s2 .cap-tabs','👆 위 버튼을 누르면 역량별로 실제 프로젝트 내용이 바뀝니다');
+ add('#sA .aarrr','👆 단계(North Star · Acquisition …)를 누르면 지표 설명이 바뀝니다');
+ document.querySelectorAll('#s1').forEach((s,i,all)=>{if(!s.querySelector('.next-hint'))s.insertAdjacentHTML('beforeend','<div class="next-hint"><span>스크롤하거나 아래 탭을 눌러 다음 화면으로</span><i>⌄</i></div>')});
+})();
+/* v25: 프로젝트 → 포트폴리오 링크 */
+(function(){const ch=document.querySelector('#s4 .chart');if(ch&&!document.querySelector('#s4 .pf-link'))ch.insertAdjacentHTML('afterend','<div class="pf-wrap"><a class="pf-link" href="https://arlusurge.github.io/flo-cx/portfolio.html" target="_blank" rel="noopener">FLO 리뷰 분석 · 전체 포트폴리오 보기 →</a></div>')})();
+/* v27: 소개·지원 동기 문구 */
+(function(){const p=document.querySelector('#s1 h1 + p');if(p&&!p.dataset.v27){p.dataset.v27='1';p.innerHTML="오랫동안 고객을 직접 만나며 &quot;왜 다시 오고, 왜 떠나는지&quot;를 현장에서 배웠습니다. 이제 그 질문에 데이터로 답합니다."}
+ const m=document.querySelector('#s1 .home-motive');if(m&&!m.dataset.v27){m.dataset.v27='1';m.innerHTML='<b>지원 동기</b><br>'+"공연을 직접 기획하며 RA(Resident Advisor)와 네이버 예약 같은 티켓팅 서비스를 운영 도구로 썼습니다. 판매 흐름과 고객 반응을 혼자 정리하고 분석하면서, 고객이 떠나는 순간은 대개 사소한 불편이 쌓였을 때라는 것을 알게 됐습니다. 그래서 지원 전에 FLO 구글플레이 리뷰 6개월치와 경쟁 3사 리뷰를 직접 모아 분석했습니다. CX팀에서 고객의 목소리를 데이터로 읽고, FLO가 고객의 여정을 함께 하는 데에 기여하고 싶습니다."}})();
 /* 화면 번호·탭 이름 다시 매기기 */
 const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
 [...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
@@ -1121,7 +1170,7 @@ function cvAuto(){clearInterval(cvTimer)}
 /* 상단 1 - 2 - 3 버튼 */
 let ctabs=document.querySelector('#s3 .ctabs');if(!ctabs){ctabs=document.createElement('div');ctabs.className='ctabs rv';document.querySelector('#s3 .album').before(ctabs)}
 function buildTabs(){const lis=[...document.querySelectorAll('.tracks li')];
-  ctabs.innerHTML=lis.map((li,i)=>`${i?'<span class="ct-line"></span>':''}<button class="ct" data-k="${i}" title="${(li.querySelector('h3')||{}).textContent||''}">${i+1}</button>`).join('');
+  ctabs.innerHTML=lis.map((li,i)=>`${i?'<span class="ct-line"></span>':''}<button class="ct" data-k="${i}" title="${(li.querySelector('h3')||{}).textContent||''}">${((li.querySelector('h3')||{}).textContent||String(i+1)).split(' · ')[0]}</button>`).join('');
   [...ctabs.querySelectorAll('.ct')].forEach(b=>b.onclick=()=>selectTrack(lis[+b.dataset.k]));
   const s=document.querySelector('.tracks li.sel');if(s)markTab(s)}
 function markTab(li){const lis=[...document.querySelectorAll('.tracks li')],k=lis.indexOf(li);
@@ -1272,5 +1321,21 @@ const _sd=saveDraft;saveDraft=function(){_sd();clearTimeout(syncT);syncT=setTime
 document.getElementById('sendBtn').onclick=()=>syncDraft(false);
 go(0);
 </script>
-</body>
+<script id="v24js">
+(function(){const SEL='#sA .fs,.ctabs .ct,#s2 .cap-tabs button,#s4 .chart>li .go';
+function put(el){if(el.querySelector(':scope>svg.lz'))return;const cs=getComputedStyle(el);if(cs.position==='static')el.style.position='relative';
+ const r=Math.min(parseFloat(cs.borderTopLeftRadius)||0,(el.offsetHeight||40)/2);
+ el.insertAdjacentHTML('beforeend','<svg class="lz" aria-hidden="true"><rect rx="'+r+'" ry="'+r+'" pathLength="100"></rect></svg>')}
+function run(){document.querySelectorAll(SEL).forEach(put)}
+run();setTimeout(run,800);setTimeout(run,2500);new MutationObserver(()=>{clearTimeout(window.__lzT);window.__lzT=setTimeout(run,200)}).observe(document.getElementById('main')||document.body,{childList:true,subtree:true});
+})();
+</script><script id="v26js">
+(function(){const old=document.getElementById('pp');if(!old||old.dataset.bgm)return;
+const pp=old.cloneNode(true);old.replaceWith(pp);pp.dataset.bgm='1';pp.setAttribute('aria-label','배경 음악 재생');pp.title='배경 음악 (피아노)';
+const au=new Audio('bgm.mp3');au.loop=true;au.volume=0;au.preload='none';let on=false,fade;
+function ramp(to,ms,done){clearInterval(fade);const st=au.volume,t0=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=st+(to-st)*k;if(k>=1){clearInterval(fade);done&&done()}},40)}
+pp.addEventListener('click',e=>{e.stopPropagation();on=!on;pp.textContent=on?'❚❚':'▶';pp.classList.toggle('playing',on);
+ if(on){au.play().then(()=>ramp(.25,1500)).catch(()=>{on=false;pp.textContent='▶'})}else ramp(0,700,()=>au.pause())});
+})();
+</script></body>
 </html>
