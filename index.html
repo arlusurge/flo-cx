@@ -1336,6 +1336,11 @@ const au=new Audio('bgm.mp3');au.loop=true;au.volume=0;au.preload='none';let on=
 function ramp(to,ms,done){clearInterval(fade);const st=au.volume,t0=Date.now();fade=setInterval(()=>{const k=Math.min(1,(Date.now()-t0)/ms);au.volume=st+(to-st)*k;if(k>=1){clearInterval(fade);done&&done()}},40)}
 pp.addEventListener('click',e=>{e.stopPropagation();on=!on;pp.textContent=on?'❚❚':'▶';pp.classList.toggle('playing',on);
  if(on){au.play().then(()=>ramp(.25,1500)).catch(()=>{on=false;pp.textContent='▶'})}else ramp(0,700,()=>au.pause())});
+/* 자동 재생: 바로 시도하고, 브라우저가 막으면 첫 클릭·키 입력·터치 때 시작 */
+let userPaused=false;pp.addEventListener('click',()=>{userPaused=!on});
+function start(){if(on||userPaused)return;au.play().then(()=>{on=true;pp.textContent='❚❚';pp.classList.add('playing');ramp(.25,2000);off()}).catch(()=>{})}
+const evs=['pointerdown','keydown','touchend'];function off(){evs.forEach(t=>removeEventListener(t,start,true))}
+evs.forEach(t=>addEventListener(t,start,true));au.preload='auto';start();
 })();
 </script></body>
 </html>
