@@ -420,7 +420,34 @@ button.on:not(.player button):not(.fs),button.sel:not(.player button),button.act
 .on>.lz,.sel>.lz,.open .go>.lz,.sel .go>.lz{display:none}
 </style><style id="v25css">.pf-wrap{display:flex;justify-content:flex-end;margin-top:22px}
 .pf-link{color:#fff;text-decoration:none;font-size:15px;font-weight:700;padding:12px 20px;border-radius:999px;background:#17171c;border:1px solid rgba(88,104,255,.5);
-box-shadow:-3px -3px 8px rgba(255,255,255,.06),5px 6px 14px rgba(0,0,0,.8);transition:transform .2s}.pf-link:hover{transform:translateY(-2px);border-color:#5868FF}</style><style id="v26css">.pp.playing{font-size:13px;letter-spacing:-2px}</style><style>#editBtn,#modes,.edit-bar,#exportBox{display:none!important}</style></head>
+box-shadow:-3px -3px 8px rgba(255,255,255,.06),5px 6px 14px rgba(0,0,0,.8);transition:transform .2s}.pf-link:hover{transform:translateY(-2px);border-color:#5868FF}</style><style id="v26css">.pp.playing{font-size:13px;letter-spacing:-2px}</style><style id="unslop">
+/* unslop pass — 색: 보라 번짐 제거, 표면은 중립, 강조는 FLO 블루 하나 */
+section:before{display:none!important}
+header{background:rgba(10,10,12,.82)!important}
+.north,.pdfcard,.ab-grow,.dn.day,.dn.night,.hero-dash span,.cover{background:#17171a!important;border:1px solid rgba(237,237,237,.08)!important}
+.pipe:before{background:rgba(237,237,237,.12)!important}
+.fs i{background:rgba(63,63,255,.42)!important}.fs.last i{background:rgba(61,219,217,.28)!important}
+.player .bar i{background:#3F3FFF!important}
+/* 글자: 그라디언트 글자 제거, 굵기 600 이하, 넓은 자간 제거 */
+.reco h1 em,blockquote{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important}
+.reco h1 em{color:#7C86FF!important}
+.logo,h2,.reco h1,.ns-v,#s3 .tracks h3,.cap-head h3,.ab-card h3,.kpis2 b,.dn span,.detail .num,.circle,.chart .rank,.ct,.art:after,.pdf-ic,.cover,.flow li:before,.pipe li:before,blockquote{font-weight:600!important}
+.reco h1{letter-spacing:-0.02em!important}h2,.ns-v,.cap-head h3,#s3 .tracks h3,.kpis2 b,.dn span,.detail .num{letter-spacing:-0.01em!important}
+.label,.ns-k,.cap-src,.ab-k,.stg-k,h2 small,.next-hint,.pp.playing{letter-spacing:0!important;text-transform:none!important}
+.label{font-size:13px!important;color:#85858b!important;font-weight:500!important}
+.logo{letter-spacing:0!important}
+/* 안내 문구: 반짝임 제거, 조용한 한 줄 */
+.tap-hint{animation:none!important;border:1px solid rgba(237,237,237,.1)!important;color:#a1a1a6!important;background:transparent!important;display:inline-flex!important;align-items:center;gap:8px;font-size:13px!important;padding:6px 12px!important;border-radius:8px!important}
+.tap-hint svg{flex:none;color:#3DDBD9}
+#s4 .chart>li .go,#s3 .tracks li:not(.sel) .n{animation:none!important}
+/* 레이저: 처음 한 바퀴만 돌고 사라짐 */
+.lz rect{animation:lzOnce 4.5s cubic-bezier(.22,1,.36,1) 1 forwards!important}
+@keyframes lzOnce{0%{stroke-dashoffset:100;opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+/* 스크롤 화살표: 움직임 폭을 줄임 */
+.next-hint i{animation-duration:2.4s!important}
+@keyframes nhBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
+.ico{width:16px;height:16px;vertical-align:-3px;flex:none}
+</style><style>#editBtn,#modes,.edit-bar,#exportBox{display:none!important}</style></head>
 <body>
 <header><div class="logo">이수진<b>.</b></div><div class="modes" id="modes"><button data-v="push" class="on">밀어올리기</button><button data-v="zoom">확대</button><button data-v="blur">블러</button></div><span class="chip">고객 분석 인턴 지원</span><button id="editBtn" class="editbtn">✎ 글 수정</button></header>
 
@@ -1341,6 +1368,19 @@ let userPaused=false;pp.addEventListener('click',()=>{userPaused=!on});
 function start(){if(on||userPaused)return;au.play().then(()=>{on=true;pp.textContent='❚❚';pp.classList.add('playing');ramp(.25,2000);off()}).catch(()=>{})}
 const evs=['pointerdown','keydown','touchend'];function off(){evs.forEach(t=>removeEventListener(t,start,true))}
 evs.forEach(t=>addEventListener(t,start,true));au.preload='auto';start();
+})();
+</script><script id="unslopjs">
+(function(){
+const I={file:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+chart:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+tap:'<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 9l5 12 1.8-5.2L21 14z"/><path d="M7.2 2.2 8 5.1M5.1 8 2.2 7.2M14 4.1 12 6M6 12l-1.9 2"/></svg>'};
+function fix(){
+ document.querySelectorAll('.tap-hint').forEach(p=>{if(p.dataset.u)return;p.dataset.u=1;p.innerHTML=I.tap+'<span>'+p.textContent.replace(/^\s*👆\s*/,'')+'</span>'});
+ const w=document.createTreeWalker(document.getElementById('main')||document.body,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())if(/[📄📊]/u.test(w.currentNode.nodeValue))ns.push(w.currentNode);
+ ns.forEach(n=>{const s=document.createElement('span');s.style.cssText='display:inline-flex;align-items:center;gap:6px';s.innerHTML=n.nodeValue.replace(/📄\s*/gu,I.file).replace(/📊\s*/gu,I.chart);n.replaceWith(s)});
+ document.querySelectorAll('section[data-sub] .label').forEach(l=>{if(l.dataset.u)return;l.dataset.u=1;const sub=l.closest('section').dataset.sub;if(sub)l.textContent=sub});
+}
+fix();setTimeout(fix,600);setTimeout(fix,2000);
 })();
 </script></body>
 </html>
