@@ -307,7 +307,7 @@ pre{background:var(--card);border:1px solid var(--line);color:#D6D8E4;border-rad
 #np pre span{color:#6C6C74;font-style:italic}
 #np pre{font:12.5px/1.65 ui-monospace,Consolas,monospace;white-space:pre}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px}
-.gal img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;transition:transform .25s var(--ease),border-color .25s}
+.gal img{width:100%;aspect-ratio:16/10;object-fit:contain;object-position:center;background:#0f0f12;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;transition:transform .25s var(--ease),border-color .25s}
 .gal img:hover{transform:translateY(-3px);border-color:var(--mint)}
 .docs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
 #np .inner{max-width:900px}
@@ -331,7 +331,7 @@ pre{background:var(--card);border:1px solid var(--line);color:#D6D8E4;border-rad
 .ab-contact .btn{margin:0 0 0 auto;padding:10px 20px}
 @media(max-width:900px){.ab-grid{grid-template-columns:1fr}}
 .hero-dash{position:relative;margin:4px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in}
-.hero-dash img{width:100%;max-height:440px;object-fit:cover;object-position:top;display:block}
+.hero-dash img{width:100%;max-height:440px;object-fit:contain;object-position:center;display:block}
 .hero-dash span{position:absolute;left:0;right:0;bottom:0;padding:28px 16px 12px;font-size:13px;font-weight:700;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .pipe{list-style:none;counter-reset:p;margin:0 0 18px;position:relative}
 .pipe:before{content:"";position:absolute;left:17px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--blue),var(--mint))}
@@ -445,6 +445,14 @@ header{background:rgba(10,10,12,.82)!important}
 @keyframes lzOnce{0%{stroke-dashoffset:100;opacity:1}80%{opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 /* 스크롤 화살표: 움직임 폭을 줄임 */
 .next-hint i{animation-duration:2.4s!important}
+@media(max-width:820px){.next-hint{display:none!important}}
+#mhint{position:fixed;left:0;right:0;bottom:0;height:270px;z-index:29;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:124px;box-sizing:border-box;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.85) 35%,#000 60%);transition:opacity .6s ease}
+#mhint.gone{opacity:0}
+#mhint span{font-size:14px;color:#ededed;margin-bottom:6px}
+#mhint .ch{display:flex;flex-direction:column;align-items:center;line-height:0}
+#mhint .ch svg{width:20px;height:9px;color:#3DDBD9;opacity:0;animation:chv 1.6s ease-in-out infinite}
+#mhint .ch svg:nth-child(2){animation-delay:.2s}#mhint .ch svg:nth-child(3){animation-delay:.4s}
+@keyframes chv{0%{opacity:0;transform:translateY(-4px)}40%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
 @keyframes nhBounce{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(4px);opacity:1}}
 .ico{width:16px;height:16px;vertical-align:-3px;flex:none}
 </style><style id="fb1">body{word-break:keep-all;overflow-wrap:break-word}.dn.day,.dn.night{color:#ededed!important}.dn span{color:#3DDBD9}.hyp-note{font-size:14px;line-height:1.7;color:#a1a1a6;margin:0 0 12px}</style><style id="nocode">#s4 pre,#s4 .code{display:none!important}</style><style id="v35css">
@@ -1172,6 +1180,11 @@ const p=document.createElement('div');p.className='sk2-p';p.innerHTML='<h3>'+d.k
 const n=i++;b.onclick=()=>{nav.querySelectorAll('button').forEach((x,k)=>x.classList.toggle('on',k===n));box.querySelectorAll('.sk2-p').forEach((x,k)=>x.classList.toggle('on',k===n))};if(n===0){b.classList.add('on');p.classList.add('on')}});
 old.replaceWith(wrap);
 s.querySelectorAll('.hint').forEach(e=>{if(/왼쪽 기술/.test(e.textContent))e.textContent='👈 왼쪽 기술을 누르면 쓰는 라이브러리와 용도가 바뀝니다'});})();
+/* v38: 모바일 스크롤 안내 */
+(function(){if(!matchMedia('(max-width:820px)').matches||document.getElementById('mhint'))return;const v='<svg viewBox="0 0 22 12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2l9 8 9-8"/></svg>';
+const d=document.createElement('div');d.id='mhint';d.innerHTML='<span>스크롤하거나 아래 탭을 눌러 다음 화면으로</span><div class="ch">'+v+v+v+'</div>';document.body.appendChild(d);
+const off=()=>{d.classList.add('gone');setTimeout(()=>d.remove(),700);window.removeEventListener('scroll',off,true);window.removeEventListener('touchmove',off,true)};
+setTimeout(()=>{window.addEventListener('scroll',off,true);window.addEventListener('touchmove',off,{capture:true,passive:true})},300);})();
 /* 화면 번호·탭 이름 다시 매기기 */
 const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
 [...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
