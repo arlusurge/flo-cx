@@ -3,7 +3,7 @@
 <head><meta name="robots" content="noindex">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이수진 — 고객 분석 포트폴리오</title>
+<title>이민식 - 이력서</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -478,13 +478,23 @@ header{background:rgba(10,10,12,.82)!important}
 #s2 .sk2-more .cap{display:block;margin-bottom:28px}
 #s2 .todo{color:#e7b35a}
 @media(max-width:900px){#s2 .sk2{grid-template-columns:1fr}#s2 .sk2-nav{position:static;flex-direction:row;flex-wrap:wrap}#s2 .sk2-nav .grp{display:none}#s2 .use{grid-template-columns:1fr;gap:8px}}
-</style><style id="v36css">#s2 .use{grid-template-columns:180px 1fr;align-items:center}#s2 .use>b{font-family:ui-monospace,Menlo,monospace;font-size:15px}#s2 .use .uses{display:flex;flex-wrap:wrap;gap:8px}#s2 .use .uses span{font-size:14px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.06);color:#ededed}</style><style>#editBtn,#modes,.edit-bar,#exportBox{display:none!important}</style></head>
+</style><style id="v36css">#s2 .use{grid-template-columns:180px 1fr;align-items:center}#s2 .use>b{font-family:ui-monospace,Menlo,monospace;font-size:15px}#s2 .use .uses{display:flex;flex-wrap:wrap;gap:8px}#s2 .use .uses span{font-size:14px;padding:6px 12px;border-radius:8px;background:rgba(255,255,255,.06);color:#ededed}</style><style id="coachcss">
+#coach{position:fixed;z-index:60;border-radius:16px;pointer-events:none;box-shadow:0 0 0 200vmax rgba(0,0,0,0);transition:box-shadow .7s ease}
+#coach.on{box-shadow:0 0 0 200vmax rgba(0,0,0,.82),0 0 40px 20px rgba(0,0,0,.55)}
+#coachTip{position:fixed;z-index:62;display:flex;align-items:center;gap:12px;color:#fff;font-size:17px;font-weight:500;opacity:0;transition:opacity .6s ease .25s;pointer-events:none;text-shadow:0 1px 8px #000}
+#coachTip.on{opacity:1}
+#coachTip svg{width:46px;height:24px;color:#3DDBD9;animation:cnudge 1.1s ease-in-out infinite;flex:none}
+#coachTip.down{flex-direction:column-reverse;gap:8px;text-align:center}
+#coachTip.down svg{width:24px;height:40px;animation:cnudgeD 1.1s ease-in-out infinite}
+@keyframes cnudge{0%,100%{transform:translateX(0);opacity:.5}50%{transform:translateX(-10px);opacity:1}}
+@keyframes cnudgeD{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(8px);opacity:1}}
+</style><style id="v41css">#s4 .chart>li.more-hide{display:none!important}#s4 .pf-more{display:flex;flex-direction:column;align-items:center;gap:18px;margin:8px 0 12px}#s4 .pf-more .dots{display:flex;flex-direction:column;gap:7px}#s4 .pf-more .dots i{width:5px;height:5px;border-radius:50%;background:#8a8c96;display:block}#s4 .pf-more .pf-link{position:static!important}#s4 .thumb.flo{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,#3F3FFF,#7B3FFF)!important}#s4 li.flo-item .go{display:none}#s4 .flo-go{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex:none}</style><style>#editBtn,#modes,.edit-bar,#exportBox{display:none!important}</style></head>
 <body>
-<header><div class="logo">이수진<b>.</b></div><div class="modes" id="modes"><button data-v="push" class="on">밀어올리기</button><button data-v="zoom">확대</button><button data-v="blur">블러</button></div><span class="chip">고객 분석 인턴 지원</span><button id="editBtn" class="editbtn">✎ 글 수정</button></header>
+<header><div class="logo">이민식<b>.</b></div><div class="modes" id="modes"><button data-v="push" class="on">밀어올리기</button><button data-v="zoom">확대</button><button data-v="blur">블러</button></div><span class="chip">고객 분석 인턴 지원</span><button id="editBtn" class="editbtn">✎ 글 수정</button></header>
 
 <main id="main">
   <!-- 1 -->
-  <section id="s1" data-name="이수진 · 소개" data-sub="Track 01 · 소개"><div class="wrap reco">
+  <section id="s1" data-name="이민식 · 소개" data-sub="Track 01 · 소개"><div class="wrap reco">
     <div>
       <span class="badge rv">FLO CX팀 지원</span>
       <h1 class="rv">데이터로 예술을<br><em>다시 읽는 사람</em></h1>
@@ -493,7 +503,7 @@ header{background:rgba(10,10,12,.82)!important}
       <button class="playbtn rv" onclick="go(1)"><i></i>FLO 분석 보기</button>
     </div>
     <label class="photo rv" id="photo">
-      <img id="photoImg" src="photo.jpg" alt="이수진 프로필 사진" onload="this.parentNode.classList.add('has')" onerror="this.removeAttribute('src')">
+      <img id="photoImg" src="photo.jpg" alt="이민식 프로필 사진" onload="this.parentNode.classList.add('has')" onerror="this.removeAttribute('src')">
       <span class="up"><b>＋</b>사진 업로드<small>클릭해서 사진을 선택하세요</small></span>
       <input type="file" accept="image/*" id="photoIn" hidden>
     </label>
@@ -535,7 +545,7 @@ header{background:rgba(10,10,12,.82)!important}
       <p>매출, 당연히 중요합니다. 하지만 매출은 결국 소비자가 우리와 함께할 때, 우리가 주고자 하는 가치가 진정으로 그 한 사람의 가슴에 도달할 때 발생합니다. 그 한 사람에게 더 소중한 순간을 돌려주기 위해, 소비자에게 어떻게 도달하고 어떤 식으로 유지되는가, 그 구조를 살펴보아야 합니다.</p>
       <p class="last">삶도 음악도 흘러갑니다. 음악은 우리 모두의 기억입니다. FLO가 누군가의 가장 빛나는 순간에 함께 흐르고 있기를, 그리고 그 순간이 다시 누군가에게 추천되어 찬란하고 아름다운, 죽음까지 도달하는 삶의 여정을 함께하게 되기를 바랍니다.</p>
     </div>
-          <p class="sign">— 미션 07 · 이수진</p></div>
+          <p class="sign">— 미션 07 · 이민식</p></div>
       </div>
     </div>
   </div></section>
@@ -995,7 +1005,7 @@ ranges = [(<span class="st">"20250101"</span>, <span class="st">"20251231"</span
       <p>매출, 당연히 중요합니다. 하지만 매출은 결국 소비자가 우리와 함께할 때, 우리가 주고자 하는 가치가 진정으로 그 한 사람의 가슴에 도달할 때 발생합니다. 그 한 사람에게 더 소중한 순간을 돌려주기 위해, 소비자에게 어떻게 도달하고 어떤 식으로 유지되는가, 그 구조를 살펴보아야 합니다.</p>
       <p class="last">삶도 음악도 흘러갑니다. 음악은 우리 모두의 기억입니다. FLO가 누군가의 가장 빛나는 순간에 함께 흐르고 있기를, 그리고 그 순간이 다시 누군가에게 추천되어 찬란하고 아름다운, 죽음까지 도달하는 삶의 여정을 함께하게 되기를 바랍니다.</p>
     </div>
-          <p class="sign">— 미션 07 · 이수진</p></div>
+          <p class="sign">— 미션 07 · 이민식</p></div>
       </div>
     </div>
   </div></section>
@@ -1006,7 +1016,7 @@ ranges = [(<span class="st">"20250101"</span>, <span class="st">"20251231"</span
   <div class="bar"><i id="prog"></i></div>
   <div class="row">
     <div class="mini" id="mini"></div>
-    <div class="now"><b id="nowName">이수진 · 소개</b><small id="nowSub">Track 01 · 소개</small></div>
+    <div class="now"><b id="nowName">이민식 · 소개</b><small id="nowSub">Track 01 · 소개</small></div>
     <div class="ctrl"><button id="prev" aria-label="이전 화면">⏮</button><button class="pp" id="pp" aria-label="다음 화면">▶</button><button id="next" aria-label="다음 화면">⏭</button></div>
   </div>
   <div class="tabbar" id="tabbar"></div>
@@ -1185,6 +1195,27 @@ s.querySelectorAll('.hint').forEach(e=>{if(/왼쪽 기술/.test(e.textContent))e
 const d=document.createElement('div');d.id='mhint';d.innerHTML='<span>스크롤하거나 아래 탭을 눌러 다음 화면으로</span><div class="ch">'+v+v+v+'</div>';document.body.appendChild(d);
 const off=()=>{d.classList.add('gone');setTimeout(()=>d.remove(),700);window.removeEventListener('scroll',off,true);window.removeEventListener('touchmove',off,true)};
 setTimeout(()=>{window.addEventListener('scroll',off,true);window.addEventListener('touchmove',off,{capture:true,passive:true})},300);})();
+/* v40: 두 번째 화면 클릭 안내 */
+(function(){const s=document.getElementById('sA');const first=s&&s.querySelector('.fs');if(!first)return;const box=first.parentElement;let done=false;
+const run=()=>{if(done)return;done=true;const mob=innerWidth<=820;
+const ov=document.createElement('div');ov.id='coach';const tip=document.createElement('div');tip.id='coachTip';
+const L='<svg viewBox="0 0 46 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M44 12H4M14 2L4 12l10 10"/></svg>',D='<svg viewBox="0 0 24 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v34M2 26l10 10 10-10"/></svg>';
+tip.innerHTML=(mob?D:L)+'<span>클릭하시면 내용을 더 자세히 볼 수 있어요</span>';if(mob)tip.classList.add('down');
+let live=true;const place=()=>{if(!live)return;const r=box.getBoundingClientRect();Object.assign(ov.style,{left:r.left-8+'px',top:r.top-8+'px',width:r.width+16+'px',height:r.height+16+'px'});
+if(mob){Object.assign(tip.style,{left:'0',right:'0',justifyContent:'center',top:Math.max(16,r.top-100)+'px'})}else{Object.assign(tip.style,{left:r.right+28+'px',top:r.top+r.height/2-14+'px'})}requestAnimationFrame(place)};
+document.body.append(ov,tip);place();requestAnimationFrame(()=>{ov.classList.add('on');tip.classList.add('on')});
+const end=()=>{if(!live)return;ov.classList.remove('on');tip.classList.remove('on');setTimeout(()=>{live=false;ov.remove();tip.remove()},700);['click','wheel','touchmove','keydown'].forEach(t=>removeEventListener(t,end,true))};
+setTimeout(()=>['click','wheel','touchmove','keydown'].forEach(t=>addEventListener(t,end,{capture:true,passive:true})),500)};
+const ok=()=>{const r=box.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth&&(s.classList.contains('active')||innerWidth<=820)};let t0=0;const iv=setInterval(()=>{if(done){clearInterval(iv);return}if(ok()){t0+=200;if(t0>=1000){clearInterval(iv);run()}}else t0=0},200);})();
+/* v41: 프로젝트 3개만 + FLO 리뷰 분석 1번 */
+(function(){const ch=document.querySelector('#s4 .chart');if(!ch||ch.dataset.v41)return;ch.dataset.v41='1';const U='https://arlusurge.github.io/flo-cx/portfolio.html';
+const li=document.createElement('li');li.className='rv in flo-item';li.innerHTML='<div class="rank">1<small>SOLO</small></div><div class="thumb flo">FLO</div><div><h3>FLO 리뷰 분석</h3><p>FLO·경쟁 3사 리뷰 수집 → 불만 유형 분류·검증 → CX 개선 순서 → 이용자 수 보정</p></div><span class="flo-go">↗</span>';
+li.style.cursor='pointer';li.addEventListener('click',e=>{e.stopPropagation();open(U,'_blank','noopener')},true);ch.prepend(li);
+[...ch.children].filter(x=>x.tagName==='LI').forEach((x,i)=>{const r=x.querySelector('.rank');if(r&&r.firstChild)r.firstChild.nodeValue=String(i+1);if(i>=3)x.classList.add('more-hide')});
+const old=document.querySelector('#s4 .pf-wrap');if(old)old.remove();
+ch.insertAdjacentHTML('afterend','<div class="pf-more"><div class="dots"><i></i><i></i><i></i></div><a class="pf-link" href="'+U+'" target="_blank" rel="noopener">전체 프로젝트 포트폴리오에서 보기 →</a></div>');})();
+/* v42: 이름 이민식 */
+(function(){const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){if(n.nodeValue.includes('이수진'))n.nodeValue=n.nodeValue.replace(/이수진/g,'이민식')}document.querySelectorAll('[alt],[data-name],[title]').forEach(e=>['alt','data-name','title'].forEach(a=>{const v=e.getAttribute(a);if(v&&v.includes('이수진'))e.setAttribute(a,v.replace(/이수진/g,'이민식'))}));if(document.title.includes('이수진'))document.title=document.title.replace(/이수진/g,'이민식');})();
 /* 화면 번호·탭 이름 다시 매기기 */
 const TABN={s1:'소개',s2:'역량',s3:'경력',s4:'프로젝트',s5:'연락처'};
 [...document.querySelectorAll('#main section')].forEach((s,i)=>{s.dataset.sub='Track '+String(i+1).padStart(2,'0')+' · '+(s.dataset.tab||TABN[s.id]||'');});
@@ -1303,7 +1334,7 @@ function cvAuto(){clearInterval(cvTimer)}
 /* 상단 1 - 2 - 3 버튼 */
 let ctabs=document.querySelector('#s3 .ctabs');if(!ctabs){ctabs=document.createElement('div');ctabs.className='ctabs rv';document.querySelector('#s3 .album').before(ctabs)}
 function buildTabs(){const lis=[...document.querySelectorAll('.tracks li')];
-  ctabs.innerHTML=lis.map((li,i)=>`${i?'<span class="ct-line"></span>':''}<button class="ct" data-k="${i}" title="${(li.querySelector('h3')||{}).textContent||''}">${((li.querySelector('h3')||{}).textContent||String(i+1)).split(' · ')[0]}</button>`).join('');
+  ctabs.innerHTML=lis.map((li,i)=>`${i?'<span class="ct-line"></span>':''}<button class="ct" data-k="${i}" title="${(li.querySelector('h3')||{}).textContent||''}">${(k=>({'Rave Underground, SATURN':'공연 기획·레이블 운영','NIGHTBOOK':'NIGHTBOOK · 개발·배포','rooted_linked':'rooted_linked · 기획·개발'})[k]||k)(((li.querySelector('h3')||{}).textContent||String(i+1)).split(' · ')[0])}</button>`).join('');
   [...ctabs.querySelectorAll('.ct')].forEach(b=>b.onclick=()=>selectTrack(lis[+b.dataset.k]));
   const s=document.querySelector('.tracks li.sel');if(s)markTab(s)}
 function markTab(li){const lis=[...document.querySelectorAll('.tracks li')],k=lis.indexOf(li);
